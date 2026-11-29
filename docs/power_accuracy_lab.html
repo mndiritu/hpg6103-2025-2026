@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power &amp; Accuracy Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } input[type=range] { accent-color: #0284c7; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+                Power &amp; Accuracy Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> Sample Size &amp; Power Calculator</h2>
+                <p class="text-sm text-slate-500 mt-1">Normal-approximation formulas, checked against R's <code>power.prop.test</code>.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-3">Study type</h3>
+                        <div id="modes" class="grid grid-cols-1 gap-2"></div>
+                    </div>
+                    <div id="ssInputs" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4"></div>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div id="ssCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 id="ssChartTitle" class="font-bold text-slate-800 mb-3"></h3>
+                        <div class="relative h-64 w-full"><canvas id="ssChart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="ssNote"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> Diagnostic Accuracy Explorer</h2>
+                <p class="text-sm text-slate-500 mt-1">See a test's performance in natural frequencies, apply likelihood ratios, and combine two tests in series or in parallel.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-3">Preset</h3>
+                        <div id="dxPresets" class="grid grid-cols-1 gap-2"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-slate-800">Test 1</h3>
+                        <label class="block text-sm">Sensitivity: <strong id="se1Val"></strong>%<input id="se1" type="range" min="50" max="99.9" step="0.1" value="92" class="w-full"></label>
+                        <label class="block text-sm">Specificity: <strong id="sp1Val"></strong>%<input id="sp1" type="range" min="50" max="99.9" step="0.1" value="85" class="w-full"></label>
+                        <label class="block text-sm">Prevalence (pre-test probability): <strong id="prevVal"></strong>%<input id="prev" type="range" min="0.1" max="60" step="0.1" value="20" class="w-full"></label>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-slate-800">Add a second test</h3>
+                        <select id="combo" class="w-full border border-slate-300 rounded p-2 text-sm">
+                            <option value="none">None (single test)</option>
+                            <option value="serial">Serial: positive only if both positive</option>
+                            <option value="parallel">Parallel: positive if either positive</option>
+                        </select>
+                        <label class="block text-sm">Test 2 sensitivity: <strong id="se2Val"></strong>%<input id="se2" type="range" min="50" max="99.9" step="0.1" value="92" class="w-full"></label>
+                        <label class="block text-sm">Test 2 specificity: <strong id="sp2Val"></strong>%<input id="sp2" type="range" min="50" max="99.9" step="0.1" value="85" class="w-full"></label>
+                        <p class="text-xs text-slate-500">Assumes the tests' errors are independent given true disease status.</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 id="dxPer" class="font-bold text-slate-800 mb-1">Per 1,000 people tested</h3>
+                            <p id="dxStrategy" class="text-xs text-slate-500 mb-3"></p>
+                            <table class="w-full text-sm text-center">
+                                <thead class="text-xs text-slate-500"><tr><th></th><th>Test +</th><th>Test −</th><th>Total</th></tr></thead>
+                                <tbody id="dxTable" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <table class="w-full text-sm"><tbody id="dxMeasures" class="divide-y divide-slate-100"></tbody></table>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-1">Predictive values across prevalence</h3>
+                        <p class="text-xs text-slate-500 mb-3">For the current strategy. Dots mark the current prevalence.</p>
+                        <div class="relative h-60 w-full"><canvas id="dxChart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="dxNote"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        // --- normal quantile (Acklam) and CDF; verified with R ---
+        function qnorm(p) { const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924], b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857], c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878], d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742], pl = 0.02425; let q, r;
+            if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+            if (p <= 1 - pl) { q = p - 0.5; r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+            q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+        function pnorm(x) { const t = 1 / (1 + 0.2316419 * Math.abs(x)), y = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); const p = 1 - Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI) * y; return x >= 0 ? p : 1 - p; }
+        // n in group 1 with r group-0 subjects per group-1 subject (r = 1 matches power.prop.test)
+        function nTwoProp(p1, p0, alpha, power, r = 1) { const za = qnorm(1 - alpha / 2), zb = qnorm(power), pb = (p1 + r * p0) / (1 + r);
+            return Math.pow(za * Math.sqrt((1 + 1 / r) * pb * (1 - pb)) + zb * Math.sqrt(p1 * (1 - p1) + p0 * (1 - p0) / r), 2) / Math.pow(p1 - p0, 2); }
+        function powerTwoProp(p1, p0, alpha, n1, r = 1) { const za = qnorm(1 - alpha / 2), pb = (p1 + r * p0) / (1 + r);
+            return pnorm((Math.abs(p1 - p0) * Math.sqrt(n1) - za * Math.sqrt((1 + 1 / r) * pb * (1 - pb))) / Math.sqrt(p1 * (1 - p1) + p0 * (1 - p0) / r)); }
+
+        // ---------- Part 1 ----------
+        const MODES = {
+            prev: { label: 'Prevalence survey (precision)', inputs: [['p', 'Expected prevalence (%)', 1, 50, 0.5, 24], ['d', 'Precision ± (percentage points)', 0.5, 10, 0.5, 3], ['deff', 'Design effect', 1, 4, 0.1, 2], ['nr', 'Non-response (%)', 0, 40, 1, 10]] },
+            cohort: { label: 'Cohort / RCT (two proportions)', inputs: [['p0', 'Risk in unexposed / control (%)', 1, 50, 0.5, 10], ['rr', 'Risk ratio to detect', 0.2, 4, 0.05, 2], ['pow', 'Power (%)', 50, 99, 1, 80], ['alpha', 'Two-sided α (%)', 1, 10, 1, 5], ['loss', 'Loss to follow-up (%)', 0, 40, 1, 15]] },
+            cc: { label: 'Case-control', inputs: [['p0', 'Exposure among controls (%)', 2, 80, 1, 30], ['or', 'Odds ratio to detect', 0.2, 5, 0.05, 2], ['r', 'Controls per case', 1, 6, 1, 1], ['pow', 'Power (%)', 50, 99, 1, 80], ['alpha', 'Two-sided α (%)', 1, 10, 1, 5]] }
+        };
+        let mode = 'cohort', ssChart;
+        $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-m="${k}" class="md text-left px-3 py-2 text-sm rounded-lg border">${m.label}</button>`).join('');
+        document.querySelectorAll('.md').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; buildInputs(); }));
+        function buildInputs() {
+            document.querySelectorAll('.md').forEach(b => b.className = `md text-left px-3 py-2 text-sm rounded-lg border ${b.dataset.m === mode ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-200 hover:bg-slate-50'}`);
+            $('ssInputs').innerHTML = MODES[mode].inputs.map(([id, lab, mn, mx, st, v]) => `<label class="block text-sm">${lab}: <strong id="${id}V"></strong><input id="${id}" type="range" min="${mn}" max="${mx}" step="${st}" value="${v}" class="w-full"></label>`).join('');
+            MODES[mode].inputs.forEach(([id]) => $(id).addEventListener('input', ss));
+            ss();
+        }
+        const card = (lab, val, sub, color = 'text-slate-900') => `<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">${lab}</div><div class="text-2xl font-bold ${color} mt-1">${val}</div><div class="text-xs text-slate-500">${sub || ''}</div></div>`;
+        const fmt = x => isFinite(x) ? Math.ceil(x).toLocaleString() : '—';
+
+        function ss() {
+            const v = Object.fromEntries(MODES[mode].inputs.map(([id]) => [id, +$(id).value]));
+            MODES[mode].inputs.forEach(([id]) => $(id + 'V').textContent = v[id]);
+            let labels = [], series = [], target = null, note = '', title = '', yLab = '';
+            if (mode === 'prev') {
+                const z = qnorm(0.975), p = v.p / 100, d = v.d / 100, n0 = z * z * p * (1 - p) / (d * d);
+                const nD = Math.ceil(n0) * v.deff, nF = nD / (1 - v.nr / 100);
+                $('ssCards').innerHTML = card('Simple random sample', fmt(n0)) + card('With design effect', fmt(nD), `× ${v.deff}`) + card('People to approach', fmt(nF), `after ${v.nr}% non-response`, 'text-sky-600');
+                title = 'Required n (simple random sample) by desired precision'; yLab = 'n';
+                for (let dd = 1; dd <= 10; dd += 0.5) { labels.push(`±${dd}`); series.push(Math.ceil(z * z * p * (1 - p) / Math.pow(dd / 100, 2))); }
+                note = `To estimate a prevalence of about ${v.p}% within ±${v.d} points, you need ${fmt(n0)} people with simple random sampling. Clustering (DEFF ${v.deff}) and ${v.nr}% non-response raise this to ${fmt(nF)}. Halving the margin of error quadruples the sample, as the curve shows.`;
+            } else {
+                const alpha = v.alpha / 100, pow = v.pow / 100;
+                let p1, p0, r = 1;
+                if (mode === 'cohort') { p0 = v.p0 / 100; p1 = Math.min(p0 * v.rr, 0.99); }
+                else { p0 = v.p0 / 100; p1 = v.or * p0 / (1 + p0 * (v.or - 1)); r = v.r; }
+                const n1 = nTwoProp(p1, p0, alpha, pow, r);
+                if (mode === 'cohort') {
+                    const nAdj = Math.ceil(n1) / (1 - v.loss / 100);
+                    $('ssCards').innerHTML = card('Per group', fmt(n1), `p₁ = ${(p1 * 100).toFixed(1)}% vs p₀ = ${(p0 * 100).toFixed(1)}%`) + card('Total', fmt(2 * Math.ceil(n1))) + card('Per group after loss', fmt(nAdj), `${v.loss}% loss to follow-up`, 'text-sky-600');
+                    note = `To detect RR = ${v.rr} (${(p0 * 100).toFixed(1)}% → ${(p1 * 100).toFixed(1)}%) with ${v.pow}% power at α = ${alpha}, enrol ${fmt(n1)} per group, or ${fmt(nAdj)} allowing for ${v.loss}% loss. Try a rarer outcome or an RR closer to 1 and watch n explode.`;
+                } else {
+                    $('ssCards').innerHTML = card('Cases', fmt(n1), `exposure ${(p1 * 100).toFixed(1)}% in cases`) + card('Controls', fmt(Math.ceil(n1) * r), `${r} per case`) + card('Total', fmt(Math.ceil(n1) * (1 + r)), '', 'text-sky-600');
+                    const n1r1 = nTwoProp(p1, p0, alpha, pow, 1);
+                    note = `Detecting OR = ${v.or} with ${(p0 * 100).toFixed(0)}% exposure in controls needs ${fmt(n1)} cases with ${r} control(s) each.${r > 1 ? ` Compared with 1:1 (${fmt(n1r1)} cases), extra controls save ${fmt(n1r1 - n1)} cases. That is valuable when cases are scarce, but gains are small beyond about 4 controls per case.` : ' Increase controls per case to see how many fewer cases you need.'}`;
+                }
+                title = `Power by sample size (${mode === 'cohort' ? 'per group' : 'cases'})`; yLab = 'Power (%)';
+                const maxN = Math.max(50, Math.ceil(n1 * 2));
+                for (let i = 1; i <= 30; i++) { const n = Math.round(maxN * i / 30); labels.push(n); series.push(+(powerTwoProp(p1, p0, alpha, n, r) * 100).toFixed(1)); }
+                target = labels.map(() => v.pow);
+            }
+            $('ssChartTitle').textContent = title; $('ssNote').textContent = note;
+            const datasets = [{ label: yLab, data: series, borderColor: '#0ea5e9', backgroundColor: 'rgba(14,165,233,.12)', fill: true, pointRadius: 0, borderWidth: 2 }];
+            if (target) datasets.push({ label: 'Target power', data: target, borderColor: '#f43f5e', borderDash: [6, 4], pointRadius: 0, borderWidth: 2 });
+            if (ssChart) ssChart.destroy();
+            ssChart = new Chart($('ssChart'), { type: 'line', data: { labels, datasets }, options: { responsive: true, maintainAspectRatio: false,
+                scales: { x: { title: { display: true, text: mode === 'prev' ? 'Precision (percentage points)' : 'Sample size' }, ticks: { maxTicksLimit: 10 } }, y: { beginAtZero: true, max: mode === 'prev' ? undefined : 100, title: { display: true, text: yLab } } } } });
+        }
+        buildInputs();
+
+        // ---------- Part 2 ----------
+        const DX = {
+            'Hypertension screen (lecture)': { se1: 92, sp1: 85, prev: 20, combo: 'none' },
+            'HIV RDT in low-prevalence group': { se1: 99.5, sp1: 99.5, prev: 0.5, combo: 'none' },
+            'HIV: two RDTs in series': { se1: 99.5, sp1: 99.5, prev: 0.5, combo: 'serial', se2: 99.5, sp2: 99.8 },
+            'Malaria RDT, low transmission': { se1: 95, sp1: 95, prev: 2, combo: 'none' },
+            'Emergency triage: two signs in parallel': { se1: 80, sp1: 90, prev: 15, combo: 'parallel', se2: 75, sp2: 92 }
+        };
+        const dxIds = ['se1', 'sp1', 'prev', 'se2', 'sp2'];
+        let dxChart;
+        $('dxPresets').innerHTML = Object.keys(DX).map(k => `<button data-k="${k}" class="text-left px-3 py-2 text-sm rounded-lg border border-slate-200 hover:border-sky-400 hover:bg-sky-50">${k}</button>`).join('');
+        $('dxPresets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+            const p = DX[b.dataset.k]; ['se1', 'sp1', 'prev'].forEach(id => $(id).value = p[id]); $('combo').value = p.combo;
+            if (p.se2) { $('se2').value = p.se2; $('sp2').value = p.sp2; } dx();
+        }));
+        const pc = x => (x * 100).toFixed(x > 0.9999 ? 3 : x > 0.999 || x < 0.001 ? 2 : 1) + '%';
+        const netAcc = (se1, sp1, se2, sp2, combo) => combo === 'serial' ? [se1 * se2, 1 - (1 - sp1) * (1 - sp2)] : combo === 'parallel' ? [1 - (1 - se1) * (1 - se2), sp1 * sp2] : [se1, sp1];
+        const ppvF = (se, sp, P) => se * P / (se * P + (1 - sp) * (1 - P));
+        const npvF = (se, sp, P) => sp * (1 - P) / (sp * (1 - P) + (1 - se) * P);
+
+        function dx() {
+            const v = Object.fromEntries(dxIds.map(id => [id, +$(id).value]));
+            dxIds.forEach(id => $(id + 'Val').textContent = v[id]);
+            const combo = $('combo').value;
+            ['se2', 'sp2'].forEach(id => $(id).disabled = combo === 'none');
+            const [se, sp] = netAcc(v.se1 / 100, v.sp1 / 100, v.se2 / 100, v.sp2 / 100, combo), P = v.prev / 100;
+            const N = P < 0.02 ? 100000 : 1000, D = N * P, ND = N - D, TP = D * se, FN = D - TP, TN = ND * sp, FP = ND - TN;
+            const r1 = x => x < 10 ? x.toFixed(1) : Math.round(x).toLocaleString();
+            $('dxPer').textContent = `Per ${N.toLocaleString()} people tested`;
+            $('dxStrategy').textContent = combo === 'none' ? 'Single test' : `${combo === 'serial' ? 'Serial' : 'Parallel'} testing: net Se ${pc(se)}, net Sp ${pc(sp)}`;
+            $('dxTable').innerHTML = `
+                <tr><td class="text-left font-semibold py-2">Disease +</td><td class="text-emerald-700 font-semibold">${r1(TP)}</td><td class="text-rose-600">${r1(FN)}</td><td class="text-slate-400">${r1(D)}</td></tr>
+                <tr><td class="text-left font-semibold py-2">Disease −</td><td class="text-rose-600">${r1(FP)}</td><td class="text-emerald-700 font-semibold">${r1(TN)}</td><td class="text-slate-400">${r1(ND)}</td></tr>
+                <tr><td class="text-left text-slate-400 py-2">Total</td><td class="text-slate-400">${r1(TP + FP)}</td><td class="text-slate-400">${r1(FN + TN)}</td><td class="text-slate-400">${N.toLocaleString()}</td></tr>`;
+            const ppv = ppvF(se, sp, P), npv = npvF(se, sp, P), lrp = se / (1 - sp), lrn = (1 - se) / sp;
+            const row = (k, val, strong) => `<tr><td class="py-2 ${strong ? 'font-semibold' : ''}">${k}</td><td class="text-right ${strong ? 'font-bold' : ''}">${val}</td></tr>`;
+            $('dxMeasures').innerHTML = row('Sensitivity (net)', pc(se)) + row('Specificity (net)', pc(sp)) + row('PPV', pc(ppv), true) + row('NPV', pc(npv), true)
+                + row('LR+', isFinite(lrp) ? (lrp >= 100 ? Math.round(lrp).toLocaleString() : lrp.toFixed(1)) : '∞') + row('LR−', lrn.toFixed(3))
+                + row('Pre-test probability', pc(P)) + row('Post-test prob. if positive', pc(ppv)) + row('Post-test prob. if negative', pc(1 - npv));
+            const falseShare = FP / (TP + FP);
+            let note = `Of ${r1(TP + FP)} positives per ${N.toLocaleString()} tested, ${r1(FP)} (${pc(falseShare)}) are false. `;
+            if (ppv < 0.5) note += `With prevalence only ${v.prev}%, most positives are false even though the test looks accurate. Confirm positives with a second, different test (try serial testing).`;
+            else if (combo === 'serial') note += `Serial testing raised specificity to ${pc(sp)} and PPV to ${pc(ppv)}, but sensitivity fell to ${pc(se)}: more cases are missed (${r1(FN)} per ${N.toLocaleString()}).`;
+            else if (combo === 'parallel') note += `Parallel testing raised sensitivity to ${pc(se)} (only ${r1(FN)} missed per ${N.toLocaleString()}) at the cost of more false positives (specificity ${pc(sp)}). Appropriate when missing a case is dangerous.`;
+            else note += `A positive result raises the probability of disease from ${pc(P)} to ${pc(ppv)} (LR+ ${lrp.toFixed(1)}). A negative result lowers it to ${pc(1 - npv)} (LR− ${lrn.toFixed(2)}). Move the prevalence slider: Se and Sp stay fixed, but PPV and NPV change.`;
+            $('dxNote').textContent = note;
+            const xs = [...new Set([0.1, 0.5, 1, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 40, 50, 60, v.prev])].sort((a, b) => a - b);
+            const data = { labels: xs.map(x => x + '%'), datasets: [
+                { label: 'PPV', data: xs.map(x => +(ppvF(se, sp, x / 100) * 100).toFixed(1)), borderColor: '#f43f5e', pointRadius: xs.map(x => x === v.prev ? 6 : 0), borderWidth: 2 },
+                { label: 'NPV', data: xs.map(x => +(npvF(se, sp, x / 100) * 100).toFixed(1)), borderColor: '#0ea5e9', pointRadius: xs.map(x => x === v.prev ? 6 : 0), borderWidth: 2 }] };
+            if (dxChart) { dxChart.data = data; dxChart.update('none'); return; }
+            dxChart = new Chart($('dxChart'), { type: 'line', data, options: { responsive: true, maintainAspectRatio: false,
+                scales: { x: { title: { display: true, text: 'Prevalence' } }, y: { min: 0, max: 100, title: { display: true, text: '%' } } } } });
+        }
+        [...dxIds, 'combo'].forEach(id => $(id).addEventListener('input', dx));
+        dx();
+    </script>
+</body>
+</html>

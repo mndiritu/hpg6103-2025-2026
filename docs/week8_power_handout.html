@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8 Study Guide: Power, Sample Size &amp; Diagnostic Accuracy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+            pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10.5px; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 8 • Enhanced Study Guide</div>
+                <h1>Power, Sample Size &amp; Diagnostic Test Accuracy</h1>
+                <p>Designing studies that can answer their question, and judging how well we measure</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week8_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Explain Type I and Type II errors, define power, and interpret p-values and confidence intervals correctly.</li>
+                    <li>Identify the determinants of sample size, and calculate sample sizes for prevalence surveys, cohort/RCT comparisons and case-control studies.</li>
+                    <li>Adjust sample sizes for clustering (design effect), loss to follow-up and non-response.</li>
+                    <li>Define and calculate sensitivity, specificity, PPV, NPV and likelihood ratios, and explain how prevalence changes predictive values.</li>
+                    <li>Calculate the net accuracy of serial and parallel testing strategies.</li>
+                    <li>Explain how misclassification biases measures of association.</li>
+                    <li>Recognise biases in diagnostic accuracy studies (spectrum, verification, incorporation) and in screening evaluation (lead-time, length, overdiagnosis).</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Why This Lecture Matters</h2>
+            <p>Many studies fail at the <strong>design stage</strong>, not at analysis. Three common problems:</p>
+            <div class="grid three">
+                <div class="card"><h4 style="color:var(--rose)">Underpowered</h4><p>Too small to detect a real effect. "No significant difference" is uninformative, and such studies that <em>do</em> reach significance tend to exaggerate effects.</p></div>
+                <div class="card"><h4 style="color:var(--amber)">"Significant" but trivial</h4><p>Very large samples (registries, EHRs, national surveys) make tiny, unimportant differences statistically significant.</p></div>
+                <div class="card"><h4 style="color:var(--sky)">Poor measurement</h4><p>Inaccurate tests or outcome definitions cause misclassification, which biases results however large the sample.</p></div>
+            </div>
+            <p>As epidemiologists, we must judge whether evidence is <strong>robust</strong>: adequately powered, precisely estimated and validly measured.</p>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>Hypothesis Testing, Errors and Power</h2>
+            <p>The <strong>null hypothesis</strong> (H₀) assumes no association (e.g. RR = 1). The <strong>alternative</strong> (H₁) assumes there is one. We ask: <em>if H₀ were true, how compatible are our data with it?</em></p>
+            <table>
+                <thead><tr><th></th><th>H₀ true (no real effect)</th><th>H₀ false (real effect)</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Reject H₀</strong> ("significant")</td><td><strong>Type I error</strong> (false positive). Probability = α, usually 0.05.</td><td>Correct. Probability = <strong>power</strong> = 1 − β.</td></tr>
+                    <tr><td><strong>Do not reject H₀</strong></td><td>Correct. Probability = 1 − α.</td><td><strong>Type II error</strong> (false negative). Probability = β, usually 0.10–0.20.</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Power</strong> is the probability of detecting an effect of a specified size, if it truly exists. The conventional target is 80% or 90%. Power depends on the effect size you assume, so always state it.</p>
+
+            <h3>What a p-value is, and what it is not</h3>
+            <div class="callout sky">
+                <span class="label">Definition</span>
+                <p>The p-value is the probability, <em>if H₀ and all model assumptions were true</em>, of obtaining a result at least as extreme as the one observed. It is the tail area of the null distribution beyond the observed estimate. Smaller p means the data are less compatible with H₀.</p>
+            </div>
+            <table>
+                <thead><tr><th style="width:30%">A p-value is NOT…</th><th>Because…</th></tr></thead>
+                <tbody>
+                    <tr><td>The probability that H₀ is true</td><td>It is computed <em>assuming</em> H₀ is true. P(data | H₀) ≠ P(H₀ | data).</td></tr>
+                    <tr><td>A measure of effect size</td><td>A tiny effect gives p &lt; 0.001 in a huge sample. A large effect gives p = 0.2 in a small one.</td></tr>
+                    <tr><td>Proof of validity</td><td>A biased or confounded study can produce very small p-values.</td></tr>
+                    <tr><td>A decision rule for practice</td><td>Clinical and public health decisions need effect size, precision, cost and values.</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Report effect estimates with confidence intervals</strong> (Week 6), and use p-values as one piece of evidence. Beware <strong>multiple testing</strong>: with 20 independent tests at α = 0.05, on average one will be "significant" by chance. Pre-specify primary outcomes and adjust where appropriate (e.g. Bonferroni, false discovery rate).</p>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>What Determines Sample Size?</h2>
+            <table>
+                <thead><tr><th style="width:24%">Factor</th><th>Effect on required n</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Effect size</strong></td><td>Smaller effects need much larger samples. n scales with 1/(difference)², so halving the difference roughly quadruples n.</td></tr>
+                    <tr><td><strong>Baseline risk</strong></td><td>Rare outcomes need larger samples. Power depends on the number of <em>events</em>.</td></tr>
+                    <tr><td><strong>Significance level (α)</strong></td><td>Stricter α (e.g. 0.01) needs a larger n.</td></tr>
+                    <tr><td><strong>Power (1 − β)</strong></td><td>Higher power needs a larger n. 90% needs about 34% more than 80%.</td></tr>
+                    <tr><td><strong>Variability</strong></td><td>More variance (continuous outcomes) needs a larger n.</td></tr>
+                    <tr><td><strong>Design</strong></td><td>Matching and balanced allocation help. Clustering hurts (design effect). Unequal allocation needs a larger total n.</td></tr>
+                    <tr><td><strong>Attrition</strong></td><td>Inflate for expected loss to follow-up or non-response: n / (1 − L).</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Sample Size Calculations</h2>
+
+            <h3>4a. Estimating a prevalence (descriptive survey)</h3>
+            <p style="text-align:center"><span class="formula">n = z²<sub>1−α/2</sub> × p(1 − p) / d²</span></p>
+            <p>p = expected prevalence; d = desired absolute precision (half-width of the 95% CI).</p>
+            <div class="callout emerald">
+                <span class="label">Worked example: hypertension survey in a county</span>
+                <p>Expected prevalence 24%, precision ±3 percentage points, 95% confidence: n = 1.96² × 0.24 × 0.76 / 0.03² = <strong>779</strong>.</p>
+                <ul>
+                    <li>Two-stage cluster sampling with design effect 2: 779 × 2 = <strong>1,557</strong></li>
+                    <li>Expected non-response 10%: 1,557 / 0.9 = <strong>1,730</strong> adults to approach</li>
+                </ul>
+                <p style="font-size:13px">If prevalence is unknown, p = 0.5 gives the most conservative (largest) n.</p>
+            </div>
+
+            <h3>4b. Comparing two proportions (cohort or RCT)</h3>
+            <p style="text-align:center"><span class="formula">n per group = [z<sub>1−α/2</sub>√(2p̄(1−p̄)) + z<sub>1−β</sub>√(p₁(1−p₁) + p₀(1−p₀))]² / (p₁ − p₀)²</span></p>
+            <p>p₀ = risk in unexposed; p₁ = risk in exposed (p₀ × RR); p̄ = (p₁ + p₀)/2. z<sub>0.975</sub> = 1.96; z<sub>0.80</sub> = 0.84; z<sub>0.90</sub> = 1.28.</p>
+            <div class="callout emerald">
+                <span class="label">Worked example: cohort</span>
+                <p>Baseline risk 10%, RR to detect = 2 (so p₁ = 20%), α = 0.05, power 80%: <strong>199 per group</strong> (398 total). With 15% expected loss to follow-up: 199 / 0.85 = <strong>235 per group</strong>.</p>
+                <p style="font-size:13px">With only 100 per group, power to detect RR = 2 is only <strong>51%</strong>, about a coin toss.</p>
+            </div>
+
+            <h3>4c. Case-control studies</h3>
+            <p>Specify the expected OR and the exposure prevalence among controls (p₀). The exposure prevalence among cases is p₁ = OR·p₀ / [1 + p₀(OR − 1)]. With r controls per case:</p>
+            <p style="text-align:center"><span class="formula">n cases = [z<sub>1−α/2</sub>√((1 + 1/r) p̄(1−p̄)) + z<sub>1−β</sub>√(p₁(1−p₁) + p₀(1−p₀)/r)]² / (p₁ − p₀)²</span>, &nbsp; p̄ = (p₁ + r·p₀)/(1 + r)</p>
+            <div class="callout emerald">
+                <span class="label">Worked example: diminishing returns of extra controls</span>
+                <p>OR = 2, exposure in controls 30% (so p₁ = 46%), α = 0.05, power 80%:</p>
+                <table style="background:#fff">
+                    <thead><tr><th>Controls per case (r)</th><th>Cases needed</th><th>Controls</th><th>Total</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>141</td><td>141</td><td>282</td></tr>
+                        <tr><td>2</td><td>105</td><td>210</td><td>315</td></tr>
+                        <tr><td>3</td><td>92</td><td>276</td><td>368</td></tr>
+                        <tr><td>4</td><td>86</td><td>344</td><td>430</td></tr>
+                    </tbody>
+                </table>
+                <p>When cases are scarce (rare disease), adding controls gains power. Beyond about 4 controls per case, the gain is negligible.</p>
+            </div>
+
+            <h3>4d. Clustered designs</h3>
+            <p>When participants are sampled or randomised in clusters (villages, schools, facilities), people within a cluster are correlated. Inflate n by the <strong>design effect</strong>:</p>
+            <p style="text-align:center"><span class="formula">DEFF = 1 + (m − 1) × ICC</span></p>
+            <p>m = average cluster size; ICC = intracluster correlation. Even a small ICC matters with large clusters: m = 50 and ICC = 0.02 give DEFF = 1.98, which nearly doubles the sample. More clusters of smaller size are more efficient than fewer large ones.</p>
+
+            <div class="callout">
+                <span class="label">R corner (tested)</span>
+<pre># Two proportions: cohort / RCT
+power.prop.test(p1 = 0.10, p2 = 0.20, power = 0.80)   # n = 199 per group
+power.prop.test(n = 100, p1 = 0.10, p2 = 0.20)        # power = 0.51
+# Case-control, 1:1 (exposure 30% in controls, OR = 2)
+p0 &lt;- 0.30; p1 &lt;- 2 * p0 / (1 + p0)                   # 0.4615
+power.prop.test(p1 = p0, p2 = p1, power = 0.80)       # n = 141 cases (and controls)
+# Prevalence survey
+ceiling(qnorm(0.975)^2 * 0.24 * 0.76 / 0.03^2)        # 779</pre>
+                <p>For unequal ratios, clusters and survival outcomes, use <code>epiR</code> (<code>epi.sscc</code>, <code>epi.sscohortc</code>), <code>pwr</code>, or simulation.</p>
+            </div>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Why Diagnostic Accuracy Matters</h2>
+            <p>Outcomes and exposures are often defined with <strong>imperfect tests</strong>: rapid diagnostic tests, BP readings, questionnaires, verbal autopsy, ICD codes in routine data. Imperfect tests cause <strong>misclassification</strong>:</p>
+            <table>
+                <thead><tr><th style="width:26%">Type</th><th>Definition</th><th style="width:34%">Effect on association</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Non-differential</strong></td><td>Error rates are the same in the groups being compared (e.g. exposure misclassified equally in cases and controls)</td><td>For a binary variable, usually <strong>biases toward the null</strong>. It dilutes real associations.</td></tr>
+                    <tr><td><strong>Differential</strong></td><td>Error rates differ between groups (e.g. recall bias: cases remember exposures better)</td><td>Can bias <strong>in either direction</strong>, toward or away from the null</td></tr>
+                </tbody>
+            </table>
+            <p>Misclassification also distorts frequency estimates: a test with imperfect specificity <em>inflates</em> prevalence when the true prevalence is low. This is why serosurveys adjust estimates using known Se and Sp (the Rogan-Gladen estimator).</p>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Measures of Test Accuracy</h2>
+            <table>
+                <thead><tr><th></th><th>Test positive</th><th>Test negative</th><th>Total</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Disease present</strong></td><td>True positive (TP)</td><td>False negative (FN)</td><td>TP + FN</td></tr>
+                    <tr><td><strong>Disease absent</strong></td><td>False positive (FP)</td><td>True negative (TN)</td><td>FP + TN</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead><tr><th style="width:22%">Measure</th><th style="width:26%">Formula</th><th>Question it answers</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Sensitivity (Se)</strong></td><td><span class="formula">TP / (TP + FN)</span></td><td>Among people <em>with</em> disease, what proportion test positive? (Does the test find cases?)</td></tr>
+                    <tr><td><strong>Specificity (Sp)</strong></td><td><span class="formula">TN / (FP + TN)</span></td><td>Among people <em>without</em> disease, what proportion test negative? (Does it avoid false alarms?)</td></tr>
+                    <tr><td><strong>Positive predictive value (PPV)</strong></td><td><span class="formula">TP / (TP + FP)</span></td><td>Given a positive test, what is the probability of disease?</td></tr>
+                    <tr><td><strong>Negative predictive value (NPV)</strong></td><td><span class="formula">TN / (TN + FN)</span></td><td>Given a negative test, what is the probability of no disease?</td></tr>
+                    <tr><td><strong>Positive likelihood ratio (LR+)</strong></td><td><span class="formula">Se / (1 − Sp)</span></td><td>How much a positive result raises the odds of disease</td></tr>
+                    <tr><td><strong>Negative likelihood ratio (LR−)</strong></td><td><span class="formula">(1 − Se) / Sp</span></td><td>How much a negative result lowers the odds of disease</td></tr>
+                </tbody>
+            </table>
+            <p>Mnemonics: <strong>SnNout</strong>: a highly <em>sensitive</em> test, when <em>negative</em>, rules disease <em>out</em>. <strong>SpPin</strong>: a highly <em>specific</em> test, when <em>positive</em>, rules disease <em>in</em>.</p>
+
+            <h3>Predictive values depend on prevalence</h3>
+            <p>Se and Sp are (roughly) properties of the test. PPV and NPV also depend on the <strong>prevalence</strong> (pre-test probability) in the population tested:</p>
+            <p style="text-align:center"><span class="formula">PPV = Se·P / [Se·P + (1 − Sp)(1 − P)]</span></p>
+            <div class="callout rose">
+                <span class="label">The same excellent test in two settings</span>
+                <p>An HIV rapid test with Se = Sp = 99.5% has PPV = <strong>50%</strong> at 0.5% prevalence (low-risk general population) but <strong>91%</strong> at 5% prevalence. In low-prevalence settings, half of all positives would be false. That is why Kenya and WHO use <strong>testing algorithms</strong> in which a reactive first test is confirmed by a second, different assay before diagnosis.</p>
+            </div>
+
+            <h3>Likelihood ratios and Bayes' theorem</h3>
+            <p>Post-test odds = pre-test odds × LR. Convert probability to odds with p/(1 − p), and back with odds/(1 + odds). An LR+ above 10 or an LR− below 0.1 causes large shifts in probability; LRs near 1 barely change anything. Unlike PPV, LRs carry over between settings, so a clinician can apply them to their own patient's pre-test probability.</p>
+
+            <h3>Cut-offs and ROC curves</h3>
+            <p>For continuous tests (blood pressure, glucose, HbA1c, MUAC), the cut-off trades sensitivity against specificity. The <strong>ROC curve</strong> plots Se against 1 − Sp across all cut-offs. The <strong>area under the curve</strong> (AUC, or c-statistic) summarises discrimination: 0.5 is chance and 1.0 is perfect. Choose a cut-off according to the consequences of each error: high sensitivity for dangerous, treatable diseases, and high specificity when confirmation is costly or harmful. The same tool evaluates machine-learning risk models.</p>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Combining Tests: Serial and Parallel</h2>
+            <table>
+                <thead><tr><th style="width:16%">Strategy</th><th>Rule</th><th>Net sensitivity</th><th>Net specificity</th><th style="width:24%">Use when</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Serial</strong></td><td>Positive only if <em>both</em> tests are positive</td><td>Se₁ × Se₂ (falls)</td><td>1 − (1 − Sp₁)(1 − Sp₂) (rises)</td><td>Confirming a diagnosis; false positives are costly (e.g. HIV algorithms)</td></tr>
+                    <tr><td><strong>Parallel</strong></td><td>Positive if <em>either</em> test is positive</td><td>1 − (1 − Se₁)(1 − Se₂) (rises)</td><td>Sp₁ × Sp₂ (falls)</td><td>Missing a case is dangerous (e.g. emergency triage)</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:13px;color:var(--muted)">These formulas assume the two tests' errors are independent given disease status. Repeating the <em>same</em> test (e.g. two BP readings) usually violates this, so the real gain is smaller.</p>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Applied Example: Hypertension Screening (with Model Answers)</h2>
+            <div class="callout amber">
+                <span class="label">Scenario</span>
+                <p>A community screening programme uses a single automated BP reading on 1,000 adults. Sensitivity 92%, specificity 85%, prevalence 20%.</p>
+            </div>
+            <table>
+                <thead><tr><th></th><th>Screen positive</th><th>Screen negative</th><th>Total</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Hypertensive</strong></td><td>184 (TP)</td><td>16 (FN)</td><td>200</td></tr>
+                    <tr><td><strong>Not hypertensive</strong></td><td>120 (FP)</td><td>680 (TN)</td><td>800</td></tr>
+                    <tr><td><strong>Total</strong></td><td>304</td><td>696</td><td>1,000</td></tr>
+                </tbody>
+            </table>
+            <ul>
+                <li><strong>PPV</strong> = 184 / 304 = <strong>60.5%</strong>. About 4 in 10 people referred don't have hypertension.</li>
+                <li><strong>NPV</strong> = 680 / 696 = <strong>97.7%</strong>. A negative screen is reassuring.</li>
+                <li><strong>LR+</strong> = 0.92 / 0.15 = 6.1; <strong>LR−</strong> = 0.08 / 0.85 = 0.09.</li>
+            </ul>
+            <div class="grid">
+                <div class="card"><h4>Workload implications</h4><p>304 referrals per 1,000 screened, 120 of them false alarms. In a county screening 100,000 adults, that is about 12,000 unnecessary clinic visits, a big load on primary care.</p></div>
+                <div class="card"><h4>Ethical implications</h4><p>False positives cause anxiety, labelling and possibly unnecessary lifelong medication. The 16 false negatives are falsely reassured and may delay care. Screening programmes need confirmation pathways and follow-up capacity.</p></div>
+            </div>
+            <p><strong>Improving the programme:</strong> confirm screen-positives with repeat readings on separate days or ambulatory monitoring (serial testing). If the second test were independent with the same accuracy, net specificity would rise to 97.8% and PPV to about 90%, at the cost of sensitivity falling to 84.6%.</p>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Biases in Evaluating Tests and Screening</h2>
+            <h3>In diagnostic accuracy studies</h3>
+            <table>
+                <thead><tr><th style="width:24%">Bias</th><th>What happens</th><th style="width:28%">Effect</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Spectrum bias</strong></td><td>Test evaluated in very sick cases vs. healthy controls instead of the people it will be used on</td><td>Overestimates Se and Sp</td></tr>
+                    <tr><td><strong>Verification (work-up) bias</strong></td><td>Only test-positives get the reference standard</td><td>Overestimates Se, underestimates Sp</td></tr>
+                    <tr><td><strong>Incorporation bias</strong></td><td>The index test is part of the reference standard</td><td>Overestimates accuracy</td></tr>
+                    <tr><td><strong>Imperfect reference standard</strong></td><td>The "gold standard" itself misclassifies</td><td>Biases accuracy estimates (direction varies)</td></tr>
+                    <tr><td><strong>Review bias</strong></td><td>Results interpreted with knowledge of the other test</td><td>Overestimates agreement</td></tr>
+                </tbody>
+            </table>
+            <p>Report diagnostic studies using the <strong>STARD</strong> guidelines, and appraise them with <strong>QUADAS-2</strong>.</p>
+            <h3>In screening programme evaluation</h3>
+            <div class="grid">
+                <div class="card"><h4>Lead-time bias</h4><p>Screening moves diagnosis earlier without changing time of death, so "survival from diagnosis" looks longer even if mortality is unchanged.</p></div>
+                <div class="card"><h4>Length bias</h4><p>Screening preferentially finds slow-growing disease (long pre-clinical phase), so screen-detected cases look as if they have a better prognosis.</p></div>
+                <div class="card"><h4>Overdiagnosis</h4><p>Detects disease that would never have caused symptoms (e.g. some prostate and thyroid cancers). The extreme form of length bias.</p></div>
+                <div class="card"><h4>Healthy volunteer effect</h4><p>People who attend screening are healthier than those who don't.</p></div>
+            </div>
+            <p><strong>The remedy:</strong> evaluate screening with <strong>randomised trials</strong> using <strong>disease-specific (and all-cause) mortality</strong> as the outcome, not survival time from diagnosis. See the Week 10 Screening Evaluator for an interactive treatment.</p>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Key Takeaways</h2>
+            <ol>
+                <li><strong>Power and sample size</strong> decide whether a study can reliably detect the effects that matter. Calculate them before data collection, with stated assumptions.</li>
+                <li><strong>p-values</strong> measure compatibility with H₀, not truth, effect size or importance. Report estimates with CIs.</li>
+                <li><strong>Type I and II errors</strong> are controlled by design choices (α, power, sample size).</li>
+                <li><strong>Sensitivity and specificity</strong> describe the test. <strong>PPV and NPV</strong> also depend on prevalence. Likelihood ratios carry over between settings.</li>
+                <li><strong>Misclassification</strong> biases associations: usually toward the null if non-differential, in either direction if differential.</li>
+                <li><strong>Screening</strong> must be judged on mortality in trials, because lead-time and length bias make survival look better.</li>
+            </ol>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Key Terms</h2>
+            <dl>
+                <dt>Type I error (α)</dt><dd>Rejecting a true null hypothesis (false positive).</dd>
+                <dt>Type II error (β)</dt><dd>Failing to reject a false null hypothesis (false negative).</dd>
+                <dt>Power</dt><dd>1 − β: probability of detecting an effect of a given size if it exists.</dd>
+                <dt>p-value</dt><dd>Probability, under H₀ and the model, of data at least as extreme as observed.</dd>
+                <dt>Precision (d)</dt><dd>Half-width of the confidence interval targeted by a descriptive survey.</dd>
+                <dt>Design effect</dt><dd>Variance inflation due to clustering: 1 + (m − 1) × ICC.</dd>
+                <dt>Sensitivity / Specificity</dt><dd>Proportion of diseased who test positive / of non-diseased who test negative.</dd>
+                <dt>PPV / NPV</dt><dd>Probability of disease given a positive test / of no disease given a negative test.</dd>
+                <dt>Likelihood ratio</dt><dd>Factor by which a test result changes the odds of disease.</dd>
+                <dt>ROC curve / AUC</dt><dd>Se vs. 1 − Sp across cut-offs; area summarises discrimination.</dd>
+                <dt>Misclassification</dt><dd>Incorrect categorisation of exposure or outcome; non-differential or differential.</dd>
+                <dt>Lead-time / length bias</dt><dd>Spurious survival benefit from earlier diagnosis / from preferential detection of slow disease.</dd>
+            </dl>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>A trial of 60 patients per arm finds no significant difference in mortality (RR 0.70, 95% CI 0.40–1.22). Can you conclude the treatment doesn't work? What would you calculate before designing a new trial?</li>
+                <li>Calculate the sample size to estimate diabetes prevalence (expected 8%) within ±1.5 percentage points with 95% confidence, using cluster sampling (DEFF 1.5) and 15% non-response.</li>
+                <li>A malaria RDT has Se 95% and Sp 95%. Calculate the PPV in a high-transmission area (prevalence 40%) and a low-transmission highland area (prevalence 2%). What are the implications for treatment policy?</li>
+                <li>A TB symptom screen has LR+ = 2 and LR− = 0.3. For a patient with a pre-test probability of 10%, compute the post-test probability after a positive and after a negative screen. Is the screen useful for ruling TB in or out?</li>
+                <li>A new cancer screening programme reports 5-year survival of 85% among screen-detected cases vs. 60% among clinically detected cases. Give three reasons this doesn't prove that screening saves lives.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 9: Sources of Public Health Data in Kenya</span>
+                <p>Many of this week's measurement issues apply to routine data (KHIS), surveys (KDHS, STEPS) and registries. Pick one Kenyan indicator and think about how case definitions and test accuracy could affect it.</p>
+            </div>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapters on random error and screening.</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018. Chapter on assessing the validity and reliability of diagnostic and screening tests.</li>
+            </ul>
+            <h3>Key papers</h3>
+            <ul class="refs">
+                <li>Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. <em>Am Stat</em>. 2016;70(2):129–133.</li>
+                <li>Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. <em>Eur J Epidemiol</em>. 2016;31(4):337–350.</li>
+                <li>Button KS, Ioannidis JPA, Mokrysz C, et al. Power failure: why small sample size undermines the reliability of neuroscience. <em>Nat Rev Neurosci</em>. 2013;14(5):365–376.</li>
+                <li>Bossuyt PM, Reitsma JB, Bruns DE, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. <em>BMJ</em>. 2015;351:h5527.</li>
+                <li>Whiting PF, Rutjes AWS, Westwood ME, et al. QUADAS-2: a revised tool for the quality assessment of diagnostic accuracy studies. <em>Ann Intern Med</em>. 2011;155(8):529–536.</li>
+                <li>Grimes DA, Schulz KF. Uses and abuses of screening tests. <em>Lancet</em>. 2002;359(9309):881–884.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>Lwanga SK, Lemeshow S. <em>Sample Size Determination in Health Studies: A Practical Manual</em>. Geneva: WHO; 1991.</li>
+                <li>Hayes RJ, Moulton LH. <em>Cluster Randomised Trials</em>. 2nd ed. Chapman &amp; Hall/CRC; 2017.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>

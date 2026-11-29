@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8 Quiz: Power, Sample Size & Diagnostic Accuracy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .correct { border-color: #10b981; background-color: #ecfdf5; }
+        .wrong { border-color: #ef4444; background-color: #fef2f2; }
+        .feedback { transition: opacity 0.3s ease-in; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-10">
+
+    <div class="max-w-2xl mx-auto px-4">
+
+        <header class="mb-8 text-center sticky top-0 bg-slate-100 py-4 z-10 border-b border-slate-200 relative">
+            <a href="index.html" class="hidden sm:inline-block absolute left-0 top-1/2 -translate-y-1/2 text-sm text-slate-500 hover:text-slate-900 transition-colors">
+                ← Back
+            </a>
+
+            <h1 class="text-3xl font-bold text-slate-900">Week 8 Knowledge Check</h1>
+            <p class="text-slate-500 mt-1">Topic: Power, Sample Size & Diagnostic Accuracy</p>
+
+            <div class="mt-4 flex justify-center gap-4 text-sm font-semibold">
+                <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm">
+                    Score: <span id="currentScore" class="text-emerald-600">0</span> / 10
+                </div>
+                <button onclick="location.reload()" class="text-sky-600 hover:underline">Reset Quiz</button>
+            </div>
+
+            <a href="index.html" class="sm:hidden block mt-4 text-sm text-slate-500">← Back to Course</a>
+        </header>
+
+        <form id="quizForm" class="space-y-6 pb-20">
+
+            <!-- Question 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="A p-value is P(data at least this extreme | H₀), not P(H₀ | data). It says nothing about effect size, importance or bias.">
+                <h3 class="font-bold text-lg mb-3">1. A study reports p = 0.03 for the association between an exposure and disease. Which interpretation is correct?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>There is a 3% probability that the null hypothesis is true</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>There is a 97% probability that the exposure causes the disease</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>If there were truly no association (and the model is correct), results at least this extreme would occur about 3% of the time</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The effect is large and important</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Absence of evidence is not evidence of absence. A wide CI shows imprecision. A properly powered trial is needed.">
+                <h3 class="font-bold text-lg mb-3">2. A trial with 60 patients per arm finds RR = 0.70 (95% CI 0.40–1.22), p = 0.21. The best conclusion is:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The treatment has no effect</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The study is likely underpowered; the CI is compatible with a 60% reduction and with a 22% increase, so the effect is uncertain</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The treatment is harmful</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The null hypothesis has been proven</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Larger effects are easier to detect. Stricter α, higher power and rarer outcomes all increase the required n.">
+                <h3 class="font-bold text-lg mb-3">3. Which change would REDUCE the required sample size for a cohort study?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Lowering α from 0.05 to 0.01</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Increasing power from 80% to 90%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Studying a rarer outcome</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Targeting a larger effect size (e.g. RR = 3 instead of RR = 1.5)</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="n = 1.96² × 0.24 × 0.76 / 0.03² ≈ 779. With a design effect of 2 for cluster sampling it would double to about 1,557.">
+                <h3 class="font-bold text-lg mb-3">4. To estimate a prevalence expected to be 24% within ±3 percentage points (95% confidence) by simple random sampling, the required sample size is approximately:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>779</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>260</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>1,557</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>8,000</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="For OR = 2 with 30% exposure in controls, the cases needed fall from 141 (1:1) to 105 (1:2), 92 (1:3) and 86 (1:4). The gains shrink quickly.">
+                <h3 class="font-bold text-lg mb-3">5. In a case-control study, increasing the number of controls per case from 1 to 4:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Has no effect on power</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Increases power, but with diminishing returns beyond about 4 controls per case</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Always halves the number of cases needed</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Introduces confounding</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="DEFF = 1 + (m − 1) × ICC = 1 + 29 × 0.05 = 2.45. The sample must be about 2.45 times larger than for simple random sampling.">
+                <h3 class="font-bold text-lg mb-3">6. A cluster survey has 30 households sampled per village and an intracluster correlation of 0.05. The design effect is about:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>1.05</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>30</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>0.05</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>2.45</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="Non-diseased = 800; FP = 800 × 0.15 = 120. TP = 200 × 0.92 = 184. PPV = 184/(184 + 120) = 60.5%.">
+                <h3 class="font-bold text-lg mb-3">7. A screening test has sensitivity 92% and specificity 85%. Among 1,000 adults with 20% prevalence, how many false positives occur, and what is the PPV?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>16 false positives; PPV 92%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>184 false positives; PPV 85%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>120 false positives; PPV ≈ 60%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>680 false positives; PPV ≈ 20%</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="PPV = (0.995 × 0.005)/(0.995 × 0.005 + 0.005 × 0.995) = 50%. At low prevalence even excellent tests give many false positives. Serial testing algorithms address this.">
+                <h3 class="font-bold text-lg mb-3">8. An HIV rapid test has sensitivity and specificity of 99.5%. Its PPV in a group with 0.5% prevalence is about:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>50%: half of positives are false, which is why positives must be confirmed with a second, different test</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>99.5%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>95%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>5%</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Serial: Se = 0.92 × 0.92 = 84.6%; Sp = 1 − (0.15 × 0.15) = 97.8%. Serial testing trades sensitivity for specificity. Parallel testing does the reverse.">
+                <h3 class="font-bold text-lg mb-3">9. Two independent tests, each with Se 92% and Sp 85%, are used in SERIES (positive only if both are positive). The net sensitivity and specificity are:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Se 99.4%, Sp 72.3%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Se 84.6%, Sp 97.8%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Se 92%, Sp 85%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Se 85%, Sp 92%</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Earlier diagnosis lengthens measured survival without delaying death (lead time). Screening finds slower and indolent tumours (length bias, overdiagnosis). Compare mortality in randomised groups.">
+                <h3 class="font-bold text-lg mb-3">10. Screen-detected cancer cases show 5-year survival of 85% vs 60% for clinically detected cases. Why doesn&#x27;t this prove screening saves lives?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Because survival can&#x27;t be measured for cancer</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Because screening always increases mortality</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Because the sample is too large</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Lead-time bias, length bias and overdiagnosis can inflate survival from diagnosis even if mortality is unchanged. RCTs with mortality outcomes are needed.</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('change', function(e) {
+            if (e.target.type === 'radio') handleSelection(e.target);
+        });
+
+        let currentScore = 0;
+
+        function handleSelection(input) {
+            const card = input.closest('.question-card');
+            const feedback = card.querySelector('.feedback');
+            const correctValue = card.dataset.correct;
+            const allInputs = card.querySelectorAll('input[type="radio"]');
+
+            allInputs.forEach(inp => inp.disabled = true);
+            feedback.classList.remove('hidden');
+            const explain = `<p class="mt-2 font-normal">${card.dataset.explain}</p>`;
+
+            if (input.value === correctValue) {
+                currentScore++;
+                document.getElementById('currentScore').textContent = currentScore;
+                card.classList.add('correct');
+                feedback.classList.add('bg-emerald-100', 'border-emerald-200', 'text-emerald-800');
+                feedback.innerHTML = `<span class="font-bold">✅ Correct!</span>${explain}`;
+            } else {
+                card.classList.add('wrong');
+                feedback.classList.add('bg-rose-100', 'border-rose-200', 'text-rose-800');
+                let correctLabelText = "";
+                allInputs.forEach(inp => {
+                    if (inp.value === correctValue) {
+                        correctLabelText = inp.nextElementSibling.textContent;
+                        inp.closest('.option-label').classList.add('bg-emerald-50', 'border-emerald-200');
+                    }
+                });
+                feedback.innerHTML = `<span class="font-bold">❌ Incorrect.</span> The correct answer was: <em>${correctLabelText}</em>${explain}`;
+            }
+        }
+    </script>
+</body>
+</html>
