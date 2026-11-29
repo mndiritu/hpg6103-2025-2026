@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 3 Study Guide: Infectious Disease Epidemiology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 3 • Enhanced Study Guide</div>
+                <h1>Infectious Disease Epidemiology</h1>
+                <p>Understanding transmission to design prevention</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week3_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Explain why infectious disease (ID) epidemiology differs from chronic disease epidemiology. Cases can be exposures: one person's infection is another person's risk.</li>
+                    <li>Use the epidemiologic triad and the chain of infection to find points for intervention.</li>
+                    <li>Classify modes of transmission and link each to control measures.</li>
+                    <li>Calculate and interpret infectivity, pathogenicity, virulence, case-fatality ratio and secondary attack rate.</li>
+                    <li>Distinguish the latent, incubation, infectious and generation periods, and explain why their timing decides how controllable an outbreak is.</li>
+                    <li>Define R₀ and Rₑ, derive the herd immunity threshold and the critical vaccination coverage, and explain superspreading.</li>
+                    <li>Apply these frameworks to a neonatal eye infection and a cholera outbreak in Kenya.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Why ID Epidemiology Matters</h2>
+            <div class="grid">
+                <div class="card"><h4>High burden in LMICs</h4><p>HIV, TB, malaria, pneumonia and diarrhoeal disease remain leading causes of death and disability in Kenya and sub-Saharan Africa, especially in children under five.</p></div>
+                <div class="card"><h4>Outbreak-prone threats</h4><p>Cholera, measles, dengue, Rift Valley fever, anthrax and viral haemorrhagic fevers can spread rapidly and overwhelm health services.</p></div>
+                <div class="card"><h4>Rapid detection &amp; response</h4><p>Integrated Disease Surveillance and Response (IDSR) and outbreak alert thresholds depend on timely, reliable case data.</p></div>
+                <div class="card"><h4>Policy &amp; strategy</h4><p>Immunisation schedules, WASH investment, vector control and antimicrobial stewardship are all set using ID epidemiology.</p></div>
+            </div>
+            <div class="callout amber">
+                <span class="label">What makes infectious diseases different</span>
+                <p><strong>Dependent happenings.</strong> In chronic disease epidemiology, one person's outcome is usually independent of another's. With infections, each case is a <em>source of exposure</em> for others. Risk depends on how many people around you are infected and how many are immune. This is why vaccinating some people protects others (herd immunity), and why standard statistical methods that assume independent observations need care with outbreak data.</p>
+            </div>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>The Epidemiologic Triad</h2>
+            <p>Infectious disease results from the interaction of an <strong>agent</strong> (the pathogen), a <strong>host</strong> and the <strong>environment</strong>, often drawn as a triangle. Health reflects the balance between them. A change at any corner, such as a new variant, waning immunity or flooding, can tip the balance toward disease. For vector-borne disease a fourth element, the <strong>vector</strong>, is often placed at the centre.</p>
+            <table>
+                <thead><tr><th style="width:18%">Corner</th><th>Determinants</th><th style="width:36%">Example: malaria in western Kenya</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Agent</strong></td><td>Infectivity, pathogenicity, virulence, infectious dose, drug resistance, antigenic variation</td><td><em>Plasmodium falciparum</em>; artemisinin partial resistance is a growing concern in East Africa</td></tr>
+                    <tr><td><strong>Host</strong></td><td>Immunity (natural, vaccine), age, genetics, nutrition, pregnancy, comorbidities (e.g. HIV)</td><td>Young children and pregnant women are most vulnerable; sickle-cell trait is protective</td></tr>
+                    <tr><td><strong>Environment</strong></td><td>Climate, sanitation, housing, crowding, health services, socio-economic conditions</td><td>Rainfall and temperature drive <em>Anopheles</em> breeding; housing quality and bed-net use change exposure</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>The Chain of Infection</h2>
+            <p>Transmission needs every link in the chain. <strong>Breaking any single link stops transmission</strong>, so each link is an opportunity to intervene.</p>
+            <table>
+                <thead><tr><th style="width:20%">Link</th><th>Definition</th><th style="width:36%">Example interventions</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Infectious agent</strong></td><td>A pathogen able to cause infection: bacteria, virus, parasite, fungus, prion</td><td>Treatment of cases (reduces how long the agent survives), disinfection, sterilisation</td></tr>
+                    <tr><td><strong>2. Reservoir</strong></td><td>Where the agent normally lives and multiplies: humans (cases, <em>carriers</em>), animals (<em>zoonoses</em>), environment (soil, water)</td><td>Test and treat carriers, animal vaccination (e.g. dogs for rabies), environmental control</td></tr>
+                    <tr><td><strong>3. Portal of exit</strong></td><td>How the agent leaves the reservoir: respiratory, faecal, blood, genital, skin, placenta</td><td>Cough etiquette, masks for cases, safe disposal of faeces, condoms</td></tr>
+                    <tr><td><strong>4. Mode of transmission</strong></td><td>How it moves from reservoir to host (Section 4)</td><td>Handwashing, ventilation, safe water, vector control, safe injections</td></tr>
+                    <tr><td><strong>5. Portal of entry</strong></td><td>How it enters the new host, often the same route as the exit</td><td>PPE, insecticide-treated nets, wound care, eye prophylaxis at birth</td></tr>
+                    <tr><td><strong>6. Susceptible host</strong></td><td>A person without enough immunity to resist infection</td><td>Vaccination, nutrition, prophylaxis (e.g. PrEP, IPTp), treating comorbidities</td></tr>
+                </tbody>
+            </table>
+            <p>Try this in the <strong>Transmission Lab</strong>, which asks you to map cholera interventions to the link each one breaks.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Modes of Transmission</h2>
+            <table>
+                <thead><tr><th style="width:18%">Mode</th><th>Mechanism</th><th>Examples</th><th style="width:26%">Key control</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Direct contact</strong></td><td>Skin-to-skin, sexual contact, kissing, bites</td><td>HIV, gonorrhoea, syphilis, scabies</td><td>Condoms, partner notification, treatment</td></tr>
+                    <tr><td><strong>Vertical</strong></td><td>Mother to child across the placenta, during birth, or by breastfeeding</td><td>HIV, syphilis, hepatitis B, neonatal conjunctivitis</td><td>Antenatal screening, ART, birth-dose vaccine, eye prophylaxis</td></tr>
+                    <tr><td><strong>Droplet</strong></td><td>Large respiratory droplets over short distances (about 1–2 m)</td><td>Influenza, pertussis, meningococcus</td><td>Distancing, masks, cough hygiene</td></tr>
+                    <tr><td><strong>Airborne</strong></td><td>Fine aerosols that stay suspended and travel further</td><td>Measles, TB, varicella, SARS-CoV-2</td><td>Ventilation, respirators, isolation rooms</td></tr>
+                    <tr><td><strong>Indirect: fomites</strong></td><td>Contaminated objects and surfaces</td><td>Norovirus, rotavirus, MRSA</td><td>Cleaning, disinfection, hand hygiene</td></tr>
+                    <tr><td><strong>Common vehicle</strong></td><td>Contaminated food, water, blood or drugs serving many people</td><td>Cholera, typhoid, hepatitis A</td><td>Water treatment, food safety, blood screening</td></tr>
+                    <tr><td><strong>Vector-borne</strong></td><td><em>Mechanical</em> (vector just carries the agent) or <em>biological</em> (agent multiplies or develops inside the vector)</td><td>Malaria, dengue, Rift Valley fever, trypanosomiasis</td><td>Nets, indoor residual spraying, larval source management</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:13px;color:var(--muted)">Note: the line between droplet and airborne spread is a continuum, not a strict cut-off. COVID-19 forced a re-evaluation, and WHO now recognises airborne transmission of SARS-CoV-2 at short and long range.</p>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Measuring the Agent: Infectivity, Pathogenicity, Virulence</h2>
+            <p>The agent factors on the slide can each be <strong>quantified as a proportion</strong>, and each has a different denominator. Think of them as nested steps:</p>
+            <table>
+                <thead><tr><th style="width:24%">Measure</th><th>Definition</th><th style="width:34%">Formula</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Infectivity</strong></td><td>Ability to establish infection in an exposed host</td><td><span class="formula">infected ÷ exposed</span></td></tr>
+                    <tr><td><strong>Pathogenicity</strong></td><td>Ability to cause clinical disease once infected</td><td><span class="formula">clinical cases ÷ infected</span></td></tr>
+                    <tr><td><strong>Virulence</strong></td><td>Ability to cause severe disease or death</td><td><span class="formula">severe or fatal ÷ clinical cases</span></td></tr>
+                    <tr><td><strong>Case-fatality ratio (CFR)</strong></td><td>A common measure of virulence</td><td><span class="formula">deaths ÷ cases</span></td></tr>
+                    <tr><td><strong>Secondary attack rate (SAR)</strong></td><td>Spread to susceptible contacts of a primary case within one incubation period</td><td><span class="formula">new cases among contacts ÷ susceptible contacts</span></td></tr>
+                </tbody>
+            </table>
+            <div class="callout emerald">
+                <span class="label">Worked example (illustrative)</span>
+                <p>In a boarding school, 200 students are exposed to a pathogen. Serology shows 150 were infected. 60 developed clinical illness and 6 died.</p>
+                <ul>
+                    <li>Infectivity = 150 / 200 = <strong>75%</strong></li>
+                    <li>Pathogenicity = 60 / 150 = <strong>40%</strong>, so 60% of infections were <em>subclinical</em> and would be missed by symptom-based surveillance</li>
+                    <li>Virulence (CFR) = 6 / 60 = <strong>10%</strong>. The <em>infection</em>-fatality ratio is only 6 / 150 = 4%.</li>
+                </ul>
+                <p>The CFR you report depends on which cases you count. If only severe cases reach hospital, a hospital-based CFR <strong>overestimates</strong> virulence. Early in an epidemic, deaths that haven't happened yet can make the CFR <strong>underestimate</strong> it.</p>
+            </div>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Natural History and the Timing of Infection</h2>
+            <table>
+                <thead><tr><th>Stage</th><th>What happens</th><th>Prevention level</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Susceptibility</strong></td><td>No disease yet. Host and environmental factors create vulnerability.</td><td>Primary prevention: vaccination, WASH, risk reduction</td></tr>
+                    <tr><td><strong>2. Subclinical disease</strong></td><td>After exposure, pathological changes start without symptoms (the incubation period).</td><td>Secondary prevention: screening, contact tracing, post-exposure prophylaxis</td></tr>
+                    <tr><td><strong>3. Clinical disease</strong></td><td>Symptoms begin. This is when diagnosis and treatment usually happen.</td><td>Treatment; isolation to prevent onward spread</td></tr>
+                    <tr><td><strong>4. Outcome</strong></td><td>Recovery, chronic carriage, disability or death</td><td>Tertiary prevention: limit disability, rehabilitation</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Two timelines run in parallel</h3>
+            <p>For infectious diseases, the <strong>clinical</strong> timeline (when symptoms appear) and the <strong>infectiousness</strong> timeline (when the person can transmit) are different, and the gap between them matters.</p>
+            <dl>
+                <dt>Incubation period</dt><dd>Infection → onset of symptoms (clinical timeline).</dd>
+                <dt>Latent period</dt><dd>Infection → start of infectiousness (transmission timeline).</dd>
+                <dt>Infectious period</dt><dd>The time during which the host can transmit.</dd>
+                <dt>Serial interval</dt><dd>Time between symptom onset in a primary case and in its secondary case. It can be observed, and is used to estimate the generation time.</dd>
+                <dt>Carrier</dt><dd>An infected person who transmits without symptoms (e.g. typhoid, hepatitis B, meningococcus).</dd>
+            </dl>
+            <div class="callout rose">
+                <span class="label">Why timing decides controllability (Fraser et al., 2004)</span>
+                <p>If the <strong>latent period is shorter than the incubation period</strong>, people transmit <em>before</em> they feel ill. Isolating symptomatic cases then catches transmission too late. Fraser and colleagues showed that an outbreak's controllability depends on R₀ and on θ, the proportion of transmission that happens before symptoms. SARS (2003) had little pre-symptomatic transmission and was contained by isolation and quarantine. Influenza and COVID-19 have substantial pre-symptomatic transmission, so they need broader measures such as vaccination and reducing contacts. Smallpox, with infectiousness starting around rash onset, could be eradicated by ring vaccination.</p>
+            </div>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Contact Patterns and Transmission Dynamics</h2>
+            <p>Human interactions shape transmission. Contacts happen in <strong>networks</strong>: households, schools, workplaces, markets, matatus, hospitals. These networks are structured by age: children mix mostly with children, and adults with their own age group and with children at home. Social-contact diary studies (POLYMOD in Europe, and a study in Kilifi, Kenya) measure these patterns as <em>contact matrices</em>, which are a key input for transmission models.</p>
+
+            <h3>The basic reproduction number, R₀</h3>
+            <div class="callout sky">
+                <span class="label">Definition</span>
+                <p><strong>R₀</strong> is the average number of secondary cases generated by one infectious person in a <em>completely susceptible</em> population. If R₀ &gt; 1, an epidemic can grow. If R₀ &lt; 1, it dies out.</p>
+                <p style="text-align:center;font-size:16px;margin-top:6px"><span class="formula">R₀ = β × c × D</span></p>
+                <p style="font-size:13px">β = probability of transmission per contact; c = contacts per unit time; D = duration of infectiousness. Each term is a lever. Masks and condoms cut β, distancing and school closures cut c, and treatment and isolation cut D.</p>
+            </div>
+            <table>
+                <thead><tr><th>Concept</th><th>Formula</th><th>Meaning</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Effective reproduction number</strong></td><td><span class="formula">Rₑ = R₀ × s</span></td><td>s = proportion still susceptible. Control aims to keep Rₑ &lt; 1.</td></tr>
+                    <tr><td><strong>Herd immunity threshold</strong></td><td><span class="formula">HIT = 1 − 1/R₀</span></td><td>The proportion immune at which Rₑ = 1, so the infection can no longer sustain itself</td></tr>
+                    <tr><td><strong>Critical vaccination coverage</strong></td><td><span class="formula">V<sub>c</sub> = (1 − 1/R₀) ÷ VE</span></td><td>Coverage needed when the vaccine's effectiveness (VE) is below 100%</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead><tr><th>Infection</th><th>Approximate R₀</th><th>HIT</th></tr></thead>
+                <tbody>
+                    <tr><td>Measles</td><td>12–18</td><td>92–94%</td></tr>
+                    <tr><td>Polio</td><td>5–7</td><td>80–86%</td></tr>
+                    <tr><td>SARS-CoV-2 (ancestral strain)</td><td>2–3</td><td>50–67%</td></tr>
+                    <tr><td>Ebola</td><td>1.5–2.5</td><td>33–60%</td></tr>
+                    <tr><td>Seasonal influenza</td><td>1.2–1.8</td><td>17–44%</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:13px;color:var(--muted)">R₀ is <strong>not a biological constant</strong>. It depends on contact patterns, setting and population. Published estimates vary widely.</p>
+            <div class="callout emerald">
+                <span class="label">Worked example: measles</span>
+                <p>With R₀ = 15, HIT = 1 − 1/15 = <strong>93.3%</strong>. Two doses of measles vaccine give VE ≈ 97%, so V<sub>c</sub> = 0.933 / 0.97 ≈ <strong>96%</strong>. This is why measles comes back whenever coverage of the second dose (MCV2) drops below about 95%, and why pockets of low coverage can sustain outbreaks even when national coverage looks high.</p>
+            </div>
+
+            <h3>Superspreading and heterogeneity</h3>
+            <p>R₀ is an <em>average</em>. For many infections, most people infect no one and a few infect many. Lloyd-Smith et al. (2005) describe this with a <strong>dispersion parameter k</strong>: the smaller k is, the more transmission is concentrated in a few people. Low k means many introductions die out by chance, but when outbreaks do take off they are explosive. Targeting high-transmission settings (hospitals, crowded gatherings) is then especially effective. Roughly "20% of cases cause 80% of transmission".</p>
+
+            <div class="callout">
+                <span class="label">R corner: a minimal SIR model</span>
+<pre>library(deSolve)
+sir &lt;- function(t, y, p) with(as.list(c(y, p)), {
+  dS &lt;- -beta * S * I / N
+  dI &lt;-  beta * S * I / N - gamma * I
+  dR &lt;-  gamma * I
+  list(c(dS, dI, dR))
+})
+N   &lt;- 1e5
+p   &lt;- c(beta = 2/7, gamma = 1/7, N = N)   # R0 = beta / gamma = 2; infectious 7 days
+out &lt;- ode(c(S = N - 10, I = 10, R = 0), times = 0:365, func = sir, parms = p)
+max(out[, "R"]) / N                        # final attack rate ~ 0.80</pre>
+                <p>With R₀ = 2, about 80% of the population is eventually infected, much more than the 50% herd immunity threshold. Momentum carries the epidemic past the threshold ("overshoot"). Estimating Rₜ from real case data uses packages such as <code>EpiEstim</code>.</p>
+            </div>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Case Exercise: Neonatal Eye Infection</h2>
+            <div class="callout amber">
+                <span class="label">Vignette</span>
+                <p>A baby, 5 days after birth, presents with swollen, discharging eyes that are painful to touch.</p>
+            </div>
+            <table>
+                <thead><tr><th style="width:24%">Question</th><th>Model answer</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Condition?</strong></td><td><strong>Ophthalmia neonatorum</strong> (neonatal conjunctivitis). Timing narrows the cause. Onset at 2–5 days suggests <em>Neisseria gonorrhoeae</em>, which is the most urgent because it can perforate the cornea and cause blindness. Onset at 5–14 days suggests <em>Chlamydia trachomatis</em>. At day 5 both are possible, so take swabs for Gram stain, culture or NAAT and treat promptly.</td></tr>
+                    <tr><td><strong>2. Mode of transmission?</strong></td><td><strong>Vertical, perinatal</strong>: direct contact with infected maternal genital secretions during vaginal delivery. In chain-of-infection terms: reservoir = mother's genital tract; exit = birth canal; entry = the baby's conjunctiva.</td></tr>
+                    <tr><td><strong>3. Prevention?</strong></td><td><em>Primary:</em> antenatal screening and treatment of maternal STIs (and partner treatment). <em>At birth:</em> ocular prophylaxis, e.g. tetracycline 1% eye ointment, as in national newborn-care guidelines. <em>After a case:</em> treat the baby systemically, and treat the mother and her partner(s). This is also a sentinel event pointing to gaps in antenatal STI services.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Outbreak Scenario: Cholera in a Kenyan County</h2>
+            <p>Kenya has had recurring cholera outbreaks, often linked to unsafe water, poor sanitation, flooding, displacement and large gatherings. Use the chain of infection to plan the response:</p>
+            <table>
+                <thead><tr><th style="width:22%">Link</th><th>Cholera</th><th style="width:36%">Intervention</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Agent</strong></td><td><em>Vibrio cholerae</em> O1 (or O139), producing toxin</td><td>Prompt case management: ORS and IV fluids; antibiotics for severe cases</td></tr>
+                    <tr><td><strong>Reservoir</strong></td><td>Infected humans (most infections are mild or asymptomatic); brackish and estuarine water</td><td>Active case finding; follow-up of household contacts</td></tr>
+                    <tr><td><strong>Exit</strong></td><td>Faeces and vomit (very high bacterial load)</td><td>Safe disposal in cholera treatment centres; safe burial practices</td></tr>
+                    <tr><td><strong>Transmission</strong></td><td>Faecal–oral: contaminated water and food (common vehicle)</td><td>Chlorinate water at source and in households; food hygiene; close contaminated sources</td></tr>
+                    <tr><td><strong>Entry</strong></td><td>Ingestion</td><td>Handwashing with soap; safe food preparation</td></tr>
+                    <tr><td><strong>Susceptible host</strong></td><td>People without immunity; low gastric acid; malnutrition</td><td>Oral cholera vaccine (reactive campaigns); nutrition</td></tr>
+                </tbody>
+            </table>
+            <div class="grid">
+                <div class="card"><h4>Immediate (days–weeks)</h4><ul><li>Treatment centres and oral rehydration points; aim for CFR &lt; 1%</li><li>Chlorination, water trucking, distribution of water treatment tablets</li><li>Risk communication and community health promoters</li><li>IDSR line listing, epidemic curve and maps to target response</li><li>Reactive oral cholera vaccine campaigns</li></ul></div>
+                <div class="card"><h4>Long-term (months–years)</h4><ul><li>Piped safe water and sanitation infrastructure (WASH)</li><li>Preventive OCV in hotspot areas</li><li>Stronger surveillance and laboratory confirmation</li><li>Climate and flood preparedness</li><li>Multisectoral plans (health, water, environment)</li></ul></div>
+            </div>
+            <p><strong>Note:</strong> the CFR during a cholera outbreak is a key <em>quality-of-care indicator</em>. With proper rehydration, almost no cholera patient should die, so a high CFR points to late presentation or poor access to treatment.</p>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Key Takeaways</h2>
+            <ol>
+                <li>ID epidemiology explains how infections spread. Because cases are not independent, herd effects and transmission dynamics matter.</li>
+                <li>The <strong>triad</strong> and the <strong>chain of infection</strong> are practical tools for finding intervention points.</li>
+                <li>Agent, host and environment are all determinants. Agent properties can be measured (infectivity → pathogenicity → virulence).</li>
+                <li>Contact patterns drive transmission. R₀ = β × c × D shows which levers to pull. HIT = 1 − 1/R₀ sets the vaccination target.</li>
+                <li>Natural history guides prevention. Whether transmission happens before or after symptoms decides whether isolation alone can work.</li>
+            </ol>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Key Terms</h2>
+            <dl>
+                <dt>Epidemiologic triad</dt><dd>Model of disease as an interaction of agent, host and environment.</dd>
+                <dt>Reservoir</dt><dd>The habitat where an agent normally lives and multiplies.</dd>
+                <dt>Zoonosis</dt><dd>Infection transmitted from animals to humans (e.g. rabies, anthrax, Rift Valley fever).</dd>
+                <dt>Fomite</dt><dd>Inanimate object that can carry infectious agents.</dd>
+                <dt>Vector</dt><dd>A living carrier, usually an arthropod, that transmits an agent mechanically or biologically.</dd>
+                <dt>Infectivity / Pathogenicity / Virulence</dt><dd>Infected ÷ exposed / clinical ÷ infected / severe or fatal ÷ clinical.</dd>
+                <dt>Secondary attack rate</dt><dd>Proportion of susceptible contacts who develop disease within one incubation period after exposure to a primary case.</dd>
+                <dt>Incubation vs latent period</dt><dd>Infection → symptoms vs infection → infectiousness.</dd>
+                <dt>Serial interval</dt><dd>Time between symptom onsets in successive cases in a chain of transmission.</dd>
+                <dt>R₀ / Rₑ</dt><dd>Average number of secondary cases in a fully susceptible population / in the current population.</dd>
+                <dt>Herd immunity</dt><dd>Indirect protection of susceptible people when enough of the population is immune.</dd>
+                <dt>Dispersion (k)</dt><dd>How much individual variation there is in transmission. Low k means superspreading.</dd>
+            </dl>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>In a household study, 12 index cases of measles had 48 household contacts, of whom 8 were already immune. 30 developed measles within 14 days. Calculate the secondary attack rate. Which denominator did you use, and why?</li>
+                <li>A new variant has R₀ = 4. If 60% of the population is immune, what is Rₑ? What proportion would need to be immune to bring Rₑ below 1?</li>
+                <li>Using R₀ = β × c × D, classify these interventions by the term they act on: condoms, school closure, antiretroviral therapy, bed nets, case isolation.</li>
+                <li>Explain why a hospital-based case-fatality ratio for a new respiratory virus might be biased upwards, and why an early-epidemic CFR might be biased downwards.</li>
+                <li>National measles coverage is 90%, but outbreaks keep occurring in some counties. Use the concepts of HIT, vaccine effectiveness and heterogeneous mixing to explain why.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 4: Measures of Disease Frequency</span>
+                <p>This week you calculated proportions (attack rates, CFR). Next week we formalise <strong>prevalence, cumulative incidence and incidence rates</strong>. Review the difference between a proportion and a rate, and look up the most recent malaria or TB incidence figure for your county. Note its numerator, denominator and time period.</p>
+            </div>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018.</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018. Chapter 2: The dynamics of disease transmission.</li>
+            </ul>
+            <h3>Key papers</h3>
+            <ul class="refs">
+                <li>Fine P, Eames K, Heymann DL. "Herd immunity": a rough guide. <em>Clin Infect Dis</em>. 2011;52(7):911–916.</li>
+                <li>Fraser C, Riley S, Anderson RM, Ferguson NM. Factors that make an infectious disease outbreak controllable. <em>Proc Natl Acad Sci USA</em>. 2004;101(16):6146–6151.</li>
+                <li>Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. <em>Nature</em>. 2005;438(7066):355–359.</li>
+                <li>Mossong J, Hens N, Jit M, et al. Social contacts and mixing patterns relevant to the spread of infectious diseases. <em>PLoS Med</em>. 2008;5(3):e74.</li>
+                <li>Kiti MC, Kinyanjui TM, Koech DC, et al. Quantifying age-related rates of social contact using diaries in a rural coastal population of Kenya. <em>PLoS One</em>. 2014;9(8):e104786.</li>
+                <li>Cori A, Ferguson NM, Fraser C, Cauchemez S. A new framework and software to estimate time-varying reproduction numbers during epidemics. <em>Am J Epidemiol</em>. 2013;178(9):1505–1512.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>Giesecke J. <em>Modern Infectious Disease Epidemiology</em>. 3rd ed. CRC Press; 2017.</li>
+                <li>Anderson RM, May RM. <em>Infectious Diseases of Humans: Dynamics and Control</em>. Oxford University Press; 1991.</li>
+                <li>Heymann DL, ed. <em>Control of Communicable Diseases Manual</em>. 21st ed. American Public Health Association; 2022.</li>
+                <li>WHO and Ministry of Health Kenya outbreak reports and IDSR technical guidelines.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transmission Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } input[type=range] { accent-color: #0284c7; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Transmission Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1: SIR -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> Epidemic Simulator (SIR model)</h2>
+                <p class="text-sm text-slate-500 mt-1">A population of 100,000 with 10 initial cases. Explore how R₀, immunity and contact reduction shape an epidemic, and why herd immunity works.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-3">Pathogen preset</h3>
+                        <div id="presets" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <label class="block text-sm">R₀: <strong id="r0Val"></strong>
+                            <input id="r0" type="range" min="0.5" max="18" step="0.1" value="2.5" class="w-full">
+                        </label>
+                        <label class="block text-sm">Infectious period: <strong id="dVal"></strong> days
+                            <input id="d" type="range" min="2" max="21" step="1" value="7" class="w-full">
+                        </label>
+                        <label class="block text-sm">Vaccine coverage: <strong id="covVal"></strong>%
+                            <input id="cov" type="range" min="0" max="100" step="1" value="0" class="w-full">
+                        </label>
+                        <label class="block text-sm">Vaccine effectiveness: <strong id="veVal"></strong>%
+                            <input id="ve" type="range" min="50" max="100" step="1" value="95" class="w-full">
+                        </label>
+                        <label class="block text-sm">Contact reduction (distancing, masks): <strong id="crVal"></strong>%
+                            <input id="cr" type="range" min="0" max="80" step="1" value="0" class="w-full">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Rₑ at start</div><div id="re" class="text-2xl font-bold mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Herd immunity threshold</div><div id="hit" class="text-2xl font-bold text-slate-900 mt-1"></div><div id="vc" class="text-xs text-slate-500"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Total infected</div><div id="attack" class="text-2xl font-bold text-rose-600 mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Peak</div><div id="peak" class="text-2xl font-bold text-slate-900 mt-1"></div><div id="peakDay" class="text-xs text-slate-500"></div></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="relative h-80 w-full"><canvas id="sirChart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="note"></span>
+                    </div>
+                    <p class="text-xs text-slate-400">Deterministic SIR model with homogeneous mixing (dt = 0.1 day). People immunised by vaccination are not plotted. Real epidemics are shaped by age-structured contacts, superspreading (low k), chance and behaviour change. Preset R₀ values are mid-range illustrative estimates.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: chain -->
+        <section>
+            <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> Break the Chain: Cholera Response</h2>
+                    <p class="text-sm text-slate-500 mt-1">A cholera outbreak is reported in a Kenyan county. Which link in the chain of infection does each intervention mainly break?</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm text-sm font-semibold">
+                        Score: <span id="cScore" class="text-emerald-600">–</span> / <span id="cTotal"></span>
+                    </div>
+                    <button id="check" class="bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 text-sm font-medium">Check answers</button>
+                </div>
+            </div>
+            <div id="chain" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // ---------- Part 1: SIR ----------
+        const PRESETS = {
+            'Measles': { r0: 15, d: 8 }, 'Polio': { r0: 6, d: 14 }, 'COVID-19 (ancestral)': { r0: 2.5, d: 7 },
+            'Ebola': { r0: 1.8, d: 10 }, 'Seasonal flu': { r0: 1.4, d: 4 }, 'Custom': null
+        };
+        const ids = ['r0', 'd', 'cov', 've', 'cr'];
+        const $ = id => document.getElementById(id);
+        let chart;
+
+        $('presets').innerHTML = Object.keys(PRESETS).map(k =>
+            `<button data-p="${k}" class="px-2 py-2 text-xs font-medium rounded-lg border border-slate-200 hover:border-sky-400 hover:bg-sky-50">${k}</button>`).join('');
+        $('presets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+            const p = PRESETS[b.dataset.p]; if (!p) return;
+            $('r0').value = p.r0; $('d').value = p.d; run();
+        }));
+
+        function simulate(v) {
+            const N = 1e5, dt = 0.1, beta = v.r0 * (1 - v.cr / 100) / v.d;
+            const immune0 = N * (v.cov / 100) * (v.ve / 100);
+            let I = 10, S = N - immune0 - I, R = immune0, peak = I, peakDay = 0;
+            const days = [], sS = [], sI = [], sR = [];
+            for (let step = 0, t = 0; t <= 365; step++, t = step * dt) {
+                if (step % 10 === 0) { days.push(Math.round(t)); sS.push(S); sI.push(I); sR.push(R - immune0); }
+                const inf = beta * S * I / N * dt, rec = I / v.d * dt;
+                S -= inf; I += inf - rec; R += rec;
+                if (I > peak) { peak = I; peakDay = t; }
+            }
+            return { days, sS, sI, sR, peak, peakDay, infected: N - S - immune0, N, immune0 };
+        }
+
+        function run() {
+            const v = Object.fromEntries(ids.map(id => [id, +$(id).value]));
+            ids.forEach(id => $(id + 'Val').textContent = v[id]);
+            const res = simulate(v);
+            const sFrac = 1 - (v.cov / 100) * (v.ve / 100);
+            const re = v.r0 * (1 - v.cr / 100) * sFrac;
+            const hit = v.r0 > 1 ? 1 - 1 / v.r0 : 0;
+            const vc = hit / (v.ve / 100);
+
+            $('re').textContent = re.toFixed(2);
+            $('re').className = `text-2xl font-bold mt-1 ${re > 1 ? 'text-rose-600' : 'text-emerald-600'}`;
+            $('hit').textContent = `${(hit * 100).toFixed(0)}%`;
+            $('vc').textContent = vc <= 1 ? `Coverage needed at this VE: ${(vc * 100).toFixed(0)}%` : 'Cannot be reached by vaccination alone at this VE';
+            $('attack').textContent = `${(res.infected / res.N * 100).toFixed(1)}%`;
+            $('peak').textContent = Math.round(res.peak).toLocaleString();
+            $('peakDay').textContent = res.peak > 10.5 ? `infectious at once, day ${Math.round(res.peakDay)}` : 'no growth';
+
+            const immunePct = (res.immune0 / res.N * 100).toFixed(0);
+            $('note').textContent = re <= 1
+                ? `Rₑ = ${re.toFixed(2)} ≤ 1: each case infects fewer than one person on average, so the introduction dies out. ${immunePct}% of the population is effectively immune, against a threshold of ${(hit * 100).toFixed(0)}% (adjusted for contact reduction, the threshold is lower). Herd immunity is protecting the unvaccinated.`
+                : `Rₑ = ${re.toFixed(2)} > 1, so the epidemic grows. By the end, ${((res.immune0 + res.infected) / res.N * 100).toFixed(0)}% of the population is immune (vaccinated + recovered), more than the herd immunity threshold of ${(hit * 100).toFixed(0)}%. Momentum carries transmission past the threshold ("overshoot"), so herd immunity reached by infection costs more cases than strictly needed. Try raising coverage or reducing contacts until Rₑ drops below 1.`;
+
+            const data = {
+                labels: res.days,
+                datasets: [
+                    { label: 'Susceptible', data: res.sS, borderColor: '#0ea5e9', pointRadius: 0, borderWidth: 2 },
+                    { label: 'Infectious', data: res.sI, borderColor: '#f43f5e', backgroundColor: 'rgba(244,63,94,.15)', fill: true, pointRadius: 0, borderWidth: 2 },
+                    { label: 'Recovered (infected)', data: res.sR, borderColor: '#10b981', pointRadius: 0, borderWidth: 2 }
+                ]
+            };
+            if (chart) { chart.data = data; chart.update('none'); return; }
+            chart = new Chart($('sirChart'), {
+                type: 'line', data,
+                options: {
+                    responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                    plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${Math.round(c.raw).toLocaleString()}` } } },
+                    scales: {
+                        x: { title: { display: true, text: 'Day' }, ticks: { maxTicksLimit: 13 } },
+                        y: { beginAtZero: true, max: 100000, title: { display: true, text: 'People' } }
+                    }
+                }
+            });
+        }
+        ids.forEach(id => $(id).addEventListener('input', run));
+        run();
+
+        // ---------- Part 2: chain ----------
+        const LINKS = ['Infectious agent', 'Reservoir', 'Portal of exit', 'Mode of transmission', 'Portal of entry', 'Susceptible host'];
+        const ITEMS = [
+            { what: 'Chlorinating community water sources', link: 'Mode of transmission', why: 'Contaminated water is the common vehicle; chlorination stops it carrying the vibrio.' },
+            { what: 'Reactive oral cholera vaccination campaign', link: 'Susceptible host', why: 'Vaccination reduces the number of susceptible people.' },
+            { what: 'Handwashing with soap before eating', link: 'Portal of entry', why: 'Stops ingestion of the vibrio through contaminated hands.' },
+            { what: 'Disinfecting and safely disposing of patients\' stool and vomit in treatment centres', link: 'Portal of exit', why: 'Contains the agent where it leaves the infected person.' },
+            { what: 'Active case finding and treatment of infected people in the community', link: 'Reservoir', why: 'Infected humans are cholera\'s main reservoir; finding and treating them shrinks it.' },
+            { what: 'Antibiotics (e.g. doxycycline) for severe cases', link: 'Infectious agent', why: 'Kills the organism and shortens shedding (alongside rehydration, which saves lives).' },
+            { what: 'Food hygiene inspections at markets and funerals', link: 'Mode of transmission', why: 'Contaminated food is also a common vehicle.' },
+            { what: 'Treating malnutrition in children in the affected area', link: 'Susceptible host', why: 'Better nutrition improves host resistance and survival.' }
+        ];
+        $('cTotal').textContent = ITEMS.length;
+        $('chain').innerHTML = ITEMS.map((it, i) => `
+            <div class="item bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition-colors" data-i="${i}">
+                <p class="font-semibold text-slate-900 mb-3">${it.what}</p>
+                <select class="w-full border border-slate-300 rounded p-2 text-sm">
+                    <option value="">Which link does it break?</option>
+                    ${LINKS.map(l => `<option>${l}</option>`).join('')}
+                </select>
+                <p class="answer hidden mt-2 text-sm"></p>
+            </div>`).join('');
+        $('check').addEventListener('click', () => {
+            let score = 0;
+            document.querySelectorAll('.item').forEach(card => {
+                const it = ITEMS[+card.dataset.i], ok = card.querySelector('select').value === it.link;
+                score += ok;
+                card.classList.remove('border-emerald-400', 'border-rose-400', 'bg-emerald-50', 'bg-rose-50');
+                card.classList.add(ok ? 'border-emerald-400' : 'border-rose-400', ok ? 'bg-emerald-50' : 'bg-rose-50');
+                const a = card.querySelector('.answer');
+                a.className = `answer mt-2 text-sm ${ok ? 'text-emerald-700' : 'text-rose-700'}`;
+                a.textContent = ok ? `✅ ${it.why}` : `❌ ${it.link}: ${it.why}`;
+            });
+            $('cScore').textContent = score;
+        });
+    </script>
+</body>
+</html>
