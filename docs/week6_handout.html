@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6 Study Guide: Measures of Association</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 6 • Enhanced Study Guide</div>
+                <h1>Measures of Association</h1>
+                <p>From counting disease to understanding risk</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week6_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Distinguish absolute and relative measures of association, and say which question each answers.</li>
+                    <li>Compute and interpret the risk difference, risk ratio, rate ratio, odds ratio and prevalence ratio, with 95% confidence intervals.</li>
+                    <li>Explain the assumptions behind each measure and match the measure to the study design.</li>
+                    <li>Compute and interpret NNT/NNH, vaccine efficacy, the attributable fraction among the exposed and the population attributable fraction.</li>
+                    <li>Explain why heterogeneity depends on the measurement scale, and why baseline risk matters for policy.</li>
+                    <li>Interpret measures critically when confounding or selection bias may be present, and communicate them responsibly.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Why Measures of Association Matter</h2>
+            <p>Measures of frequency (Week 4) describe one group. Measures of association <strong>compare</strong> groups. They quantify how an exposure changes the probability or rate of disease, giving the <strong>magnitude</strong>, <strong>direction</strong> and <strong>precision</strong> of a relationship.</p>
+            <ul>
+                <li>They are the raw material for causal inference, <em>when</em> the design and analysis justify it (Weeks 2, 5 and 7).</li>
+                <li>They inform both research conclusions ("is X a cause of Y?") and public health action ("how many cases would we prevent?").</li>
+            </ul>
+            <div class="callout amber">
+                <span class="label">Association is not causation</span>
+                <p>Every measure here describes how outcome frequency differs between groups. Whether that difference is <em>caused by</em> the exposure depends on chance (confidence intervals), bias (design) and confounding (Week 7). An RR of 2.0 from a confounded study is a precise estimate of the wrong quantity.</p>
+            </div>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>The 2×2 Table</h2>
+            <table>
+                <thead><tr><th></th><th>Disease +</th><th>Disease −</th><th>Total</th><th>Risk</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Exposed</strong></td><td>a</td><td>b</td><td>a + b</td><td>R₁ = a / (a + b)</td></tr>
+                    <tr><td><strong>Unexposed</strong></td><td>c</td><td>d</td><td>c + d</td><td>R₀ = c / (c + d)</td></tr>
+                </tbody>
+            </table>
+            <p>The 2×2 table is the foundation for risks, odds and rates. It extends naturally to stratified analysis (several 2×2 tables, Week 7) and to regression models. <strong>Convention:</strong> exposed in the top row, cases in the left column. Software and textbooks differ, so always check the layout before computing.</p>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>Absolute vs. Relative Measures</h2>
+            <div class="grid">
+                <div class="card"><h4 style="color:var(--emerald)">Absolute: difference (−)</h4><p><strong>Risk difference</strong>, rate difference. "How much <em>extra</em> disease occurs because of the exposure?" On the scale of public health impact.</p></div>
+                <div class="card"><h4 style="color:var(--sky)">Relative: ratio (÷)</h4><p><strong>Risk ratio</strong>, rate ratio, odds ratio. "How <em>strongly</em> is the exposure associated with disease?" The usual scale for aetiology.</p></div>
+            </div>
+            <table>
+                <thead><tr><th style="width:20%">Measure</th><th>Formula</th><th>Null value</th><th>Range</th><th style="width:28%">Interpretation</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Risk difference (RD)</strong></td><td><span class="formula">R₁ − R₀</span></td><td>0</td><td>−1 to +1</td><td>Excess (or reduced) risk attributable to exposure, in absolute terms</td></tr>
+                    <tr><td><strong>Risk ratio (RR)</strong></td><td><span class="formula">R₁ ÷ R₀</span></td><td>1</td><td>0 to ∞</td><td>How many times as likely the exposed are to develop disease</td></tr>
+                    <tr><td><strong>Incidence rate ratio (IRR)</strong></td><td><span class="formula">IR₁ ÷ IR₀</span></td><td>1</td><td>0 to ∞</td><td>Ratio of rates using person-time denominators</td></tr>
+                    <tr><td><strong>Odds ratio (OR)</strong></td><td><span class="formula">(a/b) ÷ (c/d) = ad / bc</span></td><td>1</td><td>0 to ∞</td><td>Ratio of odds. Approximates the RR only for rare outcomes.</td></tr>
+                    <tr><td><strong>Prevalence ratio (PR)</strong></td><td><span class="formula">P₁ ÷ P₀</span></td><td>1</td><td>0 to ∞</td><td>Cross-sectional analogue of the RR</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Interpretation by direction:</strong> RR (or OR, IRR) &gt; 1 or RD &gt; 0 means the exposure is associated with <em>increased</em> risk. RR &lt; 1 or RD &lt; 0 means a <em>protective</em> association. RR = 1 or RD = 0 means no association.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Worked Example: Smoking and Pneumonia</h2>
+            <table>
+                <thead><tr><th></th><th>Pneumonia</th><th>No pneumonia</th><th>Total</th><th>Risk</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Smokers</strong></td><td>40</td><td>160</td><td>200</td><td>0.20</td></tr>
+                    <tr><td><strong>Non-smokers</strong></td><td>20</td><td>180</td><td>200</td><td>0.10</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead><tr><th>Measure</th><th>Estimate</th><th>95% CI</th><th>Interpretation</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>RD</strong></td><td>0.20 − 0.10 = <strong>0.10</strong></td><td>0.031 to 0.169</td><td>10 extra cases per 100 smokers over the study period</td></tr>
+                    <tr><td><strong>RR</strong></td><td>0.20 / 0.10 = <strong>2.0</strong></td><td>1.21 to 3.30</td><td>Smokers had twice the risk of non-smokers (a 100% relative increase)</td></tr>
+                    <tr><td><strong>OR</strong></td><td>(40×180)/(160×20) = <strong>2.25</strong></td><td>1.26 to 4.01</td><td>Larger than the RR because pneumonia is not rare here (10–20%)</td></tr>
+                    <tr><td><strong>NNH</strong></td><td>1 / 0.10 = <strong>10</strong></td><td></td><td>One extra pneumonia case for every 10 smokers</td></tr>
+                    <tr><td><strong>AF among exposed</strong></td><td>(2 − 1)/2 = <strong>50%</strong></td><td></td><td>Half the pneumonia among smokers is attributable to smoking (if causal)</td></tr>
+                </tbody>
+            </table>
+            <p>All three CIs exclude their null values (0 for RD, 1 for the ratios), so the association is unlikely to be due to chance alone. That says nothing about bias or confounding.</p>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Precision: Confidence Intervals</h2>
+            <p>A point estimate without a confidence interval is incomplete. Ratio measures are skewed, so their CIs are computed on the <strong>log scale</strong> and then exponentiated:</p>
+            <table>
+                <thead><tr><th style="width:18%">Measure</th><th>Standard error</th><th style="width:34%">95% CI</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>RR</strong></td><td><span class="formula">SE(ln RR) = √(1/a − 1/(a+b) + 1/c − 1/(c+d))</span></td><td>exp(ln RR ± 1.96 × SE)</td></tr>
+                    <tr><td><strong>OR</strong> (Woolf)</td><td><span class="formula">SE(ln OR) = √(1/a + 1/b + 1/c + 1/d)</span></td><td>exp(ln OR ± 1.96 × SE)</td></tr>
+                    <tr><td><strong>IRR</strong></td><td><span class="formula">SE(ln IRR) = √(1/a + 1/c)</span> (a, c = cases)</td><td>exp(ln IRR ± 1.96 × SE)</td></tr>
+                    <tr><td><strong>RD</strong></td><td><span class="formula">SE = √(R₁(1−R₁)/n₁ + R₀(1−R₀)/n₀)</span></td><td>RD ± 1.96 × SE</td></tr>
+                </tbody>
+            </table>
+            <div class="callout sky">
+                <span class="label">Interpreting a confidence interval</span>
+                <ul>
+                    <li>The CI shows the range of effect sizes reasonably compatible with the data, given the model. Its <strong>width</strong> reflects precision, which is driven mostly by the number of <em>cases</em>.</li>
+                    <li>A 95% CI that excludes the null corresponds to p &lt; 0.05. But <strong>report the interval, not just significance</strong>. An RR of 1.8 (95% CI 0.9–3.6) is not "no effect". It is an imprecise estimate compatible with no effect and with a large one.</li>
+                    <li>Ratio CIs are asymmetric around the estimate on the natural scale (e.g. 2.0 with CI 1.21–3.30), and symmetric on the log scale.</li>
+                </ul>
+            </div>
+            <h3>Incidence rate ratio example</h3>
+            <p>A cohort observes 30 TB cases in 1,500 person-years among people living with HIV and 15 cases in 2,000 person-years among HIV-negative people. IR₁ = 2.0 and IR₀ = 0.75 per 100 PY. IRR = <strong>2.67</strong> (95% CI 1.43–4.96). Use the IRR whenever follow-up time varies between people.</p>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>The Odds Ratio, Properly Understood</h2>
+            <ul>
+                <li><strong>Odds</strong> = p / (1 − p). With a risk of 0.20, the odds = 0.25 ("1 to 4").</li>
+                <li><strong>Symmetry:</strong> the exposure OR (cases vs. controls) equals the disease OR (exposed vs. unexposed). That is why case-control studies estimate it (Week 5).</li>
+                <li><strong>Where you'll meet it:</strong> case-control studies, and <strong>logistic regression</strong>, whose coefficients are log-odds ratios. Logistic regression is common in cross-sectional and cohort analyses too.</li>
+                <li><strong>OR ≈ RR only when the outcome is rare</strong> (below about 10%) in all groups. For common outcomes the OR is further from 1 than the RR (it exaggerates in both directions). Report an RR or PR instead: use log-binomial or modified Poisson regression rather than logistic.</li>
+                <li><strong>Non-collapsibility:</strong> even without confounding, the OR within strata can differ from the overall OR. This is a mathematical property of odds. RRs and RDs don't have it.</li>
+            </ul>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Impact Measures: NNT, Vaccine Efficacy and Attributable Fractions</h2>
+            <table>
+                <thead><tr><th style="width:24%">Measure</th><th>Formula</th><th style="width:36%">Meaning</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Number needed to treat or harm</strong></td><td><span class="formula">NNT = 1 / |RD|</span></td><td>People who must receive an intervention (or exposure) for one extra person to benefit (or be harmed). Always state the time frame.</td></tr>
+                    <tr><td><strong>Vaccine efficacy (VE)</strong></td><td><span class="formula">VE = 1 − RR</span></td><td>Proportional reduction in risk among vaccinated people. RR = 0.4 means VE = 60%.</td></tr>
+                    <tr><td><strong>Attributable fraction, exposed (AFₑ)</strong></td><td><span class="formula">(RR − 1) / RR = RD / R₁</span></td><td>Proportion of disease <em>among the exposed</em> due to the exposure</td></tr>
+                    <tr><td><strong>Population attributable fraction (PAF), Levin</strong></td><td><span class="formula">Pₑ(RR − 1) / [Pₑ(RR − 1) + 1]</span></td><td>Proportion of <em>all</em> disease in the population that would be prevented if the exposure were removed. Pₑ = proportion of the <em>population</em> exposed.</td></tr>
+                    <tr><td><strong>PAF, Miettinen</strong></td><td><span class="formula">P<sub>c</sub> × (RR − 1) / RR</span></td><td>P<sub>c</sub> = proportion of <em>cases</em> exposed. The correct formula to use with a confounder-adjusted RR.</td></tr>
+                </tbody>
+            </table>
+            <div class="callout emerald">
+                <span class="label">Worked example: vaccine</span>
+                <p>Risk of disease is 10% among unvaccinated and 4% among vaccinated children. RR = 0.4, so <strong>VE = 60%</strong>. RD = −0.06, so <strong>NNV = 1/0.06 ≈ 17</strong>: vaccinate about 17 children to prevent one case over this period.</p>
+            </div>
+            <div class="callout emerald">
+                <span class="label">Worked example: PAF</span>
+                <p>If smoking doubles pneumonia risk (RR = 2) and 30% of the population smokes: PAF = 0.3 × 1 / (0.3 × 1 + 1) = <strong>23%</strong>. About a quarter of all pneumonia would be prevented if nobody smoked, assuming the RR is causal and unconfounded.</p>
+            </div>
+            <div class="callout rose">
+                <span class="label">Cautions about PAFs</span>
+                <ul>
+                    <li>A PAF assumes a <strong>causal</strong> effect, and that removing the exposure doesn't change other risks.</li>
+                    <li>Plugging a <em>confounder-adjusted</em> RR into <strong>Levin's</strong> formula gives a biased PAF. Use <strong>Miettinen's</strong> formula with the proportion of cases exposed (Rockhill et al., 1998).</li>
+                    <li>PAFs for different risk factors <strong>can add up to more than 100%</strong>, because diseases have several component causes that act together. Each PAF is "the share preventable by removing this factor alone".</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Baseline Risk, Scale and Communication</h2>
+            <h3>The same RR can mean very different public health impact</h3>
+            <table>
+                <thead><tr><th>Population</th><th>Baseline risk R₀</th><th>RR</th><th>R₁</th><th>RD</th><th>NNH</th></tr></thead>
+                <tbody>
+                    <tr><td>Young adults</td><td>1%</td><td>2.0</td><td>2%</td><td>1 per 100</td><td>100</td></tr>
+                    <tr><td>Older adults</td><td>10%</td><td>2.0</td><td>20%</td><td>10 per 100</td><td>10</td></tr>
+                </tbody>
+            </table>
+            <p>The <strong>relative</strong> effect is identical, but the <strong>absolute</strong> effect is ten times larger in older adults. Is there "effect modification by age"? On the ratio scale, no. On the difference scale, yes. Heterogeneity is <strong>scale-dependent</strong>, so always say which scale you mean. For targeting interventions, the absolute (additive) scale is usually what matters (Week 7).</p>
+
+            <h3>Communicating risk responsibly</h3>
+            <div class="callout amber">
+                <span class="label">The 1995 UK pill scare</span>
+                <p>UK regulators warned that third-generation oral contraceptives roughly <em>doubled</em> the risk of venous thromboembolism. The headline "twice the risk" caused many women to stop the pill abruptly, followed by a rise in unplanned pregnancies and abortions. The <em>absolute</em> increase was very small: on the order of one extra VTE per several thousand women per year, smaller than the VTE risk of pregnancy itself.</p>
+                <p><strong>Lesson:</strong> always report the absolute risks (or RD/NNT) alongside relative measures. "Risk doubled from 1 in 10,000 to 2 in 10,000" is honest. "Risk doubled" alone is not.</p>
+            </div>
+            <p><strong>Which measure for policymaking, RR or RD?</strong> Use the RR (or IRR/OR) to judge <em>whether</em> an exposure is a cause and how strong it is. Use the RD, NNT and PAF to decide <em>where to act</em> and how much benefit to expect. Report both.</p>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Choosing the Right Measure</h2>
+            <table>
+                <thead><tr><th>Design / data</th><th>Valid measures</th><th>Notes</th></tr></thead>
+                <tbody>
+                    <tr><td>Cohort or RCT, fixed follow-up (counts)</td><td>RD, RR (also OR)</td><td>Report RR and RD with CIs; NNT for interventions</td></tr>
+                    <tr><td>Cohort with varying follow-up (person-time)</td><td>IRR, rate difference</td><td>Hazard ratios from survival models are the regression analogue</td></tr>
+                    <tr><td>Case-control</td><td>OR only</td><td>≈ RR if the disease is rare; ≈ IRR with density sampling</td></tr>
+                    <tr><td>Cross-sectional</td><td>PR, prevalence OR, prevalence difference</td><td>Prefer PR for common outcomes; temporality uncertain</td></tr>
+                    <tr><td>Public health planning</td><td>RD, NNT, PAF</td><td>Needs absolute risks and exposure prevalence</td></tr>
+                </tbody>
+            </table>
+            <div class="callout">
+                <span class="label">R corner: 2×2 measures with 95% CIs (base R)</span>
+<pre>tab &lt;- matrix(c(40, 160,    # exposed:   cases, non-cases
+                20, 180),   # unexposed: cases, non-cases
+              nrow = 2, byrow = TRUE)
+a &lt;- tab[1,1]; b &lt;- tab[1,2]; c &lt;- tab[2,1]; d &lt;- tab[2,2]
+r1 &lt;- a/(a+b); r0 &lt;- c/(c+d)
+rr &lt;- r1/r0;   se_rr &lt;- sqrt(1/a - 1/(a+b) + 1/c - 1/(c+d))
+or &lt;- a*d/(b*c); se_or &lt;- sqrt(1/a + 1/b + 1/c + 1/d)
+rd &lt;- r1 - r0;  se_rd &lt;- sqrt(r1*(1-r1)/(a+b) + r0*(1-r0)/(c+d))
+exp(log(rr) + c(-1, 1) * 1.96 * se_rr)   # RR 2.00 (1.21, 3.30)
+exp(log(or) + c(-1, 1) * 1.96 * se_or)   # OR 2.25 (1.26, 4.01)
+rd + c(-1, 1) * 1.96 * se_rd             # RD 0.10 (0.031, 0.169)</pre>
+                <p>Packages such as <code>epiR</code> (<code>epi.2by2</code>) give all of these at once, including attributable fractions. In regression, <code>glm(family = binomial(link = "log"))</code> estimates RRs, and the logit link gives ORs.</p>
+            </div>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Mini-Quiz: Model Answers</h2>
+            <table>
+                <thead><tr><th style="width:36%">Question</th><th>Answer</th></tr></thead>
+                <tbody>
+                    <tr><td>If RR = 1.0, what does that mean?</td><td>Risk is the same in exposed and unexposed: no association (within the limits of chance and bias).</td></tr>
+                    <tr><td>If RD = −0.05, interpret it.</td><td>The exposure is associated with 5 fewer cases per 100 people over the period: a protective association. NNT = 20.</td></tr>
+                    <tr><td>In a case-control study, which measure is appropriate?</td><td>The odds ratio. Risks, RR and RD can't be computed because the investigator fixed the numbers of cases and controls.</td></tr>
+                    <tr><td>When does OR approximate RR?</td><td>When the outcome is rare (below about 10%) in all groups, or with incidence-density sampling of controls (then OR ≈ IRR).</td></tr>
+                    <tr><td>Which measure is best for policymaking: RR or RD?</td><td>RD (with NNT and PAF) for public health impact and priorities. RR for strength of association and causal judgement. Report both.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Key Takeaways</h2>
+            <ol>
+                <li>Absolute measures (RD, NNT) say <strong>how much</strong> extra disease. Relative measures (RR, IRR, OR) say <strong>how strong</strong> the association is.</li>
+                <li>Match the measure to the design: RR/RD for cohorts and trials, IRR for person-time, OR for case-control, PR for cross-sectional studies.</li>
+                <li>Always report a 95% CI. Precision depends mainly on the number of cases.</li>
+                <li>The OR exaggerates the RR when the outcome is common.</li>
+                <li>AFₑ and PAF translate associations into preventable burden, but they assume causation. Use Miettinen's PAF with adjusted RRs.</li>
+                <li>The same RR can mean very different absolute impact. Heterogeneity is scale-dependent. Communicate absolute risks.</li>
+            </ol>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Key Terms</h2>
+            <dl>
+                <dt>Risk difference</dt><dd>R₁ − R₀; the absolute excess risk due to exposure.</dd>
+                <dt>Risk ratio</dt><dd>R₁ / R₀; the relative risk.</dd>
+                <dt>Incidence rate ratio</dt><dd>Ratio of incidence rates (person-time denominators).</dd>
+                <dt>Odds ratio</dt><dd>Ratio of odds, ad/bc. Symmetric with respect to exposure and disease.</dd>
+                <dt>Prevalence ratio</dt><dd>Ratio of prevalences in a cross-sectional study.</dd>
+                <dt>Confidence interval</dt><dd>Range of effect sizes compatible with the data. Its width reflects precision.</dd>
+                <dt>NNT / NNH</dt><dd>1 / |RD|; number needed to treat for one to benefit, or to be exposed for one to be harmed.</dd>
+                <dt>Vaccine efficacy</dt><dd>1 − RR comparing vaccinated with unvaccinated people.</dd>
+                <dt>AFₑ</dt><dd>(RR − 1)/RR; the share of disease among the exposed due to the exposure.</dd>
+                <dt>PAF</dt><dd>The share of all disease in the population preventable by removing the exposure.</dd>
+                <dt>Scale dependence</dt><dd>Effect modification may be present on one scale (additive) but absent on another (multiplicative).</dd>
+                <dt>Non-collapsibility</dt><dd>The property that stratum-specific ORs can differ from the crude OR without confounding.</dd>
+            </dl>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>In a cohort of 1,000 bed-net users, 50 children developed malaria; among 1,000 non-users, 150 did. Compute RD, RR, the protective efficacy (1 − RR) and NNT, with 95% CIs for RR and RD.</li>
+                <li>A case-control study of 150 cases and 300 controls finds 90 cases and 120 controls exposed. Compute the OR and its 95% CI. Can you compute the RR? Under what condition does the OR approximate it?</li>
+                <li>A cross-sectional survey finds hypertension prevalence of 40% among obese and 20% among non-obese adults. Compute the PR and the POR. Which would you report, and why?</li>
+                <li>Two exposures each have a PAF of 60% for the same disease. Explain how that is possible.</li>
+                <li>A newspaper reports that "eating processed meat increases bowel cancer risk by 18%". What extra information would you need to judge the public health importance? Rewrite the headline in absolute terms, assuming a lifetime baseline risk of 5%.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 7: Advanced Confounding Control</span>
+                <p>Next week asks whether an association is <em>real</em> or explained by a third factor. Review what confounding is, revisit the age-standardisation example (Week 4), and think of a confounder for the smoking–pneumonia association in our example.</p>
+            </div>
+        </section>
+
+        <!-- 14 -->
+        <section>
+            <h2><span class="num">14.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapter 3: Comparing disease frequencies (measures of association).</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018. Chapters on estimating risk and more on risk.</li>
+            </ul>
+            <h3>Key papers</h3>
+            <ul class="refs">
+                <li>Rockhill B, Newman B, Weinberg C. Use and misuse of population attributable fractions. <em>Am J Public Health</em>. 1998;88(1):15–19.</li>
+                <li>Zhang J, Yu KF. What's the relative risk? A method of correcting the odds ratio in cohort studies of common outcomes. <em>JAMA</em>. 1998;280(19):1690–1691.</li>
+                <li>Zou G. A modified Poisson regression approach to prospective studies with binary data. <em>Am J Epidemiol</em>. 2004;159(7):702–706.</li>
+                <li>Greenland S, Senn SJ, Rothman KJ, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. <em>Eur J Epidemiol</em>. 2016;31(4):337–350.</li>
+                <li>Laupacis A, Sackett DL, Roberts RS. An assessment of clinically useful measures of the consequences of treatment. <em>N Engl J Med</em>. 1988;318(26):1728–1733.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>Rothman KJ. <em>Epidemiology: An Introduction</em>. 2nd ed. Oxford University Press; 2012. Chapter 4: Measuring disease occurrence and causal effects.</li>
+                <li>Gigerenzer G. <em>Risk Savvy: How to Make Good Decisions</em>. Viking; 2014. On communicating relative vs. absolute risk.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>

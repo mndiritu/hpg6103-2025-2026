@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Association Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } input[type=range] { accent-color: #0284c7; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                </svg>
+                Association Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> 2×2 Calculator with 95% Confidence Intervals</h2>
+                <p class="text-sm text-slate-500 mt-1">Choose the study design. Only the measures that design can validly estimate are shown.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-slate-800">Study design</h3>
+                        <div id="designs" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="grid grid-cols-3 gap-2 text-center text-sm mb-2">
+                            <div></div>
+                            <div id="colA" class="font-semibold text-rose-600"></div>
+                            <div id="colB" class="font-semibold text-emerald-600"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 items-center mb-2">
+                            <div class="text-xs font-bold text-right text-slate-600">Exposed</div>
+                            <input type="number" id="a" min="0" step="any" class="border border-slate-300 rounded p-1 text-center focus:ring-2 focus:ring-sky-500 outline-none">
+                            <input type="number" id="b" min="0" step="any" class="border border-slate-300 rounded p-1 text-center focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 items-center mb-4">
+                            <div class="text-xs font-bold text-right text-slate-600">Unexposed</div>
+                            <input type="number" id="c" min="0" step="any" class="border border-slate-300 rounded p-1 text-center focus:ring-2 focus:ring-sky-500 outline-none">
+                            <input type="number" id="d" min="0" step="any" class="border border-slate-300 rounded p-1 text-center focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div id="peBox" class="hidden">
+                            <label class="block text-sm">Exposure prevalence in the population (for PAF): <strong id="peVal"></strong>%
+                                <input id="pe" type="range" min="1" max="90" step="1" value="30" class="w-full">
+                            </label>
+                        </div>
+                        <button id="example" class="mt-2 text-sm text-sky-600 hover:underline">Load example</button>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-sm">
+                            <thead class="text-xs text-slate-500 uppercase"><tr><th class="text-left py-2">Measure</th><th class="text-right">Estimate</th><th class="text-right">95% CI</th></tr></thead>
+                            <tbody id="results" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                        <p id="notValid" class="text-xs text-slate-500 mt-3"></p>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="note"></span>
+                    </div>
+                    <p class="text-xs text-slate-400">CIs use standard large-sample (Wald / log) methods: RR, PR via SE(ln) = √(1/a − 1/n₁ + 1/c − 1/n₀); OR via Woolf; IRR via √(1/a + 1/c). With small cells (&lt; 5), use exact methods in software.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> Same Risk Ratio, Different Public Health Impact</h2>
+                <p class="text-sm text-slate-500 mt-1">Hold the RR fixed and vary the baseline risk and how common the exposure is. Watch the absolute measures change.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <label class="block text-sm">Risk ratio: <strong id="rrVal"></strong>
+                        <input id="rr" type="range" min="0.2" max="5" step="0.1" value="2" class="w-full">
+                    </label>
+                    <label class="block text-sm">Baseline risk (unexposed): <strong id="r0Val"></strong>%
+                        <input id="r0" type="range" min="0.1" max="30" step="0.1" value="1" class="w-full">
+                    </label>
+                    <label class="block text-sm">Proportion of population exposed: <strong id="pe2Val"></strong>%
+                        <input id="pe2" type="range" min="1" max="90" step="1" value="30" class="w-full">
+                    </label>
+                    <p id="cap2" class="text-xs text-rose-600 hidden">Risk in exposed capped at 100%.</p>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Risk difference</div><div id="rd2" class="text-2xl font-bold mt-1"></div><div class="text-xs text-slate-500">per 1,000 exposed</div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase" id="nnLabel">NNH</div><div id="nn2" class="text-2xl font-bold text-slate-900 mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">AF exposed</div><div id="afe2" class="text-2xl font-bold text-slate-900 mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Population AF</div><div id="paf2" class="text-2xl font-bold text-sky-600 mt-1"></div></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-1">Excess cases per 100,000 population</h3>
+                        <p class="text-xs text-slate-500 mb-3">Expected cases in a population of 100,000 with and without the exposure (if causal).</p>
+                        <div class="relative h-56 w-full"><canvas id="impactChart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="note2"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const Z = 1.96;
+        const f2 = x => isFinite(x) ? x.toFixed(2) : '—';
+        const pct = x => isFinite(x) ? (x * 100).toFixed(1) + '%' : '—';
+        const logCI = (est, se) => (isFinite(est) && isFinite(se) && est > 0) ? `${f2(est * Math.exp(-Z * se))} – ${f2(est * Math.exp(Z * se))}` : '—';
+
+        // ---------- Part 1 ----------
+        const DESIGNS = {
+            cohort: { label: 'Cohort (counts)', cols: ['Disease +', 'Disease −'], ex: [40, 160, 20, 180] },
+            pt: { label: 'Cohort (person-time)', cols: ['Cases', 'Person-years'], ex: [30, 1500, 15, 2000] },
+            cc: { label: 'Case-control', cols: ['Cases', 'Controls'], ex: [90, 120, 60, 180] },
+            xs: { label: 'Cross-sectional', cols: ['Condition +', 'Condition −'], ex: [80, 120, 50, 200] }
+        };
+        let design = 'cohort';
+        $('designs').innerHTML = Object.entries(DESIGNS).map(([k, d]) => `<button data-k="${k}" class="dz px-2 py-2 text-xs font-medium rounded-lg border">${d.label}</button>`).join('');
+        document.querySelectorAll('.dz').forEach(b => b.addEventListener('click', () => { design = b.dataset.k; load(); }));
+        $('example').addEventListener('click', load);
+        ['a', 'b', 'c', 'd'].forEach(id => $(id).addEventListener('input', calc));
+        $('pe').addEventListener('input', calc);
+
+        function load() {
+            const d = DESIGNS[design];
+            ['a', 'b', 'c', 'd'].forEach((id, i) => $(id).value = d.ex[i]);
+            calc();
+        }
+        const row = (name, est, ci, strong) => `<tr><td class="py-2 ${strong ? 'font-semibold' : ''}">${name}</td><td class="text-right ${strong ? 'font-bold' : ''}">${est}</td><td class="text-right text-slate-500">${ci || ''}</td></tr>`;
+
+        function calc() {
+            document.querySelectorAll('.dz').forEach(b => b.className = `dz px-2 py-2 text-xs font-medium rounded-lg border ${b.dataset.k === design ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-200 hover:bg-slate-50'}`);
+            const D = DESIGNS[design];
+            $('colA').textContent = D.cols[0]; $('colB').textContent = D.cols[1];
+            $('peBox').classList.toggle('hidden', design !== 'cohort');
+            $('peVal').textContent = $('pe').value;
+            const [a, b, c, d] = ['a', 'b', 'c', 'd'].map(id => Math.max(0, parseFloat($(id).value) || 0));
+            let html = '', notValid = '', note = '';
+
+            if (design === 'cohort' || design === 'xs') {
+                const n1 = a + b, n0 = c + d, r1 = a / n1, r0 = c / n0;
+                const rr = r1 / r0, seRR = Math.sqrt(1 / a - 1 / n1 + 1 / c - 1 / n0);
+                const or = (a * d) / (b * c), seOR = Math.sqrt(1 / a + 1 / b + 1 / c + 1 / d);
+                const rd = r1 - r0, seRD = Math.sqrt(r1 * (1 - r1) / n1 + r0 * (1 - r0) / n0);
+                const isCo = design === 'cohort', R = isCo ? 'Risk' : 'Prevalence';
+                html += row(`${R} in exposed`, pct(r1)) + row(`${R} in unexposed`, pct(r0));
+                html += row(isCo ? 'Risk difference (RD)' : 'Prevalence difference', pct(rd), isFinite(seRD) ? `${pct(rd - Z * seRD)} – ${pct(rd + Z * seRD)}` : '', true);
+                html += row(isCo ? 'Risk ratio (RR)' : 'Prevalence ratio (PR)', f2(rr), logCI(rr, seRR), true);
+                html += row(isCo ? 'Odds ratio (OR)' : 'Prevalence odds ratio (POR)', f2(or), logCI(or, seOR));
+                if (isCo) {
+                    const nn = 1 / Math.abs(rd);
+                    html += row(rd >= 0 ? 'Number needed to harm (NNH)' : 'Number needed to treat (NNT)', isFinite(nn) ? Math.ceil(nn) : '—');
+                    if (rr >= 1) {
+                        const pe = +$('pe').value / 100, pc = a / (a + c);
+                        html += row('Attributable fraction, exposed', pct((rr - 1) / rr));
+                        html += row('PAF (Levin, using slider Pₑ)', pct(pe * (rr - 1) / (pe * (rr - 1) + 1)));
+                        html += row('PAF (Miettinen, Pc from this table)', pct(pc * (rr - 1) / rr));
+                    } else html += row('Preventive fraction, exposed (1 − RR)', pct(1 - rr));
+                }
+                const ciLo = rr * Math.exp(-Z * seRR), ciHi = rr * Math.exp(Z * seRR);
+                const sig = ciLo > 1 || ciHi < 1;
+                note = `${isCo ? 'The exposed had' : 'Prevalence among the exposed was'} ${f2(rr)} times ${isCo ? 'the risk of' : 'that of'} the unexposed (95% CI ${logCI(rr, seRR)}), an absolute difference of ${pct(rd)}. ${sig ? 'The CI excludes 1, so chance alone is an unlikely explanation.' : 'The CI includes 1: the data are compatible with no association, but also with meaningful effects. Report it as imprecise, not as "no effect".'}`;
+                if (Math.max(r0, r1) > 0.1) note += ` Because the outcome is common (${pct(Math.max(r0, r1))}), the ${isCo ? 'OR' : 'POR'} (${f2(or)}) overstates the ${isCo ? 'RR' : 'PR'}. Report the ratio of ${isCo ? 'risks' : 'prevalences'}.`;
+                if (!isCo) note += ' Cross-sectional: temporality is uncertain, so this is an association with prevalent cases.';
+                notValid = isCo ? '' : 'Not shown: incidence, RR (no follow-up) and attributable fractions (these need incidence and causal interpretation).';
+            } else if (design === 'pt') {
+                const ir1 = a / b, ir0 = c / d, irr = ir1 / ir0, se = Math.sqrt(1 / a + 1 / c);
+                const ird = ir1 - ir0, seD = Math.sqrt(a / (b * b) + c / (d * d));
+                html += row('Incidence rate, exposed', `${f2(ir1 * 100)} /100 PY`) + row('Incidence rate, unexposed', `${f2(ir0 * 100)} /100 PY`);
+                html += row('Incidence rate ratio (IRR)', f2(irr), logCI(irr, se), true);
+                html += row('Rate difference', `${f2(ird * 100)} /100 PY`, isFinite(seD) ? `${f2((ird - Z * seD) * 100)} – ${f2((ird + Z * seD) * 100)}` : '', true);
+                if (irr >= 1) html += row('Attributable fraction, exposed', pct((irr - 1) / irr));
+                note = `New cases occurred ${f2(irr)} times as fast among the exposed (95% CI ${logCI(irr, se)}), an excess of ${f2(ird * 100)} cases per 100 person-years. Person-time handles people being followed for different lengths of time.`;
+                notValid = 'Not shown: risks, RR and OR. Person-time gives rates, not proportions.';
+            } else {
+                const or = (a * d) / (b * c), se = Math.sqrt(1 / a + 1 / b + 1 / c + 1 / d), pc = a / (a + c);
+                html += row('Proportion of cases exposed', pct(pc)) + row('Proportion of controls exposed', pct(b / (b + d)));
+                html += row('Odds ratio (OR)', f2(or), logCI(or, se), true);
+                if (or >= 1) {
+                    html += row('AF exposed (using OR ≈ RR)', pct((or - 1) / or));
+                    html += row('PAF (Miettinen, OR ≈ RR)', pct(pc * (or - 1) / or));
+                }
+                note = `The odds of exposure among cases were ${f2(or)} times those among controls (95% CI ${logCI(or, se)}). If the disease is rare in the source population, or controls were sampled by incidence density, this estimates the RR (or IRR). Attributable fractions here rely on that approximation.`;
+                notValid = 'Not shown: risks, RR and RD. The investigator fixed the numbers of cases and controls, so risks are meaningless.';
+            }
+            if ([a, b, c, d].some(x => x < 5)) note += ' ⚠ At least one cell is below 5. Large-sample CIs are unreliable; use exact methods.';
+            $('results').innerHTML = html; $('notValid').textContent = notValid; $('note').textContent = note;
+        }
+        load();
+
+        // ---------- Part 2 ----------
+        const ids2 = ['rr', 'r0', 'pe2'];
+        let chart;
+        function impact() {
+            const v = Object.fromEntries(ids2.map(id => [id, +$(id).value]));
+            ids2.forEach(id => $(id + 'Val').textContent = v[id]);
+            const r0 = v.r0 / 100, r1 = Math.min(r0 * v.rr, 1), pe = v.pe2 / 100;
+            $('cap2').classList.toggle('hidden', r0 * v.rr <= 1);
+            const rd = r1 - r0, rrEff = r1 / r0;
+            $('rd2').textContent = (rd >= 0 ? '+' : '') + (rd * 1000).toFixed(1);
+            $('rd2').className = `text-2xl font-bold mt-1 ${rd >= 0 ? 'text-rose-600' : 'text-emerald-600'}`;
+            $('nnLabel').textContent = rd >= 0 ? 'NNH' : 'NNT';
+            $('nn2').textContent = rd === 0 ? '—' : Math.ceil(1 / Math.abs(rd)).toLocaleString();
+            $('afe2').textContent = rrEff >= 1 ? pct((rrEff - 1) / rrEff) : `PF ${pct(1 - rrEff)}`;
+            const paf = pe * (rrEff - 1) / (pe * (rrEff - 1) + 1);
+            $('paf2').textContent = pct(paf);
+            const N = 1e5, without = N * r0, withExp = N * (pe * r1 + (1 - pe) * r0);
+            $('note2').textContent = rrEff >= 1
+                ? `With RR = ${v.rr}, the exposure adds ${(rd * 1000).toFixed(1)} cases per 1,000 exposed people. In a population of 100,000 (${v.pe2}% exposed), that is about ${Math.round(withExp - without).toLocaleString()} excess cases, ${pct(paf)} of all cases. Raise the baseline risk: the RR stays fixed but the absolute burden and PAF grow. A modest RR for a common exposure can matter more than a large RR for a rare one.`
+                : `The exposure is protective (RR = ${v.rr}), preventing ${(Math.abs(rd) * 1000).toFixed(1)} cases per 1,000 exposed. NNT = ${Math.ceil(1 / Math.abs(rd))}. With a low baseline risk, even an effective intervention needs many people treated to prevent one case.`;
+            const data = { labels: ['No one exposed', `${v.pe2}% exposed`], datasets: [
+                { label: 'Cases if unexposed risk applied to all', data: [without, without], backgroundColor: '#7dd3fc' },
+                { label: 'Excess due to exposure', data: [0, Math.max(withExp - without, 0)], backgroundColor: '#f43f5e' }
+            ] };
+            if (chart) { chart.data = data; chart.update('none'); return; }
+            chart = new Chart($('impactChart'), { type: 'bar', data, options: {
+                indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                scales: { x: { stacked: true, beginAtZero: true, title: { display: true, text: 'Cases per 100,000' } }, y: { stacked: true } } } });
+        }
+        ids2.forEach(id => $(id).addEventListener('input', impact));
+        impact();
+    </script>
+</body>
+</html>
