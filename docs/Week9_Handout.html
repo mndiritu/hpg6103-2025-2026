@@ -3,253 +3,362 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 10 Handout: Screening in Public Health</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Week 10 Study Guide: Screening in Public Health</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3 { font-family: 'Merriweather', serif; }
-        .prose-custom { max-width: 65ch; margin: 0 auto; }
-        .anchor-offset { scroll-margin-top: 100px; }
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+            pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10.5px; }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body>
+<article>
 
-    <!-- Navigation Bar -->
-    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <a href="index.html" class="flex items-center text-slate-500 hover:text-indigo-600 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        Back to Course Portal
-                    </a>
-                </div>
-                <div class="flex items-center">
-                    <span class="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-bold uppercase rounded-full tracking-wide">Student Handout</span>
-                </div>
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 10 • Enhanced Study Guide</div>
+                <h1>Screening in Public Health Practice</h1>
+                <p>From tests to screening programmes: balancing benefits and harms in real-world policy</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week10_study_guide.pdf" download>Download PDF</a>
             </div>
         </div>
-    </nav>
-
-    <!-- Header -->
-    <header class="bg-white border-b border-slate-200 py-12">
-        <div class="max-w-3xl mx-auto px-6 text-center">
-            <p class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">Week 10 • HPG 6103</p>
-            <h1 class="text-4xl font-bold text-slate-900 mb-4">Screening in Public Health Practice</h1>
-            <p class="text-lg text-slate-600 leading-relaxed">
-                A summary of core definitions, the Wilson & Jungner criteria, biases in evaluation, and the impact of prevalence on predictive values.
-            </p>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="py-12 px-6">
-        <article class="prose-custom space-y-12">
+    <div class="content">
 
-            <!-- Section 1: Definitions -->
-            <section id="definitions" class="anchor-offset">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-2xl font-bold text-indigo-200">01</span>
-                    <h2 class="text-2xl font-bold text-slate-900">What is Screening?</h2>
-                </div>
-                <p class="text-slate-600 mb-6">
-                    Screening targets people who <em>think</em> they are well. This makes it powerful, but also ethically and logistically demanding compared to standard clinical care.
-                </p>
-                
-                <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 rounded-lg">
-                    <table class="min-w-full divide-y divide-slate-300">
-                        <thead class="bg-slate-50">
-                            <tr>
-                                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-slate-900">Term</th>
-                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-slate-900">Target Population</th>
-                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-slate-900">Example</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 bg-white">
-                            <tr>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-bold text-indigo-600">Screening</td>
-                                <td class="px-3 py-4 text-sm text-slate-600">Apparently <strong>healthy</strong> (asymptomatic)</td>
-                                <td class="px-3 py-4 text-sm text-slate-600">Mass invitation for mammography</td>
-                            </tr>
-                            <tr>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-bold text-slate-900">Early Diagnosis</td>
-                                <td class="px-3 py-4 text-sm text-slate-600">People with <strong>mild/vague symptoms</strong></td>
-                                <td class="px-3 py-4 text-sm text-slate-600">Referral for a breast lump</td>
-                            </tr>
-                            <tr>
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-bold text-slate-900">Case-Finding</td>
-                                <td class="px-3 py-4 text-sm text-slate-600">Patients visiting for <strong>other reasons</strong></td>
-                                <td class="px-3 py-4 text-sm text-slate-600">BP check during wound care</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Section 2: Why Screen? -->
-            <section id="rationale" class="anchor-offset">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-2xl font-bold text-indigo-200">02</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Why Do We Screen?</h2>
-                </div>
-                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg mb-6">
-                    <p class="text-indigo-900 text-sm font-medium">
-                        <strong>Key Concept: The DPCP</strong><br>
-                        The Detectable Preclinical Phase is the window where disease is present but asymptomatic. Screening is only useful if this window is long enough to catch the disease <em>before</em> irreversible damage occurs.
-                    </p>
-                </div>
-                <ul class="list-disc pl-5 space-y-2 text-slate-600 marker:text-indigo-400">
-                    <li><strong>Burden:</strong> The disease must be a significant health problem.</li>
-                    <li><strong>Treatment:</strong> Earlier detection must actually improve the outcome (not just shift the diagnosis date).</li>
-                    <li><strong>System:</strong> A "good" test is useless without the capacity to confirm and treat positives.</li>
-                </ul>
-            </section>
-
-            <!-- Section 3: Wilson & Jungner -->
-            <section id="criteria" class="anchor-offset">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-2xl font-bold text-indigo-200">03</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Wilson & Jungner Criteria (1968)</h2>
-                </div>
-                <p class="text-slate-600 mb-4">The classic checklist for any proposed programme:</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="border border-slate-200 rounded-lg p-5">
-                        <h3 class="font-bold text-slate-800 mb-2">The Condition</h3>
-                        <ul class="text-sm text-slate-600 space-y-1">
-                            <li>• Important health problem?</li>
-                            <li>• Natural history understood?</li>
-                            <li>• Recognisable latent stage?</li>
-                        </ul>
-                    </div>
-                    <div class="border border-slate-200 rounded-lg p-5">
-                        <h3 class="font-bold text-slate-800 mb-2">The Test</h3>
-                        <ul class="text-sm text-slate-600 space-y-1">
-                            <li>• Valid (Sensitive/Specific)?</li>
-                            <li>• Safe and acceptable?</li>
-                            <li>• Clear policy on who is a "case"?</li>
-                        </ul>
-                    </div>
-                    <div class="border border-slate-200 rounded-lg p-5 md:col-span-2">
-                        <h3 class="font-bold text-slate-800 mb-2">System & Economics</h3>
-                        <ul class="text-sm text-slate-600 space-y-1">
-                            <li>• Are diagnosis/treatment facilities available <strong>now</strong>?</li>
-                            <li>• Is the cost balanced against benefits?</li>
-                            <li>• Is screening a <strong>continuing process</strong> (not a one-off campaign)?</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 4: The Math -->
-            <section id="math" class="anchor-offset">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-2xl font-bold text-indigo-200">04</span>
-                    <h2 class="text-2xl font-bold text-slate-900">The Screening Paradox</h2>
-                </div>
-                <p class="text-slate-600 mb-4">
-                    Screening typically occurs in <strong>low-prevalence</strong> populations.
-                </p>
-                <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                    <p class="font-serif text-lg text-slate-800 text-center italic mb-4">
-                        "Low Prevalence = Low Positive Predictive Value (PPV)"
-                    </p>
-                    <p class="text-slate-600 text-sm">
-                        Even a test with 95% specificity will generate huge numbers of false positives when applied to a general population where only 0.1% have the disease.
-                    </p>
-                    <div class="mt-4 pt-4 border-t border-slate-100">
-                        <p class="text-sm font-bold text-indigo-600 uppercase tracking-wide">The Solution: Two-Step Design</p>
-                        <ol class="list-decimal pl-5 mt-2 space-y-1 text-slate-600 text-sm">
-                            <li><strong>Screening Test:</strong> High Sensitivity, Low Cost (e.g., VIA). Catches everyone, including false alarms.</li>
-                            <li><strong>Confirmatory Test:</strong> High Specificity (e.g., Biopsy). Filters out the false alarms.</li>
-                        </ol>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 5: Biases -->
-            <section id="biases" class="anchor-offset">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-2xl font-bold text-indigo-200">05</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Biases in Evaluation</h2>
-                </div>
-                <p class="text-slate-600 mb-6">Beware of "improved survival" statistics. They often reflect bias rather than true benefit.</p>
-
-                <div class="space-y-6">
-                    <div class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold">A</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Lead-Time Bias</h3>
-                            <p class="text-slate-600 text-sm mt-1">
-                                Earlier diagnosis makes survival look longer because the "clock" starts sooner, even if the patient dies at the same time. We only prolonged the time they <em>knew</em> they were sick.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">B</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Length-Time Bias</h3>
-                            <p class="text-slate-600 text-sm mt-1">
-                                Screening catches "slow-growing" (lazy) tumors because they stay in the body longer. Aggressive tumors appear between screens. Therefore, screening cohorts naturally have better prognosis.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold">C</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Overdiagnosis</h3>
-                            <p class="text-slate-600 text-sm mt-1">
-                                Detecting disease that meets pathological criteria but would <strong>never</strong> have caused symptoms or death in the patient's lifetime (e.g., some prostate or thyroid cancers). This leads to harmful overtreatment.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 6: Evaluation -->
-            <section id="evaluation" class="anchor-offset">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-2xl font-bold text-indigo-200">06</span>
-                    <h2 class="text-2xl font-bold text-slate-900">Evaluation Metrics</h2>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-slate-50 p-4 rounded-lg">
-                        <h3 class="text-sm font-bold text-slate-900 uppercase">Process Indicators</h3>
-                        <p class="text-xs text-slate-500 mt-1 mb-2">Is the machinery working?</p>
-                        <ul class="text-sm text-slate-600 list-disc pl-4">
-                            <li>Coverage (% invited who came)</li>
-                            <li>Follow-up (% positives treated)</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-4 rounded-lg">
-                        <h3 class="text-sm font-bold text-slate-900 uppercase">Final Outcomes</h3>
-                        <p class="text-xs text-slate-500 mt-1 mb-2">Did health improve?</p>
-                        <ul class="text-sm text-slate-600 list-disc pl-4">
-                            <li>Disease-specific mortality</li>
-                            <li>Quality of Life (QALYs)</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-        </article>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-10 mt-12">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <p class="text-sm">HPG 6103 Course Materials</p>
-            <div class="mt-4 flex justify-center gap-6 text-sm font-medium">
-                <a href="Screening_Evaluator_Tool.html" class="hover:text-white transition-colors">Screening Tool</a>
-                <a href="Screening_Quiz_App.html" class="hover:text-white transition-colors">Practice Quiz</a>
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Distinguish <strong>screening</strong>, <strong>early diagnosis</strong> and <strong>case-finding</strong>.</li>
+                    <li>Describe the principles of a good screening programme (Wilson–Jungner and modern updates).</li>
+                    <li>Explain how test accuracy and prevalence determine screening performance at population level.</li>
+                    <li>Recognise the key biases (lead-time, length-time, overdiagnosis, healthy volunteer) and the harms of screening.</li>
+                    <li>Choose appropriate process, intermediate and final outcome indicators for evaluation.</li>
+                    <li><strong>Critically appraise a screening proposal</strong> in a low-resource setting.</li>
+                </ol>
             </div>
-        </div>
-    </footer>
+        </section>
 
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>From Test Accuracy to Programmes</h2>
+            <div class="grid">
+                <div class="card"><h4>Test-level metrics (Week 8)</h4><p>Sensitivity, specificity, PPV, NPV and likelihood ratios. Context matters: prevalence strongly influences PPV and NPV.</p></div>
+                <div class="card"><h4>Programme-level questions</h4><p>Who do we invite? How often? What happens after a positive test? Can the system absorb the follow-up and treatment? A screening programme is a <strong>pathway</strong>, not a test.</p></div>
+            </div>
+            <p>Screening targets people who <em>think</em> they are well. That makes it powerful, but also ethically and logistically demanding. The health system is approaching healthy people and promising more good than harm.</p>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>What Do We Mean by Screening?</h2>
+            <table>
+                <thead><tr><th style="width:18%">Term</th><th>Target population</th><th style="width:34%">Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Screening</strong></td><td>Apparently <strong>healthy</strong> (asymptomatic) people, tested to detect disease or risk factors early</td><td>Organised invitation for cervical (HPV/VIA) screening; mass mammography invitation</td></tr>
+                    <tr><td><strong>Early diagnosis</strong></td><td>People with <strong>mild or non-specific symptoms</strong>, investigated promptly</td><td>Referral and biopsy for a breast lump</td></tr>
+                    <tr><td><strong>Case-finding</strong></td><td>People <strong>already in contact</strong> with the health system for other reasons (opportunistic)</td><td>BP check during a wound-care visit; provider-initiated HIV testing</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Organised vs. opportunistic:</strong> organised programmes invite a defined population, track follow-up and monitor quality. Opportunistic screening depends on who happens to visit, so it tends to reach the "worried well" and urban, educated groups, and widens inequity.</p>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>Why Do We Screen? The Natural History Logic</h2>
+            <ul>
+                <li><strong>Burden:</strong> the disease must be a substantial health problem.</li>
+                <li><strong>A detectable preclinical phase (DPCP) exists:</strong> the window when disease is present and detectable by the test but not yet symptomatic. Its average length is the <em>sojourn time</em>.</li>
+                <li><strong>Earlier detection improves outcomes:</strong> treatment in the DPCP must work better than treatment after symptoms. Otherwise screening only moves the diagnosis date.</li>
+                <li><strong>An affordable, acceptable test</strong> is available.</li>
+                <li><strong>The health system can act on positive results:</strong> a good test is useless without the capacity to confirm and treat.</li>
+            </ul>
+            <p>Think of the iceberg from Week 3. Screening dives below the waterline to find asymptomatic disease. But some of what lies there would never have surfaced (overdiagnosis, Section 6).</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Principles of a Good Programme</h2>
+            <h3>Wilson &amp; Jungner (WHO, 1968): the ten classic criteria</h3>
+            <table>
+                <thead><tr><th style="width:22%">Domain</th><th>Criteria</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>The condition</strong></td><td>1. An important health problem. 2. Natural history adequately understood. 3. A recognisable latent or early symptomatic stage.</td></tr>
+                    <tr><td><strong>The test</strong></td><td>4. A suitable test or examination (valid, safe). 5. The test is acceptable to the population.</td></tr>
+                    <tr><td><strong>Treatment and diagnosis</strong></td><td>6. An accepted treatment for patients with recognised disease. 7. Facilities for diagnosis and treatment are available. 8. An agreed policy on whom to treat as patients.</td></tr>
+                    <tr><td><strong>Economics and continuity</strong></td><td>9. The cost of case-finding (including diagnosis and treatment) is economically balanced against overall medical spending. 10. Case-finding is a continuing process, not a "once and for all" project.</td></tr>
+                </tbody>
+            </table>
+            <h3>Modern perspectives</h3>
+            <div class="grid three">
+                <div class="card"><h4>Scope</h4><p>Beyond infectious disease to NCDs, genetic conditions (newborn screening, genomics) and mental health.</p></div>
+                <div class="card"><h4>Equity</h4><p>Who benefits? Often the urban and educated. Programmes must avoid widening health gaps.</p></div>
+                <div class="card"><h4>Harms</h4><p>Overdiagnosis, overtreatment, informed choice, and integration with primary health care.</p></div>
+            </div>
+            <p>Andermann and colleagues (2008) synthesised 40 years of updates into emerging criteria: the programme should respond to a <strong>recognised need</strong>, have <strong>defined objectives</strong> and a defined target population, show <strong>scientific evidence of effectiveness</strong>, integrate <strong>education, testing, clinical services and programme management</strong>, include <strong>quality assurance</strong>, ensure <strong>informed choice, confidentiality and autonomy</strong>, promote <strong>equity and access</strong>, plan for <strong>evaluation from the outset</strong>, and ensure <strong>overall benefits outweigh harms</strong>.</p>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Test Accuracy in a Screening Programme</h2>
+            <div class="callout rose">
+                <span class="label">The low-prevalence problem (the "screening paradox")</span>
+                <p>Screening targets asymptomatic, <strong>low-prevalence</strong> populations. Even high specificity produces many false positives.</p>
+                <p><strong>Worked example:</strong> 100,000 people screened, prevalence 0.1%, sensitivity 90%, specificity 95%.</p>
+                <table style="background:#fff">
+                    <thead><tr><th></th><th>Screen +</th><th>Screen −</th><th>Total</th></tr></thead>
+                    <tbody>
+                        <tr><td>Disease</td><td>90</td><td>10</td><td>100</td></tr>
+                        <tr><td>No disease</td><td>4,995</td><td>94,905</td><td>99,900</td></tr>
+                    </tbody>
+                </table>
+                <p>PPV = 90 / 5,085 = <strong>1.8%</strong>. About 98 of every 100 people recalled don't have the disease.</p>
+            </div>
+            <ul>
+                <li><strong>Trade-offs:</strong> high sensitivity avoids missed cases but alarms healthy people. High specificity limits false alarms but misses cases.</li>
+                <li><strong>Two-step design:</strong> a cheap, sensitive screening test first, then a specific confirmatory test (e.g. HPV test, then VIA triage or colposcopy and biopsy). In the example, adding a confirmatory test with Se 95% and Sp 99% (applied to the 5,085 positives) gives PPV = 85.5 / 135.5 = <strong>63%</strong>, and net sensitivity falls to 85.5%.</li>
+                <li>Predictive values fall as prevalence falls, which is why targeting <strong>higher-risk groups</strong> (by age, or HIV status for cervical cancer) improves programme efficiency.</li>
+            </ul>
+            <p>Explore this in the <strong>Screening Evaluator Tool</strong>.</p>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Biases in Evaluating Screening</h2>
+            <p>Beware of "improved survival" statistics. They often reflect bias rather than true benefit.</p>
+            <table>
+                <thead><tr><th style="width:20%">Bias</th><th>What happens</th><th style="width:30%">Consequence</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Lead-time bias</strong></td><td>Screening diagnoses disease earlier. The survival "clock" starts sooner even if death happens at the same time.</td><td>Survival from diagnosis looks longer without real benefit. We only lengthened the time people knew they were sick.</td></tr>
+                    <tr><td><strong>Length-time bias</strong></td><td>Slow-growing disease stays in the DPCP longer, so periodic screening is more likely to catch it. Aggressive disease often appears between screens (interval cancers).</td><td>Screen-detected cases have a better prognosis automatically</td></tr>
+                    <tr><td><strong>Overdiagnosis</strong></td><td>Detecting disease that meets pathological criteria but would never have caused symptoms or death in the person's lifetime</td><td>Harmful overtreatment. Incidence rises while mortality doesn't fall.</td></tr>
+                    <tr><td><strong>Healthy volunteer (selection) bias</strong></td><td>People who accept screening are healthier and more health-conscious</td><td>Attenders do better than non-attenders even without benefit</td></tr>
+                </tbody>
+            </table>
+            <div class="callout amber">
+                <span class="label">Overdiagnosis in action: South Korea's thyroid cancer "epidemic"</span>
+                <p>After widespread ultrasound screening for thyroid cancer from the late 1990s, recorded thyroid cancer incidence rose about 15-fold, mostly small papillary cancers, while thyroid cancer mortality stayed flat (Ahn, Kim &amp; Welch, 2014). Many people underwent thyroidectomy, with lifelong hormone replacement and surgical complications, for tumours that would never have harmed them. The signature of overdiagnosis: <strong>incidence rises sharply, mortality stays flat</strong>.</p>
+            </div>
+            <p><strong>The remedy:</strong> evaluate screening in <strong>randomised trials</strong> comparing <strong>disease-specific mortality</strong> (and ideally all-cause mortality) between groups <em>invited</em> and <em>not invited</em>, analysed by intention to screen. That avoids lead-time, length and volunteer bias.</p>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Potential Harms of Screening</h2>
+            <div class="grid three">
+                <div class="card"><h4>Physical</h4><p>Invasive confirmatory tests and complications of biopsies or procedures; overtreatment.</p></div>
+                <div class="card"><h4>Psychological</h4><p>Anxiety from abnormal results, labelling effects, stigma (e.g. HIV, TB); false reassurance from false negatives.</p></div>
+                <div class="card"><h4>Economic and system</h4><p>Travel costs, lost earnings, catastrophic expenses; diverting resources from treatment; waiting lists if screening grows without treatment capacity.</p></div>
+            </div>
+            <p>We usually "sell" the benefits. Good policy is about <strong>net benefit</strong>: benefits minus harms, for the population and the individual.</p>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Screening in Practice</h2>
+            <table>
+                <thead><tr><th style="width:22%">Condition</th><th>Approach</th><th style="width:34%">Evidence and debate</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Cervical cancer</strong></td><td>VIA/VILI or HPV testing, often "screen-and-treat" with thermal ablation or cryotherapy. Target ages differ by guideline (the course slides use 25–65).</td><td>Strong evidence. WHO (2021) recommends HPV DNA testing as the primary test, from age 30 every 5–10 years in the general population, and from 25 every 3–5 years for women living with HIV. Check current Kenyan national guidelines.</td></tr>
+                    <tr><td><strong>Breast cancer</strong></td><td>Clinical breast examination vs. mammography</td><td>Mammography trials show mortality reduction in some age groups, but with overdiagnosis. In low-resource settings, CBE and early diagnosis pathways are often prioritised.</td></tr>
+                    <tr><td><strong>Hypertension and diabetes</strong></td><td>Opportunistic BP and glucose checks</td><td>Case-finding is cheap and linked to effective treatment. Follow-up and confirmation capacity are the bottleneck (Week 8 PPV example).</td></tr>
+                    <tr><td><strong>HIV and TB</strong></td><td>Provider-initiated testing in high-prevalence settings; TB symptom screening</td><td>High prevalence gives good PPV, with effective treatment. Confirmatory algorithms limit false positives.</td></tr>
+                    <tr><td><strong>Prostate cancer (PSA)</strong></td><td>Blood test</td><td>Large trials disagree on mortality benefit, and overdiagnosis is substantial. Shared decision-making is recommended rather than population screening.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Evaluating Screening Programmes</h2>
+            <table>
+                <thead><tr><th style="width:22%">Level</th><th>Indicators</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Process</strong></td><td>Coverage (who was invited vs. who came), uptake, test quality, % of positives followed up and treated, time to treatment. Is the machinery working?</td></tr>
+                    <tr><td><strong>Intermediate outcomes</strong></td><td>Stage at diagnosis (stage shift from IV toward I), detection rate, interval cancer rate, risk-factor control</td></tr>
+                    <tr><td><strong>Final outcomes</strong></td><td>Disease-specific mortality, all-cause mortality, quality of life. Did health improve?</td></tr>
+                    <tr><td><strong>Economic evaluation</strong></td><td>Cost per case detected, cost per life-year or QALY gained; budget impact</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Number needed to screen (NNS)</strong> = 1 / absolute reduction in disease-specific mortality over a stated period. For example, 1,000 people screened for 10 years to prevent one death. Always pair it with the number overdiagnosed.</p>
+            <h3>Ethical and policy considerations</h3>
+            <ul>
+                <li><strong>Autonomy and equity:</strong> informed consent is vital, including information about harms. Who is reached? Avoid screening only the "worried well" in urban centres.</li>
+                <li><strong>Resources:</strong> is screening the best use of funds compared with treatment or prevention? Be transparent about benefits, harms and uncertainties.</li>
+            </ul>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Case: Cervical Cancer Screening in County X (Model Answer)</h2>
+            <div class="callout amber">
+                <span class="label">Scenario</span>
+                <p>Plan: HPV-based screening for women aged 30–49, every 5 years. Does it meet the Wilson–Jungner criteria? What are the benefits and harms? What system requirements are needed before launch?</p>
+            </div>
+            <table>
+                <thead><tr><th style="width:26%">Question</th><th>Key points</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Wilson–Jungner</strong></td><td>✓ Important problem (cervical cancer is a leading cause of cancer death among Kenyan women). ✓ Long, well-understood precancerous phase (CIN). ✓ Valid, acceptable test (HPV, self-sampling possible). ✓ Effective treatment of precancer (ablation, LEEP). ? Facilities: treatment, colposcopy and cancer referral capacity must exist. ? Agreed policy on managing HPV-positive women (triage). ? Cost and continuity: a sustained 5-yearly programme with tracking.</td></tr>
+                    <tr><td><strong>Benefits</strong></td><td>Prevents invasive cancer by treating precancer; earlier stage at diagnosis; fewer deaths. HPV testing is more sensitive than VIA and allows longer intervals.</td></tr>
+                    <tr><td><strong>Harms</strong></td><td>False positives and overtreatment of transient HPV infection (most clear spontaneously); anxiety and stigma (HPV is sexually transmitted); travel and lost income; procedure complications.</td></tr>
+                    <tr><td><strong>System requirements</strong></td><td>Laboratory capacity (PCR platforms, sample transport, turnaround times); a triage algorithm for HPV+ (VIA, genotyping); treatment at or near the screening site (screen-and-treat); referral pathways for suspected cancer; a registry or tracking system for invitation, results, follow-up and recall; integration with HIV services (women living with HIV need earlier, more frequent screening); trained providers; community engagement; monitoring of coverage, follow-up and treatment completion.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Key Take-Home Messages</h2>
+            <ol>
+                <li>Screening means testing <strong>apparently healthy</strong> people. That's different from early diagnosis and case-finding.</li>
+                <li>Good programmes satisfy <strong>disease, test and system</strong> criteria, and are equitable and evaluated.</li>
+                <li><strong>Prevalence drives PPV.</strong> Expect many false positives in low-prevalence populations, and use two-step designs.</li>
+                <li>Beware <strong>lead-time, length-time and overdiagnosis</strong> biases. Judge programmes on mortality in randomised comparisons.</li>
+                <li>Always ask: <strong>is this programme worth it in this context?</strong> Weigh net benefit, cost and capacity.</li>
+            </ol>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Key Terms</h2>
+            <dl>
+                <dt>Screening</dt><dd>Testing apparently healthy people to detect unrecognised disease or risk factors.</dd>
+                <dt>Detectable preclinical phase</dt><dd>Period when disease is detectable by the test but not yet symptomatic.</dd>
+                <dt>Sojourn time</dt><dd>Average duration of the detectable preclinical phase.</dd>
+                <dt>Lead time</dt><dd>Interval by which screening advances the time of diagnosis.</dd>
+                <dt>Length-time bias</dt><dd>Over-representation of slow-progressing disease among screen-detected cases.</dd>
+                <dt>Overdiagnosis</dt><dd>Diagnosis of disease that would never have caused symptoms or death.</dd>
+                <dt>Interval cancer</dt><dd>Cancer diagnosed between scheduled screens after a negative result.</dd>
+                <dt>Organised screening</dt><dd>Systematic invitation of a defined population, with quality assurance and follow-up.</dd>
+                <dt>Number needed to screen</dt><dd>People screened to prevent one disease-specific death over a stated period.</dd>
+                <dt>Stage shift</dt><dd>A shift toward earlier stage at diagnosis. An intermediate, not final, outcome.</dd>
+            </dl>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>Classify each as screening, early diagnosis or case-finding: (a) HbA1c test for a man with excessive thirst; (b) BP measured at a child's immunisation visit for the accompanying mother; (c) letters inviting all women aged 30–49 for HPV testing.</li>
+                <li>A test (Se 90%, Sp 95%) is used for a condition with 0.1% prevalence in 100,000 people. Compute PPV. Then compute PPV if screening is restricted to a high-risk group with 2% prevalence.</li>
+                <li>A screening programme reports that screen-detected patients survive 7 years after diagnosis vs. 4 years for clinically detected patients. Explain why this doesn't prove benefit, and design a better evaluation.</li>
+                <li>Incidence of a cancer doubled after a screening programme started, but mortality didn't change. What is the most likely explanation, and what are its consequences?</li>
+                <li>A county proposes PSA screening for all men over 50. Use the Wilson–Jungner criteria to argue for or against.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 11: Outbreak Investigation</span>
+                <p>Screening finds hidden disease in individuals. Outbreak investigation finds hidden <em>clusters</em> in populations. Review case definitions (Week 3), attack rates (Week 4), cohort and case-control designs (Week 5) and RR/OR (Week 6).</p>
+            </div>
+        </section>
+
+        <!-- 14 -->
+        <section>
+            <h2><span class="num">14.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Wilson JMG, Jungner G. <em>Principles and Practice of Screening for Disease</em>. Public Health Papers No. 34. Geneva: WHO; 1968.</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018. Chapter on evaluating screening programmes.</li>
+            </ul>
+            <h3>Key papers and guidance</h3>
+            <ul class="refs">
+                <li>Andermann A, Blancquaert I, Beauchamp S, Déry V. Revisiting Wilson and Jungner in the genomic age: a review of screening criteria over the past 40 years. <em>Bull World Health Organ</em>. 2008;86(4):317–319.</li>
+                <li>World Health Organization Regional Office for Europe. <em>Screening Programmes: A Short Guide. Increase Effectiveness, Maximize Benefits and Minimize Harm</em>. Copenhagen: WHO; 2020.</li>
+                <li>World Health Organization. <em>WHO Guideline for Screening and Treatment of Cervical Pre-cancer Lesions for Cervical Cancer Prevention</em>. 2nd ed. Geneva: WHO; 2021.</li>
+                <li>Ahn HS, Kim HJ, Welch HG. Korea's thyroid-cancer "epidemic": screening and overdiagnosis. <em>N Engl J Med</em>. 2014;371(19):1765–1767.</li>
+                <li>Grimes DA, Schulz KF. Uses and abuses of screening tests. <em>Lancet</em>. 2002;359(9309):881–884.</li>
+                <li>Welch HG, Black WC. Overdiagnosis in cancer. <em>J Natl Cancer Inst</em>. 2010;102(9):605–613.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
 </body>
 </html>

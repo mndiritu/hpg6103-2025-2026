@@ -3,128 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 11 Handout: Outbreak Investigation</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Week 11 Study Guide: Outbreak Investigation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
     <style>
-        h1, h2, h3 { font-family: 'Merriweather', serif; }
-        body { font-family: 'Inter', sans-serif; }
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+            pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10.5px; }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 py-10 px-4">
+<body>
+<article>
 
-    <article class="max-w-3xl mx-auto bg-white shadow-lg rounded-xl overflow-hidden border border-slate-200">
-        
-        <!-- Header -->
-        <header class="bg-slate-900 text-white p-8 relative">
-            <div class="flex justify-between items-start">
-                <div>
-                    <div class="uppercase tracking-wide text-xs font-bold text-rose-400 mb-2">HPG 6103 • Week 11</div>
-                    <h1 class="text-3xl font-bold mb-2">Outbreak Investigation & Prevention</h1>
-                    <p class="text-slate-400">Dr. Moses Ndiritu</p>
-                </div>
-                <!-- Back Link -->
-                <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0 ml-4 flex items-center gap-1">
-                    <span>←</span> Back to Course
-                </a>
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 11 • Enhanced Study Guide</div>
+                <h1>Outbreak Investigation &amp; Prevention Strategies</h1>
+                <p>Two rails: evidence for what is happening, and action to reduce harm now</p>
             </div>
-        </header>
-
-        <!-- Content -->
-        <div class="p-8 space-y-8">
-
-            <!-- Section 1 -->
-            <section>
-                <h2 class="text-xl font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">1. Key Definitions</h2>
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                        <h3 class="font-bold text-rose-600 mb-1">Outbreak</h3>
-                        <p class="text-sm text-slate-700">The occurrence of cases of disease in excess of what would normally be expected in a defined community, geographical area, or season.</p>
-                    </div>
-                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                        <h3 class="font-bold text-sky-600 mb-1">Cluster</h3>
-                        <p class="text-sm text-slate-700">An aggregation of cases grouped in place and time that are suspected to be greater than the number expected, even though the expected number may not be known.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 2 -->
-            <section>
-                <h2 class="text-xl font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">2. Steps of Investigation</h2>
-                <ol class="list-decimal pl-5 space-y-2 text-slate-700">
-                    <li><strong class="text-slate-900">Prepare for field work:</strong> Assemble team, logistics, PPE, and tools.</li>
-                    <li><strong class="text-slate-900">Establish existence:</strong> Compare observed vs. expected cases. Rule out reporting artifacts.</li>
-                    <li><strong class="text-slate-900">Verify diagnosis:</strong> Review clinical findings and secure laboratory confirmation (for a subset).</li>
-                    <li><strong class="text-slate-900">Define a case:</strong> Create a working case definition (Time, Place, Person, Clinical).</li>
-                    <li><strong class="text-slate-900">Find cases & Line list:</strong> Active search; record details in a standardized grid.</li>
-                    <li><strong class="text-slate-900">Describe (Descriptive Epi):</strong> Analyze by Person (who?), Place (map), and Time (epi curve).</li>
-                    <li><strong class="text-slate-900">Develop Hypotheses:</strong> Based on the descriptive findings.</li>
-                    <li><strong class="text-slate-900">Test Hypotheses:</strong> Analytical epidemiology (Cohort or Case-Control).</li>
-                    <li><strong class="text-slate-900">Implement Control:</strong> Stop the chain of transmission.</li>
-                    <li><strong class="text-slate-900">Communicate:</strong> Reports and community engagement.</li>
-                </ol>
-            </section>
-
-            <!-- Section 3 -->
-            <section>
-                <h2 class="text-xl font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">3. Interpreting Epi Curves</h2>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-100 text-slate-700">
-                            <tr>
-                                <th class="p-3 rounded-tl-lg">Pattern</th>
-                                <th class="p-3">Appearance</th>
-                                <th class="p-3 rounded-tr-lg">Meaning</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            <tr>
-                                <td class="p-3 font-bold">Point Source</td>
-                                <td class="p-3">Sharp rise, distinct peak, rapid fall.</td>
-                                <td class="p-3">Single, brief exposure (e.g., food poisoning at a picnic).</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-bold">Continuous Source</td>
-                                <td class="p-3">Rise to a plateau; no distinct peak.</td>
-                                <td class="p-3">Exposure is ongoing (e.g., contaminated city water).</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-bold">Propagated</td>
-                                <td class="p-3">Series of progressively taller peaks.</td>
-                                <td class="p-3">Person-to-person spread (e.g., Measles, Flu). Peaks are one incubation period apart.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-             <!-- Section 4 -->
-             <section>
-                <h2 class="text-xl font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">4. Analytical Study Designs</h2>
-                <div class="space-y-4">
-                    <div class="border-l-4 border-emerald-500 pl-4">
-                        <h3 class="font-bold text-slate-900">Cohort Study</h3>
-                        <p class="text-sm text-slate-600 mb-1"><strong>When to use:</strong> The population is well-defined (e.g., guests at a wedding, students in a dorm).</p>
-                        <p class="text-sm text-slate-600 mb-1"><strong>Measure:</strong> Attack Rate (AR) and Risk Ratio (RR).</p>
-                        <p class="text-sm text-emerald-700 bg-emerald-50 inline-block px-2 py-1 rounded mt-1">Formula: AR = (New Cases) / (Population at Risk)</p>
-                    </div>
-                    <div class="border-l-4 border-sky-500 pl-4">
-                        <h3 class="font-bold text-slate-900">Case-Control Study</h3>
-                        <p class="text-sm text-slate-600 mb-1"><strong>When to use:</strong> The population is large or ill-defined (e.g., a city-wide outbreak).</p>
-                        <p class="text-sm text-slate-600 mb-1"><strong>Measure:</strong> Odds Ratio (OR).</p>
-                        <p class="text-sm text-sky-700 bg-sky-50 inline-block px-2 py-1 rounded mt-1">Logic: Compare exposure history of Sick (Cases) vs. Not Sick (Controls).</p>
-                    </div>
-                </div>
-            </section>
-
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week11_study_guide.pdf" download>Download PDF</a>
+            </div>
         </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
 
-        <!-- Footer -->
-        <footer class="bg-slate-50 p-6 text-center text-xs text-slate-400 border-t border-slate-200">
-            For educational use in HPG 6103.
-        </footer>
+    <div class="content">
 
-    </article>
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Distinguish a cluster, an outbreak and an epidemic, and explain how outbreak signals are detected.</li>
+                    <li>Apply a practical 10-step outbreak investigation workflow.</li>
+                    <li>Write tiered case definitions (suspected, probable, confirmed) and build a line list.</li>
+                    <li>Interpret epidemic curves, spot maps and attack rates, including estimating the likely exposure window.</li>
+                    <li>Choose between a retrospective cohort and a case-control study, and analyse food-specific attack rates with RRs and CIs.</li>
+                    <li>Link control measures to levels of prevention, and communicate risk without panic or stigma.</li>
+                </ol>
+            </div>
+            <div class="callout sky">
+                <span class="label">Big idea</span>
+                <p>Outbreak work runs on two rails: <strong>(1) evidence</strong> for what is happening, and <strong>(2) action</strong> to reduce harm now. You don't wait for complete evidence to act. <strong>Rule of thumb:</strong> get the basics stable (case definition, line list, person–place–time) before you get fancy with analytics.</p>
+            </div>
+        </section>
 
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Key Definitions</h2>
+            <table>
+                <thead><tr><th style="width:18%">Term</th><th>Definition</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Cluster</strong></td><td>An aggregation of cases grouped in place and time that is suspected to exceed the expected number, even though the expected number may not be known. A <em>signal</em>.</td></tr>
+                    <tr><td><strong>Outbreak</strong></td><td>Cases of disease in excess of what would normally be expected in a defined community, area or season.</td></tr>
+                    <tr><td><strong>Epidemic</strong></td><td>An outbreak at a larger scale, with broader spread. Same logic, different scale.</td></tr>
+                    <tr><td><strong>Pandemic</strong></td><td>An epidemic spreading across several countries or continents, usually affecting many people.</td></tr>
+                    <tr><td><strong>Endemic</strong></td><td>The constant, usual presence of a disease in an area: the "expected" baseline.</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Key phrase: "unexpected for this place and time."</strong> A single case can be an outbreak if the disease shouldn't be there at all (e.g. one case of polio or anthrax).</p>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>Detection: Where Signals Come From</h2>
+            <div class="grid">
+                <div class="card"><h4>Indicator-based surveillance</h4><ul><li>Surveillance thresholds exceeded (IDSR alert and action thresholds)</li><li>Lab alerts (unusual positives or patterns)</li><li>Statistical aberration detection (historical mean ± 2 SD, CUSUM, Farrington-type algorithms)</li></ul></div>
+                <div class="card"><h4>Event-based surveillance</h4><ul><li>Clinician alerts: unusual severity, deaths, age group</li><li>Community reports, rumours, media</li><li>One Health signals: animal deaths plus human illness (e.g. anthrax, Rift Valley fever)</li></ul></div>
+            </div>
+            <p>Events that may be a public health emergency of international concern must be notified to WHO within 24 hours of assessment under the <strong>International Health Regulations (2005)</strong>. In Kenya, county and national rapid response teams, the Field Epidemiology and Laboratory Training Program (FELTP) and the Public Health Emergency Operations Centre support investigations.</p>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>The Outbreak Investigation Workflow</h2>
+            <p>A practical checklist for chaotic days. The steps overlap and often run in parallel, and control can start at any point.</p>
+            <table>
+                <thead><tr><th style="width:6%">#</th><th style="width:26%">Step</th><th>Key actions</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><strong>Prepare for field work</strong></td><td>Team roles (epi, clinical, lab, WASH/environment, comms, logistics); tools (forms, templates, PPE, sampling plan); reporting lines and decision authority; safety and ethics (confidentiality, consent where needed). The "go bag" mindset.</td></tr>
+                    <tr><td>2</td><td><strong>Confirm the outbreak exists</strong></td><td>Compare observed with expected (history, seasonality). Adjust for population change and reporting or testing shifts. False alarms come from new tests, more reporting, media attention and case-definition changes.</td></tr>
+                    <tr><td>3</td><td><strong>Verify the diagnosis</strong></td><td>Check that the clinical syndrome fits; confirm lab methods (specimen type, timing, transport); rule out look-alikes; confirm a subset early. Triangulate clinical, lab and epidemiological consistency.</td></tr>
+                    <tr><td>4</td><td><strong>Define a case</strong></td><td>A counting rule: time + place + person + clinical (± lab). Tiers: suspected → probable → confirmed. Broad (sensitive) early, tighter (specific) later. Document each version.</td></tr>
+                    <tr><td>5</td><td><strong>Find cases and build a line list</strong></td><td>Passive (registers, lab logs) and active (community search, contact tracing, record review). The line list has one row per case, updated daily.</td></tr>
+                    <tr><td>6</td><td><strong>Describe: person, place, time</strong></td><td>Attack rates by group, spot maps, epi curve by onset date and time</td></tr>
+                    <tr><td>7</td><td><strong>Generate hypotheses</strong></td><td>Agent, source, mode, vehicle, population at risk, time window. Inputs: interviews, descriptive patterns, incubation biology.</td></tr>
+                    <tr><td>8</td><td><strong>Test hypotheses</strong></td><td>Analytic epidemiology (cohort or case-control), plus environmental and lab studies</td></tr>
+                    <tr><td>9</td><td><strong>Implement control measures</strong></td><td>Start early and be proportionate. Refine as evidence improves.</td></tr>
+                    <tr><td>10</td><td><strong>Communicate and monitor</strong></td><td>Situation reports, community engagement, risk communication. Is the epi curve bending down? When can the outbreak be declared over (usually two maximum incubation periods with no new cases)?</td></tr>
+                </tbody>
+            </table>
+            <p>Preparation is "invisible work" that saves lives. If roles, forms and specimen logistics are unclear, the first 72 hours become chaos, and chaos produces bad data, delayed action and public distrust.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Case Definitions and the Line List</h2>
+            <div class="grid">
+                <div class="card"><h4>A case definition is a counting rule</h4><ul><li><strong>Time:</strong> onset from date X</li><li><strong>Place:</strong> resident of, or visited, area Y</li><li><strong>Person:</strong> age group or setting, if relevant</li><li><strong>Clinical:</strong> signs and symptoms (± lab result)</li></ul><p><em>Early:</em> more sensitive, so cases aren't missed. <em>Later:</em> more specific, to reduce noise.</p></div>
+                <div class="card"><h4>Line list essentials</h4><ul><li>Case ID; name/contact (kept confidential)</li><li>Age, sex</li><li>Residence (village or ward; GPS if possible)</li><li>Date and time of onset; symptoms</li><li>Exposures (water source, foods, events, contacts)</li><li>Specimen collected? Lab result</li><li>Case classification (suspected / probable / confirmed)</li><li>Outcome (admitted, recovered, died)</li></ul></div>
+            </div>
+            <p>"A good line list makes everything else possible." It generates the epi curve, maps, attack rates and the sampling frame for analytic studies.</p>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Descriptive Epidemiology: Person, Place, Time</h2>
+            <h3>Time: reading the epi curve</h3>
+            <table>
+                <thead><tr><th style="width:18%">Pattern</th><th>Appearance</th><th>Meaning</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Point source</strong></td><td>Sharp rise, single distinct peak, rapid fall. Cases within one incubation period.</td><td>A single, brief common exposure (e.g. a wedding meal)</td></tr>
+                    <tr><td><strong>Continuous common source</strong></td><td>Rise to a plateau, with no distinct peak while the exposure continues</td><td>Ongoing exposure (e.g. a contaminated well or water system)</td></tr>
+                    <tr><td><strong>Intermittent source</strong></td><td>Irregular peaks matching repeated exposures</td><td>A source contaminated on and off</td></tr>
+                    <tr><td><strong>Propagated</strong></td><td>Progressively taller peaks, about one incubation period apart</td><td>Person-to-person spread (measles, cholera secondary cases, influenza)</td></tr>
+                </tbody>
+            </table>
+            <div class="callout emerald">
+                <span class="label">Estimating the exposure window (point source)</span>
+                <ul>
+                    <li><strong>Most likely exposure time</strong> ≈ peak of the curve − median incubation period</li>
+                    <li><strong>Exposure window</strong> ≈ from (last case − maximum incubation) to (first case − minimum incubation)</li>
+                </ul>
+                <p style="font-size:13px">Choose an x-axis interval of roughly ¼–⅓ of the median incubation period, so the shape is visible. Then ask what event happened in that window that most cases share. Try the estimator in the <strong>Outbreak Dashboard</strong>.</p>
+            </div>
+            <h3>Place: spot maps</h3>
+            <p>Spot maps reveal clustering around a likely source (water point, canteen, market), spread along routes or gathering places, and gaps that may reflect under-detection. Remember Snow (Week 2): when denominators are available, prefer <strong>attack rates by area</strong> to raw case counts.</p>
+            <h3>Person</h3>
+            <p>Attack rates by age, sex, occupation and setting show <em>who</em> is most affected and point to exposures. If school-age children are affected, look at the school; if adults at a funeral, look at the feast.</p>
+            <p><strong>Produce early:</strong> attack rates by group, a spot map with landmarks, an epi curve by onset date, and a short list of plausible hypotheses.</p>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Hypotheses and Analytic Studies</h2>
+            <p><strong>Good hypotheses are specific and testable:</strong> "Guests who ate the chicken stew at the wedding on Saturday developed gastroenteritis 12–48 hours later". Not "poor hygiene".</p>
+            <table>
+                <thead><tr><th></th><th>Retrospective cohort</th><th>Case-control</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Use when</strong></td><td>The population at risk is known and can be listed (an event, a dorm, a workplace)</td><td>The denominator is unclear, or the outbreak is community-wide</td></tr>
+                    <tr><td><strong>Compare</strong></td><td>Attack rates in exposed vs. unexposed people</td><td>Prior exposures of cases vs. controls</td></tr>
+                    <tr><td><strong>Measure</strong></td><td>Risk ratio (RR) with 95% CI</td><td>Odds ratio (OR) with 95% CI</td></tr>
+                </tbody>
+            </table>
+            <div class="callout emerald">
+                <span class="label">Worked example: food-specific attack rates at a wedding (illustrative data)</span>
+                <p>200 guests were interviewed; 60 became ill (overall attack rate 30%).</p>
+                <table style="background:#fff">
+                    <thead><tr><th>Food</th><th>Ate: ill / total (AR)</th><th>Did not eat: ill / total (AR)</th><th>RR (95% CI)</th><th>% of cases who ate it</th></tr></thead>
+                    <tbody>
+                        <tr><td>Pilau</td><td>52 / 170 (30.6%)</td><td>8 / 30 (26.7%)</td><td>1.15 (0.61–2.16)</td><td>87%</td></tr>
+                        <tr><td><strong>Chicken stew</strong></td><td><strong>54 / 120 (45.0%)</strong></td><td><strong>6 / 80 (7.5%)</strong></td><td><strong>6.00 (2.71–13.28)</strong></td><td><strong>90%</strong></td></tr>
+                        <tr><td>Kachumbari</td><td>33 / 100 (33.0%)</td><td>27 / 100 (27.0%)</td><td>1.22 (0.80–1.87)</td><td>55%</td></tr>
+                        <tr><td>Fruit salad</td><td>28 / 90 (31.1%)</td><td>32 / 110 (29.1%)</td><td>1.07 (0.70–1.63)</td><td>47%</td></tr>
+                        <tr><td>Mandazi</td><td>41 / 140 (29.3%)</td><td>19 / 60 (31.7%)</td><td>0.92 (0.59–1.45)</td><td>68%</td></tr>
+                        <tr><td>Juice</td><td>47 / 150 (31.3%)</td><td>13 / 50 (26.0%)</td><td>1.21 (0.71–2.04)</td><td>78%</td></tr>
+                    </tbody>
+                </table>
+                <p>The likely vehicle has (1) a <strong>high attack rate among people who ate it</strong>, (2) a <strong>low attack rate among people who didn't</strong>, (3) the <strong>largest RR</strong>, with a CI excluding 1, and (4) it was eaten by <strong>most cases</strong>. Chicken stew meets all four. Pilau was eaten by 87% of cases, but nearly everyone ate it, so its RR is about 1. A high proportion of cases exposed is not enough on its own.</p>
+                <p style="font-size:13px"><strong>What about the 6 ill guests who didn't eat stew?</strong> Possible explanations: recall error (misclassification), cross-contamination of other dishes, secondary person-to-person spread, or background illness. A dose–response gradient (more servings, higher attack rate) would strengthen the inference.</p>
+            </div>
+            <div class="callout rose">
+                <span class="label">Remember</span>
+                <ul>
+                    <li>Outbreak urgency doesn't erase bias (selection, recall) or confounding.</li>
+                    <li>A fast, wrong study can mislead more than no study.</li>
+                    <li>Use descriptive epidemiology to narrow down exposures before you launch analytic studies.</li>
+                    <li>Many foods tested means multiple comparisons, so expect some chance associations. Look for consistency with the epi curve, biology and lab results.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Triangulation: Epidemiology, Laboratory and Environment</h2>
+            <ul>
+                <li><strong>Environmental:</strong> water, sanitation, food handling, infection prevention and control (IPC), animal exposure.</li>
+                <li><strong>Laboratory:</strong> confirm the agent; link cases and source where possible (serotyping, and increasingly whole-genome sequencing, which can show that isolates from patients and food are near-identical).</li>
+                <li><strong>Sampling should be hypothesis-driven.</strong> Avoid "collect everything".</li>
+                <li><strong>Strongest inference:</strong> descriptive, analytic and lab/environmental evidence all <em>align</em>.</li>
+            </ul>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Control, Communication and Prevention</h2>
+            <div class="grid">
+                <div class="card"><h4>Control measures</h4><ul><li>Start early; be proportionate</li><li><strong>Immediate:</strong> clinical care, IPC, isolation as needed</li><li>Remove the suspected vehicle; boil or chlorinate water</li><li>Target the chain of infection (Week 3): source, transmission, susceptible hosts (e.g. reactive vaccination)</li><li><strong>Long-term:</strong> infrastructure, vaccination, regulation, stronger surveillance</li></ul></div>
+                <div class="card"><h4>Risk communication principles</h4><ul><li>Be timely, transparent and practical</li><li>Say <strong>what we know, what we don't know, and what to do now</strong></li><li>Avoid stigma and blame (people, communities, vendors)</li><li>Keep updates consistent; rhythm matters</li><li>Two-way: listen to communities and address rumours</li></ul></div>
+            </div>
+            <table>
+                <thead><tr><th style="width:18%">Level</th><th>Goal</th><th>Outbreak examples</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Primary</strong></td><td>Stop outbreaks before they start</td><td>Safe water and sanitation, food hygiene regulation, routine immunisation, vector control</td></tr>
+                    <tr><td><strong>Secondary</strong></td><td>Detect and respond early</td><td>IDSR thresholds, rapid response teams, early case management</td></tr>
+                    <tr><td><strong>Tertiary</strong></td><td>Reduce complications and long-term harm</td><td>Rehydration to keep the cholera CFR below 1%, rehabilitation, psychosocial support</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Use outbreaks to strengthen systems.</strong> Don't just count cases: after-action reviews should fix the gaps that allowed the outbreak.</p>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Mini-Case: Acute Watery Diarrhoea after Heavy Rains (Model Answer)</h2>
+            <div class="callout amber">
+                <span class="label">Scenario</span>
+                <p>After heavy rains, a ward reports 20 cases of acute watery diarrhoea in 48 hours. Two patients are severely dehydrated. Rumours link the illness to a local water point.</p>
+            </div>
+            <table>
+                <thead><tr><th style="width:26%">Task</th><th>Model answer (adapt to national IDSR definitions)</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Case definitions</strong></td><td><em>Suspected:</em> any person in Ward X with acute watery diarrhoea (≥ 3 loose stools in 24 h) with onset on or after [date], with or without vomiting. <em>Probable:</em> a suspected case with severe dehydration or death, or an epidemiological link to a confirmed case or the implicated water point. <em>Confirmed:</em> a suspected case with <em>Vibrio cholerae</em> O1/O139 isolated (culture or PCR) from stool. Rapid tests can screen but need confirmation.</td></tr>
+                    <tr><td><strong>8 line-list columns for today</strong></td><td>1. Case ID; 2. Age; 3. Sex; 4. Village / GPS; 5. Date and time of onset; 6. Main water source (named water point?); 7. Dehydration status / admitted; 8. Stool specimen and result. Add: outcome, contacts, food at gatherings, vaccination status.</td></tr>
+                    <tr><td><strong>Cohort or case-control?</strong></td><td><strong>Case-control</strong> is usually best. The ward population is large and the people at risk can't easily be listed, so compare water sources among cases and neighbourhood controls. If the users of the water point can be enumerated (e.g. a single estate or school), a <strong>retrospective cohort</strong> comparing attack rates among users and non-users is better and gives an RR.</td></tr>
+                    <tr><td><strong>Immediate actions</strong></td><td>Don't wait for the study: set up an oral rehydration point and cholera treatment unit, chlorinate or close the suspected water point, distribute water treatment tablets, run risk communication through community health promoters, collect stool samples, and notify through IDSR.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Key Takeaways</h2>
+            <ol>
+                <li><strong>Basics win:</strong> case definition, line list and person–place–time.</li>
+                <li><strong>Act early; refine as evidence improves.</strong> Evidence and action run in parallel.</li>
+                <li>The epi curve shows the type of outbreak, the likely exposure window and whether control is working.</li>
+                <li>Choose cohort or case-control by logistics. The vehicle has a high exposed attack rate, a low unexposed attack rate and the largest RR.</li>
+                <li>Strongest inference comes when descriptive, analytic and lab/environmental evidence align.</li>
+                <li>Communicate transparently without stigma, and <strong>use outbreaks to strengthen systems</strong>.</li>
+            </ol>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Key Terms</h2>
+            <dl>
+                <dt>Cluster / outbreak / epidemic</dt><dd>Suspected excess (signal) / confirmed excess over expected / larger-scale excess.</dd>
+                <dt>Case definition</dt><dd>Standard criteria (time, place, person, clinical ± lab) for counting cases.</dd>
+                <dt>Line list</dt><dd>A table with one row per case, holding key variables, updated continuously.</dd>
+                <dt>Epidemic curve</dt><dd>Histogram of cases by onset time.</dd>
+                <dt>Attack rate</dt><dd>Cumulative incidence over the outbreak period (a proportion, not a rate).</dd>
+                <dt>Food-specific attack rate</dt><dd>Attack rate among people who did and didn't eat each food.</dd>
+                <dt>Incubation period</dt><dd>Time from exposure to symptom onset. Used to infer the exposure window.</dd>
+                <dt>Event-based surveillance</dt><dd>Capturing unstructured reports (rumours, media, community) of potential health events.</dd>
+                <dt>IHR (2005)</dt><dd>International Health Regulations: global framework for detecting and reporting public health emergencies.</dd>
+                <dt>Risk communication</dt><dd>Real-time exchange of information and advice between experts, officials and the public.</dd>
+            </dl>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>A county reports 12 measles cases in a month; the 5-year average for that month is 2. List four checks before declaring an outbreak.</li>
+                <li>A point-source gastroenteritis outbreak has its first case at 20:00 Saturday, a peak at 08:00 Sunday and the last case at 22:00 Monday. If the incubation period is 6–72 hours (median 24 h), estimate the most likely exposure time and window.</li>
+                <li>Using the wedding table, compute the attack rate difference for chicken stew. How many cases per 100 stew-eaters are attributable to the stew (if causal)?</li>
+                <li>In a community-wide hepatitis A outbreak, why might a case-control study be preferable to a cohort study? How would you select controls?</li>
+                <li>Draft a 3-sentence public message for the AWD mini-case that follows the "know / don't know / do now" structure without stigmatising the water vendor.</li>
+            </ol>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Centers for Disease Control and Prevention. <em>Principles of Epidemiology in Public Health Practice</em>. 3rd ed. Atlanta: CDC; 2006 (updated 2012). Lesson 6: Investigating an outbreak.</li>
+                <li>Rasmussen SA, Goodman RA, eds. <em>The CDC Field Epidemiology Manual</em>. New York: Oxford University Press; 2019.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>Heymann DL, ed. <em>Control of Communicable Diseases Manual</em>. 21st ed. American Public Health Association; 2022. (Incubation periods and case definitions.)</li>
+                <li>World Health Organization. <em>International Health Regulations (2005)</em>. 3rd ed. Geneva: WHO; 2016.</li>
+                <li>World Health Organization. <em>Communicating Risk in Public Health Emergencies: A WHO Guideline for Emergency Risk Communication (ERC) Policy and Practice</em>. Geneva: WHO; 2017.</li>
+                <li>Ministry of Health, Kenya. <em>Integrated Disease Surveillance and Response (IDSR) Technical Guidelines</em> (current edition).</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
 </body>
 </html>

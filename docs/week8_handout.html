@@ -3,300 +3,390 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lecture 9 Handout</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style> 
-        body { font-family: 'Inter', sans-serif; } 
+    <title>Week 9 Study Guide: Sources of Public Health Data</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
         @media print {
-            .no-print { display: none; }
-            body { background: white; color: black; }
-            .shadow-sm, .border { box-shadow: none; border: none; }
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+            pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10.5px; }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body>
+<article>
 
-    <div class="max-w-5xl mx-auto my-8 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        
-        <!-- Header -->
-        <div class="bg-indigo-900 px-8 py-10 text-white">
-            <div class="flex justify-between items-start">
-                <div>
-                    <h2 class="text-indigo-200 text-sm font-bold uppercase tracking-wide mb-2">HPG 6103 • Epidemiological Methods I</h2>
-                    <h1 class="text-3xl font-bold">Sources of Public Health Data</h1>
-                    <p class="text-indigo-200 mt-2">Lecture 9 Companion Handout</p>
-                </div>
-                <button onclick="window.print()" class="no-print bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors backdrop-blur-sm border border-white/20">
-                    Print / Save PDF
-                </button>
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 9 • Enhanced Study Guide</div>
+                <h1>Sources of Public Health Data in Kenya and Globally</h1>
+                <p>From registers to global models: where do the numbers actually come from?</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week9_study_guide.pdf" download>Download PDF</a>
             </div>
         </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
 
-        <div class="p-10 space-y-12">
+    <div class="content">
 
-            <!-- 1. Why this matters -->
-            <section>
-                <div class="flex items-start gap-4">
-                    <span class="text-4xl font-bold text-indigo-100 -mt-2 select-none">01</span>
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-900 mb-4">Why This Lecture Matters</h2>
-                        <p class="text-slate-600 leading-relaxed mb-4">
-                            In previous weeks you’ve worked on defining populations, study designs, and power calculations. All of that assumes that data already exist and are trustworthy. Today we ask: <strong>Where do these numbers actually come from?</strong>
-                        </p>
-                        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg">
-                            <p class="text-indigo-900 font-medium">As an MSc student, never accept a number without asking:</p>
-                            <ul class="list-disc list-inside mt-2 text-indigo-800 text-sm space-y-1">
-                                <li>What data source produced this figure?</li>
-                                <li>Who was counted – and who was left out?</li>
-                                <li>Is this source appropriate for the question being answered?</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li><strong>List</strong> the major Kenyan data sources (KHIS, KDHS, STEPS, KENPHIA, census, CRVS, IDSR, registries, HDSS) and the global platforms (WHO, GBD, UN agencies).</li>
+                    <li><strong>Compare</strong> the strengths and limitations of routine, survey, vital registration, surveillance and modelled data.</li>
+                    <li><strong>Appraise</strong> whether a statistic is "fit for purpose", given the source that produced it.</li>
+                    <li>Assess data quality: completeness, accuracy, timeliness, consistency and incentives, including simple quantitative checks.</li>
+                    <li>Distinguish real epidemiological change from artefacts of reporting, testing, definitions and denominators.</li>
+                    <li>Use triangulation to reach defensible conclusions from imperfect sources.</li>
+                </ol>
+            </div>
+        </section>
 
-            <!-- 2. Data Ecosystem -->
-            <section>
-                <div class="flex items-start gap-4">
-                    <span class="text-4xl font-bold text-indigo-100 -mt-2 select-none">02</span>
-                    <div class="w-full">
-                        <h2 class="text-2xl font-bold text-slate-900 mb-6">The Data Ecosystem: The Funnel</h2>
-                        <div class="grid gap-4 border-l-2 border-indigo-100 pl-6">
-                            <div class="relative">
-                                <span class="absolute -left-[33px] bg-indigo-100 text-indigo-600 rounded-full w-4 h-4 mt-1.5"></span>
-                                <h3 class="font-bold text-slate-900">1. Reality</h3>
-                                <p class="text-sm text-slate-600">People living their lives, getting sick, seeking care (or not). The full, messy truth we never observe perfectly.</p>
-                            </div>
-                            <div class="relative">
-                                <span class="absolute -left-[33px] bg-indigo-200 text-indigo-700 rounded-full w-4 h-4 mt-1.5"></span>
-                                <h3 class="font-bold text-slate-900">2. Records</h3>
-                                <p class="text-sm text-slate-600">Registers, EMRs, survey questionnaires. Only a fraction of reality gets written down.</p>
-                            </div>
-                            <div class="relative">
-                                <span class="absolute -left-[33px] bg-indigo-400 text-indigo-800 rounded-full w-4 h-4 mt-1.5"></span>
-                                <h3 class="font-bold text-slate-900">3. Databases</h3>
-                                <p class="text-sm text-slate-600">KHIS/DHIS2, KDHS datasets. Data are cleaned, coded, and aggregated.</p>
-                            </div>
-                            <div class="relative">
-                                <span class="absolute -left-[33px] bg-indigo-600 text-white rounded-full w-4 h-4 mt-1.5"></span>
-                                <h3 class="font-bold text-slate-900">4. Global Models & Policy</h3>
-                                <p class="text-sm text-slate-600">WHO/GBD estimates used to allocate budgets. Every number here has survived multiple layers of filtering.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. Main Data Sources -->
-            <section>
-                <div class="flex items-start gap-4">
-                    <span class="text-4xl font-bold text-indigo-100 -mt-2 select-none">03</span>
-                    <div class="w-full space-y-8">
-                        <h2 class="text-2xl font-bold text-slate-900">Main Types of Public Health Data</h2>
-
-                        <!-- 3.1 Routine -->
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                            <h3 class="text-lg font-bold text-indigo-700 mb-3">3.1 Routine Health Facility Data (e.g., KHIS)</h3>
-                            <p class="text-sm text-slate-600 mb-4">Data generated during everyday care (Registers, EMRs). Aggregated into KHIS/DHIS2.</p>
-                            <div class="grid md:grid-cols-2 gap-6 text-sm">
-                                <div>
-                                    <strong class="block text-slate-900 mb-2">Strengths</strong>
-                                    <ul class="list-disc list-inside text-slate-600 space-y-1">
-                                        <li>Continuous, high-frequency (monthly).</li>
-                                        <li>Good for trends and logistics.</li>
-                                        <li>Granular (facility/sub-county level).</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <strong class="block text-slate-900 mb-2">Limitations</strong>
-                                    <ul class="list-disc list-inside text-slate-600 space-y-1">
-                                        <li><span class="text-rose-600 font-semibold">Selection Bias:</span> Only represents service users.</li>
-                                        <li>Vulnerable to reporting rate changes.</li>
-                                        <li>Data quality issues (completeness).</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 3.2 Surveys -->
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                            <h3 class="text-lg font-bold text-indigo-700 mb-3">3.2 Population-Based Surveys (e.g., KDHS, STEPs)</h3>
-                            <p class="text-sm text-slate-600 mb-4">Carefully designed probability samples (e.g., KNBS Census frame) to represent the whole population.</p>
-                            <div class="grid md:grid-cols-2 gap-6 text-sm">
-                                <div>
-                                    <strong class="block text-slate-900 mb-2">Strengths</strong>
-                                    <ul class="list-disc list-inside text-slate-600 space-y-1">
-                                        <li>Gold standard for <strong>prevalence</strong>.</li>
-                                        <li>Captures those who don't seek care.</li>
-                                        <li>Detailed risk factor data.</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <strong class="block text-slate-900 mb-2">Limitations</strong>
-                                    <ul class="list-disc list-inside text-slate-600 space-y-1">
-                                        <li>Expensive and infrequent (every 5 years).</li>
-                                        <li>Poor for outbreaks/real-time monitoring.</li>
-                                        <li>Not good for small geographic areas.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 3.3 CRVS -->
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                            <h3 class="text-lg font-bold text-indigo-700 mb-3">3.3 Civil Registration (CRVS)</h3>
-                            <p class="text-sm text-slate-600">
-                                <strong>Goal:</strong> Capture every birth and death with medically certified causes. <br>
-                                <strong>Reality in LMICs:</strong> Incomplete coverage. Home deaths often missed or coded as "old age." Essential for mortality trends, but often requires statistical adjustment.
-                            </p>
-                        </div>
-
-                        <!-- 3.4 Surveillance -->
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                            <h3 class="text-lg font-bold text-indigo-700 mb-3">3.4 Surveillance & Registries</h3>
-                            <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-600">
-                                <p><strong>IDSR:</strong> Speed over completeness. Used for outbreak detection (cholera, measles).</p>
-                                <p><strong>Registries (Cancer/Trauma):</strong> Detailed longitudinal data on specific conditions. High quality but often limited scope.</p>
-                                <p><strong>HDSS (Kilifi/Nairobi):</strong> "Demographic laboratories" following defined populations over decades.</p>
-                            </div>
-                        </div>
-
-                        <!-- 3.5 Global Models -->
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                            <h3 class="text-lg font-bold text-indigo-700 mb-3">3.5 Global Models (WHO, GBD)</h3>
-                            <p class="text-sm text-slate-600">
-                                They compile country data, clean it, and model missing values. Great for <strong>cross-country comparisons</strong> and macro-trends, but remember: <span class="italic">many figures are estimates, not direct observations.</span>
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. Data Quality -->
-            <section>
-                <div class="flex items-start gap-4">
-                    <span class="text-4xl font-bold text-indigo-100 -mt-2 select-none">04</span>
-                    <div class="w-full">
-                        <h2 class="text-2xl font-bold text-slate-900 mb-4">Data Quality: Common Villains</h2>
-                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <li class="p-4 bg-slate-50 rounded border border-slate-100">
-                                <strong class="text-indigo-900 block mb-1">Completeness</strong>
-                                <span class="text-sm text-slate-600">Are facilities missing? Are registers blank? Under-reporting is common.</span>
-                            </li>
-                            <li class="p-4 bg-slate-50 rounded border border-slate-100">
-                                <strong class="text-indigo-900 block mb-1">Accuracy</strong>
-                                <span class="text-sm text-slate-600">Misclassification? Age "heaping" (rounding to 30, 40)? Guessed diagnoses?</span>
-                            </li>
-                            <li class="p-4 bg-slate-50 rounded border border-slate-100">
-                                <strong class="text-indigo-900 block mb-1">Timeliness</strong>
-                                <span class="text-sm text-slate-600">How old is the data? Is it reported fast enough for outbreak response?</span>
-                            </li>
-                            <li class="p-4 bg-slate-50 rounded border border-slate-100">
-                                <strong class="text-indigo-900 block mb-1">Consistency</strong>
-                                <span class="text-sm text-slate-600">Did definitions change? A sudden "spike" might just be a new reporting tool.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 5. Case Studies -->
-            <section>
-                <div class="flex items-start gap-4">
-                    <span class="text-4xl font-bold text-indigo-100 -mt-2 select-none">05</span>
-                    <div class="w-full space-y-6">
-                        <h2 class="text-2xl font-bold text-slate-900">Choosing a Source: Case Studies</h2>
-                        
-                        <!-- Case 1 -->
-                        <div class="border-l-4 border-emerald-500 bg-emerald-50 p-6 rounded-r-lg">
-                            <h3 class="font-bold text-emerald-900 text-lg mb-2">Example 1: Hypertension in Kiambu</h3>
-                            <p class="text-emerald-800 text-sm italic mb-3">"What is the prevalence of hypertension among adults?"</p>
-                            <div class="grid md:grid-cols-2 gap-4 text-sm">
-                                <div>
-                                    <strong class="text-emerald-900">Bad Source: KHIS</strong>
-                                    <p class="text-emerald-700">Clinic counts only capture those who seek care (Selection Bias). Misses the undiagnosed.</p>
-                                </div>
-                                <div>
-                                    <strong class="text-emerald-900">Best Source: STEPs Survey</strong>
-                                    <p class="text-emerald-700">Active screening of a random sample captures the true burden.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Case 2 -->
-                        <div class="border-l-4 border-sky-500 bg-sky-50 p-6 rounded-r-lg">
-                            <h3 class="font-bold text-sky-900 text-lg mb-2">Example 2: Maternal Mortality Trends</h3>
-                            <p class="text-sky-800 text-sm italic mb-3">"Has maternal mortality decreased in Kenya over the last 10 years?"</p>
-                            <div class="grid md:grid-cols-2 gap-4 text-sm">
-                                <div>
-                                    <strong class="text-sky-900">Challenge</strong>
-                                    <p class="text-sky-700">Improved reporting systems can make mortality look like it's rising (Artifact).</p>
-                                </div>
-                                <div>
-                                    <strong class="text-sky-900">Strategy: Triangulation</strong>
-                                    <p class="text-sky-700">Compare CRVS, KDHS estimates, and WHO models. Look for convergence.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- 6. Reflection -->
-            <section>
-                <div class="flex items-start gap-4">
-                    <span class="text-4xl font-bold text-indigo-100 -mt-2 select-none">06</span>
-                    <div class="w-full">
-                        <h2 class="text-2xl font-bold text-slate-900 mb-4">Reflection & Practice</h2>
-                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
-                            <h3 class="font-bold text-slate-800 mb-3">Matching Exercise</h3>
-                            <p class="text-sm text-slate-600 mb-4">For each question, suggested the most appropriate data source:</p>
-                            <ul class="space-y-3 text-sm text-slate-700">
-                                <li class="flex gap-3">
-                                    <span class="bg-white border border-slate-200 px-2 rounded text-slate-500 font-mono">A</span>
-                                    <span>"What proportion of children are fully immunised?" <strong>(KDHS)</strong></span>
-                                </li>
-                                <li class="flex gap-3">
-                                    <span class="bg-white border border-slate-200 px-2 rounded text-slate-500 font-mono">B</span>
-                                    <span>"Did free maternity services increase facility deliveries?" <strong>(KHIS - Routine)</strong></span>
-                                </li>
-                                <li class="flex gap-3">
-                                    <span class="bg-white border border-slate-200 px-2 rounded text-slate-500 font-mono">C</span>
-                                    <span>"What is the incidence of cervical cancer in Nairobi?" <strong>(Cancer Registry)</strong></span>
-                                </li>
-                                <li class="flex gap-3">
-                                    <span class="bg-white border border-slate-200 px-2 rounded text-slate-500 font-mono">D</span>
-                                    <span>"How does Kenya's stroke mortality compare to Tanzania's?" <strong>(GBD/WHO Model)</strong></span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 7. Take Home -->
-            <section class="mt-8 bg-indigo-900 text-white p-8 rounded-xl">
-                <h2 class="text-xl font-bold mb-4">Take-Home Messages</h2>
-                <ul class="list-disc list-inside space-y-2 text-indigo-100">
-                    <li>Numbers in public health are not neutral facts; they are products of specific systems.</li>
-                    <li>Always ask: <strong>"According to which data source?"</strong></li>
-                    <li>Match source → question → level of decision.</li>
-                    <li>No single source is perfect; <strong>triangulation</strong> is powerful.</li>
-                    <li>Protecting data quality is a core professional responsibility for epidemiologists.</li>
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Why This Lecture Matters</h2>
+            <p>In previous weeks you worked on populations, study designs, measures and sample sizes. All of that assumes the data exist and are trustworthy. Today we ask: <strong>where do these numbers actually come from?</strong></p>
+            <div class="callout">
+                <span class="label">As an MSc student, never accept a number without asking</span>
+                <ul>
+                    <li>What data source produced this figure?</li>
+                    <li>Who was counted, and who was left out?</li>
+                    <li>Is this source appropriate for the question being answered?</li>
                 </ul>
-            </section>
+            </div>
+            <div class="grid">
+                <div class="card"><h4>Coverage and bias</h4><p>The source decides <strong>who is counted and who is invisible</strong>. Facility data miss people who don't seek care. Surveys miss homeless and institutionalised people, and anyone outside the sampling frame.</p></div>
+                <div class="card"><h4>The risk</h4><p>Bad data (incomplete or biased) lead to bad policy, which leads to wasted resources and possibly harmful interventions. Epidemiologic inferences are only as good as the data underneath them.</p></div>
+            </div>
+        </section>
 
-        </div>
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>The Data Ecosystem: From Reality to Policy</h2>
+            <p>When you hear "hypertension prevalence is 24%", it is not a revealed truth. It is the result of a <strong>filtering process</strong>:</p>
+            <table>
+                <thead><tr><th style="width:18%">Layer</th><th>What happens</th><th style="width:36%">What can go wrong</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Reality</strong></td><td>People live their lives, get sick, and seek care (or don't). The full, messy truth that we never observe perfectly.</td><td>People who never seek care are never recorded</td></tr>
+                    <tr><td><strong>2. Records</strong></td><td>Registers, EMRs, survey questionnaires and certificates. Only a fraction of reality is written down.</td><td>Missed entries, misdiagnosis, recall error, age heaping</td></tr>
+                    <tr><td><strong>3. Databases</strong></td><td>KHIS/DHIS2, KDHS datasets, registries. Data are cleaned, coded and aggregated.</td><td>Tallying errors, duplicates, late or missing reports, coding changes</td></tr>
+                    <tr><td><strong>4. Global models and policy</strong></td><td>WHO/GBD estimates used to set priorities and allocate budgets</td><td>Modelling assumptions fill gaps. Estimates are revised from round to round.</td></tr>
+                </tbody>
+            </table>
+            <p>This mirrors the data → information → knowledge → wisdom pyramid. Each step up adds interpretation, and each one depends on the quality of the step below. <strong>Numbers in public health are not neutral facts. They are products of specific systems.</strong></p>
+        </section>
 
-        <div class="bg-slate-100 px-8 py-6 border-t border-slate-200 flex justify-between items-center text-sm text-slate-500">
-            <a href="index.html" class="hover:text-indigo-600 transition-colors no-print">← Back to Course Portal</a>
-            <span>© University of Nairobi</span>
-        </div>
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>The Five Main Categories</h2>
+            <table>
+                <thead><tr><th style="width:18%">Category</th><th style="width:22%">Examples</th><th>Best for…</th><th>Weak for…</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Routine facility data</strong></td><td>Registers, EMRs, KHIS (DHIS2)</td><td>Trends, service monitoring, logistics</td><td>True prevalence; people who don't use services</td></tr>
+                    <tr><td><strong>Population-based data</strong></td><td>Census; household surveys (KDHS, STEPS, KENPHIA)</td><td>Prevalence, equity, risk factors</td><td>Monthly trends; rare diseases; small areas</td></tr>
+                    <tr><td><strong>Vital statistics (CRVS)</strong></td><td>Birth and death registration; cause of death</td><td>Mortality, life expectancy</td><td>Areas with low registration coverage</td></tr>
+                    <tr><td><strong>Surveillance and registries</strong></td><td>IDSR, cancer registries, HDSS</td><td>Outbreaks and speed (IDSR); incidence and survival (registries); detailed demography (HDSS)</td><td>General population health (HDSS sites are not nationally representative)</td></tr>
+                    <tr><td><strong>Global databases</strong></td><td>WHO, GBD, World Bank, UN IGME, UNAIDS</td><td>Cross-country comparison, macro-trends</td><td>Local or district-level planning</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Which source wins?</strong> None of them in general. Match <strong>source → question → level of decision</strong>.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Routine Health Facility Data (KHIS / DHIS2)</h2>
+            <p>Data generated during everyday care. Patients are recorded in paper registers (e.g. the MOH 204 outpatient register) or EMRs (e.g. KenyaEMR). They are tallied into monthly summary forms (e.g. MOH 705 outpatient morbidity, MOH 711 reproductive and child health) and entered into the <strong>Kenya Health Information System (KHIS)</strong>, built on DHIS2. Indicators cover service use (OPD, ANC, deliveries), disease counts (malaria, TB) and commodities.</p>
+            <div class="grid">
+                <div class="card"><h4>Strengths</h4><ul><li><strong>Continuous:</strong> monthly or weekly data allow near real-time trend monitoring</li><li><strong>Cost-effective:</strong> uses existing infrastructure</li><li><strong>Granular:</strong> down to facility, ward and sub-county level</li></ul></div>
+                <div class="card"><h4>Limitations</h4><ul><li><strong>Selection bias:</strong> reflects service users, not population need. The "tip of the iceberg".</li><li><strong>Data quality:</strong> incomplete registers, tallying errors, private-sector gaps</li><li><strong>Policy sensitive:</strong> free services (e.g. free maternity care) can make "incidence" spike artificially as more people attend</li><li>Changes in reporting rates and tools</li></ul></div>
+            </div>
+            <div class="callout rose">
+                <span class="label">The denominator problem</span>
+                <p>Coverage indicators (e.g. % of expected births delivered in facilities) divide KHIS counts by <em>estimated</em> target populations: census projections × crude birth rate. If projections are wrong, or people cross county borders to use facilities, coverage can exceed 100% in one county and look implausibly low in its neighbour. Always check denominators before comparing counties (Maina et al., 2017).</p>
+            </div>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Population-Based Data</h2>
+            <table>
+                <thead><tr><th style="width:22%">Source</th><th>What it provides</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Census (KNBS)</strong></td><td>Complete enumeration about every 10 years (most recently 2019: about 47.6 million people). The foundational sampling frame and the <strong>denominator</strong> for almost all rates. Between censuses, projections are used.</td></tr>
+                    <tr><td><strong>KDHS</strong></td><td>Kenya Demographic and Health Survey: fertility, mortality, child health, nutrition, family planning, immunisation. About every 5 years; latest round 2022.</td></tr>
+                    <tr><td><strong>STEPS</strong></td><td>WHO STEPwise survey of NCD risk factors: questionnaire, physical measurements (BP, BMI) and biochemical tests. Kenya 2015.</td></tr>
+                    <tr><td><strong>KENPHIA</strong></td><td>Population-based HIV Impact Assessment, with HIV testing, viral load and incidence estimates (2018).</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Design:</strong> national surveys use <strong>stratified two-stage cluster sampling</strong>. Enumeration areas (clusters) are drawn from the census frame, then households within clusters. So analyses must use <strong>sampling weights</strong> and account for <strong>clustering and stratification</strong> (e.g. R's <code>survey</code> package). Ignoring the design gives biased estimates and confidence intervals that are too narrow (Week 8 design effects).</p>
+            <div class="grid">
+                <div class="card"><h4>Strengths</h4><ul><li>The gold standard for <strong>prevalence</strong>: captures the "invisible" population who don't visit clinics</li><li>Representative when properly sampled and weighted</li><li>Rich data on risk factors and equity (wealth, education, residence)</li><li>Active measurement (BP, HIV test) finds undiagnosed cases</li></ul></div>
+                <div class="card"><h4>Limitations</h4><ul><li>Expensive and infrequent (about every 5 years)</li><li>Poor for outbreaks or real-time monitoring</li><li>Limited precision for small areas and rare conditions</li><li>Non-response, self-report and recall bias; cross-sectional</li></ul></div>
+            </div>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Civil Registration and Vital Statistics (CRVS)</h2>
+            <p><strong>The ideal ("gold standard"):</strong> every birth and death is registered, with a medically certified cause of death coded using the ICD (ICD-10, now moving to ICD-11).</p>
+            <ul>
+                <li><strong>Challenges in Kenya:</strong> home deaths often go unregistered or lack a specific cause (coded "ill-defined" or "old age"). Registration is less complete in rural and marginalised areas.</li>
+                <li><strong>Implication:</strong> mortality rates often need <strong>modelling or adjustment</strong> rather than raw counts.</li>
+                <li><strong>Verbal autopsy:</strong> where deaths aren't medically certified, trained interviewers ask relatives about symptoms before death, and algorithms (e.g. InterVA, InSilicoVA) or physicians assign a probable cause. It is widely used in HDSS sites and increasingly in national systems.</li>
+            </ul>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Surveillance, Registries and HDSS</h2>
+            <table>
+                <thead><tr><th style="width:22%">System</th><th>Purpose and features</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>IDSR</strong></td><td>Integrated Disease Surveillance and Response. Prioritises <strong>speed over completeness</strong>: weekly and immediate reporting of priority diseases, with alert and action thresholds that trigger investigation (e.g. cholera, measles). Complemented by <strong>event-based surveillance</strong> (rumours, media, community reports) and sentinel surveillance.</td></tr>
+                    <tr><td><strong>Registries</strong></td><td>Cancer and trauma registries track specific diagnoses longitudinally, giving incidence and survival. Population-based registries (e.g. Nairobi Cancer Registry) cover a defined population. Hospital-based registries cannot give incidence. High quality, limited scope.</td></tr>
+                    <tr><td><strong>HDSS</strong></td><td>Health and Demographic Surveillance Systems are "demographic laboratories" following entire defined populations over years, recording births, deaths (with verbal autopsy), migration and health events. Examples: Kilifi, Nairobi Urban (Korogocho and Viwandani), Siaya/Karemo. Excellent for incidence and trends, but not nationally representative.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Global Models: WHO, GBD and UN Agencies</h2>
+            <p>These platforms compile country data, clean it, and use <strong>statistical models to fill gaps</strong>, borrowing strength from covariates and regional patterns. Examples: the Global Burden of Disease study (IHME), WHO Global Health Estimates, UN IGME (child mortality), MMEIG (maternal mortality) and UNAIDS Spectrum (HIV).</p>
+            <div class="callout amber">
+                <span class="label">The caveats</span>
+                <ul>
+                    <li>Many numbers are <strong>estimates, not observations</strong>. A smooth trend line from 1990 to 2020 for a country with sparse data was probably modelled in its early years.</li>
+                    <li>Estimates come with <strong>uncertainty intervals</strong>. Report them.</li>
+                    <li>Each round <strong>revises the whole series</strong>, so never compare a 2019-round estimate with a 2021-round estimate as if it were a trend. Use one round's full series.</li>
+                    <li>Different agencies can give different numbers for the same indicator because their methods differ.</li>
+                </ul>
+                <p><strong>Use for:</strong> macro-trends, international comparisons and burden rankings (DALYs). <strong>Avoid for:</strong> county programme targets, where local data are needed.</p>
+            </div>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Data Quality: Common Villains</h2>
+            <p>Even the best system suffers from "garbage in, garbage out". An honest epidemiologist <strong>audits the data before analysing it</strong>.</p>
+            <table>
+                <thead><tr><th style="width:18%">Dimension</th><th>Problem</th><th style="width:36%">Quantitative check</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Completeness</strong></td><td>Missing reports, blank registers, private facilities not reporting</td><td>Reporting rate = reports received ÷ reports expected. Check zeros vs. missing.</td></tr>
+                    <tr><td><strong>Accuracy</strong></td><td>Misclassification, guessed diagnoses, age heaping (rounding to 30, 40)</td><td>Re-count registers vs. reported values (verification factor). Whipple's index for age heaping.</td></tr>
+                    <tr><td><strong>Timeliness</strong></td><td>"Real-time" data arriving months late</td><td>% of reports submitted by the deadline</td></tr>
+                    <tr><td><strong>Consistency</strong></td><td>Definitions or tools changed; implausible values</td><td>Outliers (&gt; 3 SD from the mean); internal consistency (ANC1 ≥ ANC4); external comparison with surveys</td></tr>
+                    <tr><td><strong>Incentives</strong></td><td>Pressure to "make numbers look good" (targets, performance-based financing) leads to inflation</td><td>Compare with independent sources; look for heaping at targets</td></tr>
+                </tbody>
+            </table>
+            <div class="callout sky">
+                <span class="label">Whipple's index: measuring age heaping</span>
+                <p><span class="formula">W = 100 × 5 × (number reporting ages ending in 0 or 5, ages 23–62) ÷ (total number aged 23–62)</span></p>
+                <p>W = 100 means no preference for 0 and 5 (they're 1 in 5 of ages, as expected). W = 500 means everyone reported an age ending in 0 or 5. UN guidance rates W &lt; 105 as highly accurate, 105–110 fairly accurate, 110–125 approximate, 125–175 rough, and ≥ 175 very rough. Try it in the <strong>Data Quality Lab</strong>.</p>
+            </div>
+            <p>The WHO <em>Data Quality Review</em> toolkit (2017) formalises these checks for facility data. Data quality is an <strong>ethical</strong> issue, not just a technical one.</p>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Real Change or Artefact?</h2>
+            <p>Before concluding that disease has increased or decreased, rule out:</p>
+            <ul>
+                <li><strong>Ascertainment changes:</strong> a new, more sensitive test (GeneXpert, malaria RDTs), more screening, better access.</li>
+                <li><strong>Reporting changes:</strong> reporting completeness rising, new facilities or EMRs joining, a new register or form.</li>
+                <li><strong>Definition changes:</strong> revised case definitions or ICD coding.</li>
+                <li><strong>Denominator changes:</strong> population projections revised after a census.</li>
+                <li><strong>Policy changes:</strong> free services increase attendance, so recorded "cases" rise.</li>
+            </ul>
+            <div class="callout rose">
+                <span class="label">Case: maternal mortality "rising"</span>
+                <p>When maternal death surveillance and response (MDSR) is strengthened, many deaths that used to go unrecorded are counted. Reported maternal deaths then <em>jump</em> even if the true risk is falling. When definitions change or systems improve, numbers often "jump". Always distinguish ascertainment from real change.</p>
+            </div>
+            <p>Methods from Week 5 help here. An <strong>interrupted time series</strong> with a comparison series can separate a step change caused by reporting from a change in trend. Reporting-completeness-adjusted counts (count ÷ completeness) remove part of the artefact.</p>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Choosing a Source: Case Studies</h2>
+            <div class="grid">
+                <div class="card"><h4>Case 1: Hypertension in Kiambu</h4><p><em>"What is the prevalence of hypertension among adults?"</em></p><p><strong>Wrong way:</strong> KHIS outpatient counts measure service use, not burden. They are biased toward people seeking care and miss the "silent majority" who are undiagnosed.</p><p><strong>Right way:</strong> a population-based survey (STEPS) with active BP measurement of a random sample.</p></div>
+                <div class="card"><h4>Case 2: Maternal mortality trends</h4><p><em>"Has maternal mortality decreased over 10 years?"</em></p><p><strong>Challenge:</strong> improved reporting can make mortality look as if it is rising (artefact).</p><p><strong>Strategy:</strong> triangulate CRVS and MDSR, KDHS sisterhood-method estimates and WHO/MMEIG models, and look for convergence.</p></div>
+            </div>
+            <h3>Matching exercise (with answers)</h3>
+            <table>
+                <thead><tr><th>Question</th><th style="width:30%">Best source</th></tr></thead>
+                <tbody>
+                    <tr><td>A. What proportion of children are fully immunised?</td><td>KDHS (household survey with card and recall)</td></tr>
+                    <tr><td>B. Did free maternity services increase facility deliveries?</td><td>KHIS routine data (time series)</td></tr>
+                    <tr><td>C. What is the incidence of cervical cancer in Nairobi?</td><td>Population-based cancer registry</td></tr>
+                    <tr><td>D. How does Kenya's stroke mortality compare with Tanzania's?</td><td>GBD / WHO modelled estimates</td></tr>
+                    <tr><td>E. Is there a cholera outbreak in this sub-county this week?</td><td>IDSR (plus event-based surveillance)</td></tr>
+                    <tr><td>F. What are the leading causes of adult death in a rural area?</td><td>HDSS with verbal autopsy (CRVS where coverage is good)</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Triangulation, Digital Data and Ethics</h2>
+            <p><strong>Triangulation</strong> means comparing several independent sources (routine, survey, CRVS and modelled) that have <em>different</em> biases. If they converge, confidence grows. If they diverge, the differences tell you something about each source's bias.</p>
+            <p><strong>New data streams</strong> include EMRs, DHIS2 tracker (individual-level) data, mobile phone and mHealth data, and social media. They offer speed and scale, but the <strong>big data paradox</strong> (Week 1) applies: volume doesn't fix selection bias.</p>
+            <p><strong>Ethics and governance:</strong> individual-level health data are sensitive. Kenya's <strong>Data Protection Act (2019)</strong> sets requirements for lawful processing, consent, purpose limitation and security. De-identify data, share only what is needed, and follow data-sharing agreements.</p>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Key Takeaways</h2>
+            <ol>
+                <li><strong>Always identify the source.</strong> Ask: "according to which data source?"</li>
+                <li>Match <strong>source → question → level of decision</strong>. No single source is perfect.</li>
+                <li><strong>Triangulate.</strong> Don't rely on just one number.</li>
+                <li>Audit quality first: completeness, accuracy, timeliness, consistency and incentives.</li>
+                <li>Distinguish ascertainment and reporting artefacts from real change.</li>
+                <li>Data quality is an <strong>ethical</strong> issue, not just a technical one. Protecting it is a core professional responsibility.</li>
+            </ol>
+        </section>
+
+        <!-- 14 -->
+        <section>
+            <h2><span class="num">14.</span>Key Terms</h2>
+            <dl>
+                <dt>KHIS / DHIS2</dt><dd>Kenya's national routine health information system, built on the open-source DHIS2 platform.</dd>
+                <dt>Sampling frame</dt><dd>The list from which a sample is drawn (for national surveys, census enumeration areas).</dd>
+                <dt>Sampling weight</dt><dd>Inverse probability of selection, used to make survey estimates representative.</dd>
+                <dt>CRVS</dt><dd>Civil registration and vital statistics: continuous recording of births, deaths and causes.</dd>
+                <dt>Verbal autopsy</dt><dd>Interview-based method for assigning a probable cause of death without medical certification.</dd>
+                <dt>IDSR</dt><dd>Integrated Disease Surveillance and Response: priority-disease reporting with action thresholds.</dd>
+                <dt>HDSS</dt><dd>Health and demographic surveillance system: longitudinal monitoring of a defined population.</dd>
+                <dt>Reporting completeness</dt><dd>Reports received ÷ reports expected.</dd>
+                <dt>Age heaping</dt><dd>Preference for reporting ages ending in particular digits (0, 5). Measured by Whipple's index.</dd>
+                <dt>Ascertainment artefact</dt><dd>An apparent change in frequency caused by changes in detection or reporting.</dd>
+                <dt>Triangulation</dt><dd>Comparing several independent sources to reach a robust conclusion.</dd>
+                <dt>Uncertainty interval</dt><dd>Range around a modelled estimate reflecting data and model uncertainty.</dd>
+            </dl>
+        </section>
+
+        <!-- 15 -->
+        <section>
+            <h2><span class="num">15.</span>Self-Assessment and Mini-Assignment</h2>
+            <ol>
+                <li>A county's KHIS shows facility delivery coverage of 115%. List three possible explanations and how you would investigate each.</li>
+                <li>Reported TB notifications rose 30% in the year GeneXpert was introduced. Design an analysis using routine data to separate improved detection from a real increase.</li>
+                <li>Why must KDHS analyses use sampling weights and account for clustering? What happens to confidence intervals if you ignore the design?</li>
+                <li>GBD and WHO report different under-5 mortality figures for Kenya. How would you decide which to use for (a) a national report, (b) a county health plan?</li>
+                <li>A dataset of adult ages has a Whipple's index of 160. What does this mean, and how could it bias age-specific rates?</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Mini-assignment for next class</span>
+                <p>Find one Kenyan health statistic in a news article or report. Identify its primary data source (KHIS, KDHS, etc.). List <strong>two strengths and two limitations</strong> of that source <em>for that specific number</em>.</p>
+            </div>
+        </section>
+
+        <!-- 16 -->
+        <section>
+            <h2><span class="num">16.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapter on sources of public health data.</li>
+                <li>Maina I, Wanjala P, Soti D, Kipruto H, Droti B, Boerma T. Using health-facility data to assess subnational coverage of maternal and child health indicators, Kenya. <em>Bull World Health Organ</em>. 2017;95(10):683–694.</li>
+            </ul>
+            <h3>Key sources and papers</h3>
+            <ul class="refs">
+                <li>Kenya National Bureau of Statistics. <em>2019 Kenya Population and Housing Census</em>. Nairobi: KNBS; 2019.</li>
+                <li>KNBS and ICF. <em>Kenya Demographic and Health Survey 2022</em>. Nairobi and Rockville, MD; 2023.</li>
+                <li>World Health Organization. <em>Data Quality Review: A Toolkit for Facility Data Quality Assessment</em>. Geneva: WHO; 2017.</li>
+                <li>AbouZahr C, de Savigny D, Mikkelsen L, et al. Civil registration and vital statistics: progress in the data revolution for counting and accountability. <em>Lancet</em>. 2015;386(10001):1373–1385.</li>
+                <li>Dehnavieh R, Haghdoost A, Khosravi A, et al. The District Health Information System (DHIS2): a literature review and meta-synthesis of its strengths and operational challenges. <em>Health Inf Manag</em>. 2019;48(2):62–75.</li>
+                <li>Boerma T, Victora C, Abouzahr C. Monitoring country progress and achievements by making global predictions: is the tail wagging the dog? <em>Lancet</em>. 2018;392(10147):607–609.</li>
+            </ul>
+        </section>
 
     </div>
 
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
 </body>
 </html>

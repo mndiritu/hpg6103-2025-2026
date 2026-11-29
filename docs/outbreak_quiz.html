@@ -3,45 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 11 Quiz: Instant Feedback</title>
+    <title>Week 11 Quiz: Outbreak Investigation</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
         .correct { border-color: #10b981; background-color: #ecfdf5; }
         .wrong { border-color: #ef4444; background-color: #fef2f2; }
-        /* Smooth fade in for feedback */
         .feedback { transition: opacity 0.3s ease-in; }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen py-10">
 
     <div class="max-w-2xl mx-auto px-4">
-        
+
         <header class="mb-8 text-center sticky top-0 bg-slate-100 py-4 z-10 border-b border-slate-200 relative">
-            <!-- Back Link Positioned Absolutely -->
             <a href="index.html" class="hidden sm:inline-block absolute left-0 top-1/2 -translate-y-1/2 text-sm text-slate-500 hover:text-slate-900 transition-colors">
                 ← Back
             </a>
-            
+
             <h1 class="text-3xl font-bold text-slate-900">Week 11 Knowledge Check</h1>
             <p class="text-slate-500 mt-1">Topic: Outbreak Investigation</p>
-            
+
             <div class="mt-4 flex justify-center gap-4 text-sm font-semibold">
                 <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm">
-                    Score: <span id="currentScore" class="text-emerald-600">0</span> / 5
+                    Score: <span id="currentScore" class="text-emerald-600">0</span> / 10
                 </div>
                 <button onclick="location.reload()" class="text-sky-600 hover:underline">Reset Quiz</button>
             </div>
 
-            <!-- Mobile Back Link (Visible only on small screens) -->
             <a href="index.html" class="sm:hidden block mt-4 text-sm text-slate-500">← Back to Course</a>
         </header>
 
         <form id="quizForm" class="space-y-6 pb-20">
 
             <!-- Question 1 -->
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="An outbreak is an excess over the expected number for that place, time and population. A cluster is a suspected grouping (a signal) whose excess may not yet be confirmed. Endemic is the usual baseline.">
                 <h3 class="font-bold text-lg mb-3">1. Which term describes cases occurring in excess of expected numbers for a given place and time?</h3>
                 <div class="space-y-2">
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
@@ -56,85 +53,225 @@
                         <input type="radio" name="q1" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
                         <span>Endemic</span>
                     </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Sporadic</span>
+                    </label>
                 </div>
                 <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
             </div>
 
             <!-- Question 2 -->
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c">
-                <h3 class="font-bold text-lg mb-3">2. In an outbreak investigation, what usually happens *before* you formulate a hypothesis?</h3>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="Confirming an outbreak means ruling out artefacts (new tests, definitions, reporting changes, media attention) and checking clustering. Vaccine prices don&#x27;t explain the excess.">
+                <h3 class="font-bold text-lg mb-3">2. A county reports 12 measles cases this month vs a 5-year average of 2 for the same month. Before declaring an outbreak, which check is LEAST relevant?</h3>
                 <div class="space-y-2">
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q2" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Conduct a Case-Control study</span>
+                        <span>Whether a new, more sensitive test or case definition was introduced</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q2" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Implement long-term policy changes</span>
+                        <span>Whether reporting completeness or the number of reporting facilities changed</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q2" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Descriptive Epidemiology (Person, Place, Time)</span>
+                        <span>The price of measles vaccine on the international market</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Whether the cases cluster in place and time</span>
                     </label>
                 </div>
                 <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
             </div>
 
             <!-- Question 3 -->
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a">
-                <h3 class="font-bold text-lg mb-3">3. An epi curve showing a sharp rise and rapid fall, with all cases occurring within one incubation period, suggests:</h3>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Descriptive patterns (who, where, when) generate specific, testable hypotheses. Analytic studies then test them.">
+                <h3 class="font-bold text-lg mb-3">3. In an outbreak investigation, what usually happens before you formulate hypotheses?</h3>
                 <div class="space-y-2">
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q3" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Point Source exposure</span>
+                        <span>Conduct a case-control study</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q3" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Continuous Common Source exposure</span>
+                        <span>Implement long-term policy changes</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q3" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Propagated transmission</span>
+                        <span>Publish the final report</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Descriptive epidemiology (person, place, time)</span>
                     </label>
                 </div>
                 <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
             </div>
 
             <!-- Question 4 -->
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b">
-                <h3 class="font-bold text-lg mb-3">4. Which study design is best for a well-defined population (e.g., guests at a wedding banquet)?</h3>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="Tiered definitions (suspected → probable → confirmed) balance finding all cases against counting non-cases. Each version should be documented.">
+                <h3 class="font-bold text-lg mb-3">4. Why are early case definitions usually broad (sensitive), and later ones more specific?</h3>
                 <div class="space-y-2">
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q4" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Case-Control Study</span>
+                        <span>Early on, missing cases is costly, so be sensitive; later, as the agent and source are confirmed, tighten to reduce misclassification</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q4" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Retrospective Cohort Study</span>
+                        <span>Specific definitions are always wrong</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q4" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>Ecological Study</span>
+                        <span>Broad definitions are required by law</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Case definitions never change during an outbreak</span>
                     </label>
                 </div>
                 <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
             </div>
 
-             <!-- Question 5 -->
-             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a">
-                <h3 class="font-bold text-lg mb-3">5. Why do we create a "Line List"?</h3>
+            <!-- Question 5 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="A single, brief exposure produces a tight, single-peaked curve. Continuous sources plateau; propagated outbreaks show successive, taller peaks about one incubation period apart.">
+                <h3 class="font-bold text-lg mb-3">5. An epi curve shows a sharp rise and rapid fall, with all cases within one incubation period. This suggests:</h3>
                 <div class="space-y-2">
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q5" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>To systematically record key data (who, where, when) for every case.</span>
+                        <span>Propagated person-to-person transmission</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q5" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>To calculate the P-value immediately.</span>
+                        <span>Point-source exposure</span>
                     </label>
                     <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
                         <input type="radio" name="q5" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
-                        <span>To report budget expenses for the investigation.</span>
+                        <span>Continuous common-source exposure</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>An endemic pattern</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="When everyone at risk can be listed, interview them all and compare attack rates among those exposed and unexposed to each food. This gives risk ratios directly.">
+                <h3 class="font-bold text-lg mb-3">6. Which study design is best for a well-defined population, e.g. all 200 guests at a wedding banquet?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Case-control study</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Ecological study</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Retrospective cohort study</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Cross-sectional prevalence survey</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="Pilau was eaten by most guests, so most cases ate it too, but its RR is about 1.15. The vehicle shows a large difference in attack rates between eaters and non-eaters.">
+                <h3 class="font-bold text-lg mb-3">7. At a wedding, chicken stew: 54/120 eaters ill vs 6/80 non-eaters ill. Pilau: 52/170 eaters ill vs 8/30 non-eaters ill. Which is the likely vehicle and why?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Chicken stew: high attack rate among eaters (45%), low among non-eaters (7.5%), RR = 6.0</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Pilau, because more cases ate it</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Both equally</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Neither: attack rates can&#x27;t identify vehicles</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Most likely exposure ≈ peak − median incubation period = Sunday 08:00 − 24 h = Saturday 08:00. Then ask what meal or event most cases shared then.">
+                <h3 class="font-bold text-lg mb-3">8. A point-source outbreak peaks at 08:00 on Sunday. The pathogen&#x27;s median incubation period is 24 hours. The most likely exposure time is around:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>08:00 Monday</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>08:00 Sunday</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>20:00 Sunday</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>08:00 Saturday</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="When the denominator is unclear, a case-control study is efficient. If the users of a specific water point can be enumerated, a cohort of users vs non-users becomes feasible.">
+                <h3 class="font-bold text-lg mb-3">9. A community-wide outbreak of acute watery diarrhoea affects a large ward where the population at risk can&#x27;t be listed. Which analytic design is most practical?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Retrospective cohort of the whole ward</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Case-control study comparing exposures (e.g. water sources) of cases and community controls</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Randomised trial of water sources</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Ecological study across counties</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="The line list is the backbone of the investigation. It produces the epi curve, maps and attack rates, and the sampling frame for analytic studies.">
+                <h3 class="font-bold text-lg mb-3">10. Why do we create a line list?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>To report budget expenses</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>To calculate a p-value immediately</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>To systematically record key data (who, where, when, exposures, lab results, outcome) for every case</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>To replace laboratory confirmation</span>
                     </label>
                 </div>
                 <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
@@ -145,11 +282,8 @@
     </div>
 
     <script>
-        // Use event delegation to handle clicks efficiently
         document.getElementById('quizForm').addEventListener('change', function(e) {
-            if (e.target.type === 'radio') {
-                handleSelection(e.target);
-            }
+            if (e.target.type === 'radio') handleSelection(e.target);
         });
 
         let currentScore = 0;
@@ -158,39 +292,29 @@
             const card = input.closest('.question-card');
             const feedback = card.querySelector('.feedback');
             const correctValue = card.dataset.correct;
-            const selectedValue = input.value;
             const allInputs = card.querySelectorAll('input[type="radio"]');
 
-            // Prevent changing answer once selected
             allInputs.forEach(inp => inp.disabled = true);
-
-            // Remove hidden class
             feedback.classList.remove('hidden');
+            const explain = `<p class="mt-2 font-normal">${card.dataset.explain}</p>`;
 
-            if (selectedValue === correctValue) {
-                // Correct Logic
+            if (input.value === correctValue) {
                 currentScore++;
                 document.getElementById('currentScore').textContent = currentScore;
-                
                 card.classList.add('correct');
                 feedback.classList.add('bg-emerald-100', 'border-emerald-200', 'text-emerald-800');
-                feedback.innerHTML = `<span class="font-bold">✅ Correct!</span> Good job.`;
+                feedback.innerHTML = `<span class="font-bold">✅ Correct!</span>${explain}`;
             } else {
-                // Incorrect Logic
                 card.classList.add('wrong');
                 feedback.classList.add('bg-rose-100', 'border-rose-200', 'text-rose-800');
-                
-                // Find the correct label text to show the user
                 let correctLabelText = "";
                 allInputs.forEach(inp => {
                     if (inp.value === correctValue) {
                         correctLabelText = inp.nextElementSibling.textContent;
-                        // Highlight the correct answer visually even if they got it wrong
                         inp.closest('.option-label').classList.add('bg-emerald-50', 'border-emerald-200');
                     }
                 });
-
-                feedback.innerHTML = `<span class="font-bold">❌ Incorrect.</span> The correct answer was: <em>${correctLabelText}</em>`;
+                feedback.innerHTML = `<span class="font-bold">❌ Incorrect.</span> The correct answer was: <em>${correctLabelText}</em>${explain}`;
             }
         }
     </script>
