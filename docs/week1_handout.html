@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1 Study Guide: Introduction to Epidemiology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the Week 1 PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 1 • Enhanced Study Guide</div>
+                <h1>Introduction to Epidemiological Methods</h1>
+                <p>What epidemiology is, how it thinks, and why it matters for public health data science</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week1_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- Learning objectives -->
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Deconstruct the formal definition of epidemiology and explain what each component implies for study design and analysis.</li>
+                    <li>Contrast the population (epidemiological) perspective with the individual (clinical) perspective, and explain why a denominator is non-negotiable.</li>
+                    <li>Explain Rose's prevention paradox and compare high-risk and population prevention strategies.</li>
+                    <li>Classify a research question as <em>description</em>, <em>prediction</em> or <em>causal inference</em>, and say why the distinction matters for data scientists.</li>
+                    <li>Explain why a larger dataset does not fix a biased one (the "big data paradox").</li>
+                    <li>Describe the structure, assessment and learning outcomes of HPG 6103 and plan your study for the semester.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>The Course at a Glance</h2>
+            <p class="lead">HPG 6103 has one purpose: <strong>to give you the foundational knowledge of epidemiology and the methods to prevent and control disease in populations.</strong> It rests on two pillars.</p>
+            <div class="grid">
+                <div class="card">
+                    <h4 style="color:var(--sky)">Pillar 1: Foundational knowledge</h4>
+                    <p>The core concepts, analytical frameworks and methods used to describe and explain patterns of health in populations.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color:var(--emerald)">Pillar 2: Prevention &amp; control</h4>
+                    <p>Designing, evaluating and implementing interventions that prevent disease and control public health threats.</p>
+                </div>
+            </div>
+            <div class="grid three">
+                <div class="card">
+                    <h4>Delivery</h4>
+                    <ul><li>Interactive lectures</li><li>Group discussions</li><li>R-based practical sessions</li><li>Reading assignments</li></ul>
+                </div>
+                <div class="card">
+                    <h4>Assessment</h4>
+                    <p><strong style="color:var(--emerald);font-size:18px">30%</strong> Continuous assessment (CATs &amp; assignments)</p>
+                    <p><strong style="color:var(--sky);font-size:18px">70%</strong> Final written examination</p>
+                </div>
+                <div class="card">
+                    <h4>Core texts</h4>
+                    <p>Aschengrau &amp; Seage, <em>Essentials of Epidemiology in Public Health</em> (4th ed., 2018)</p>
+                    <p>Keyes &amp; Galea, <em>Epidemiology Matters</em> (2014)</p>
+                </div>
+            </div>
+
+            <h3>Course learning outcomes</h3>
+            <p>By the end of the semester you should be able to:</p>
+            <table>
+                <thead><tr><th>#</th><th>Outcome</th><th>Where you'll build it</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>Discuss the role of epidemiology within public health</td><td>Weeks 1–2</td></tr>
+                    <tr><td>2</td><td>Discuss disease prevention principles within populations</td><td>Weeks 1, 3, Screening, Outbreaks</td></tr>
+                    <tr><td>3</td><td>Define key terms in epidemiology and prevention</td><td>Throughout</td></tr>
+                    <tr><td>4</td><td>Calculate and interpret measures of disease occurrence</td><td>Measures of Disease Frequency</td></tr>
+                    <tr><td>5</td><td>Distinguish basic measures of association</td><td>Measures of Association</td></tr>
+                    <tr><td>6</td><td>Identify the most appropriate study design for a research question</td><td>Study Designs</td></tr>
+                    <tr><td>7</td><td>Evaluate potential non-comparability (bias, confounding) in studies</td><td>Confounding Control, Interpretation</td></tr>
+                    <tr><td>8</td><td>Articulate epidemiological causal theory</td><td>Approach &amp; History, Interpretation</td></tr>
+                    <tr><td>9</td><td>Envision a research programme for public health improvement</td><td>Data Sources, Prevention &amp; Data</td></tr>
+                    <tr><td>10</td><td>Explain machine learning methods in health research</td><td>Prevention &amp; Data Science integration</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Course roadmap</h3>
+            <table>
+                <thead><tr><th>Week</th><th>Topic</th><th>Key question</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>Introduction (this guide)</td><td>What is epidemiology, and how does it think?</td></tr>
+                    <tr><td>2</td><td>The Approach &amp; History of Epidemiology</td><td>How did we learn to reason from data to causes?</td></tr>
+                    <tr><td>3</td><td>Infectious Disease Epidemiology</td><td>How do agent, host and environment interact in transmission?</td></tr>
+                    <tr><td>4</td><td>Measures of Disease Frequency</td><td>How much disease is there? (prevalence, incidence, rates)</td></tr>
+                    <tr><td>5</td><td>Overview of Study Designs</td><td>Which design answers which question?</td></tr>
+                    <tr><td>6</td><td>Measures of Association</td><td>How strongly is an exposure linked to an outcome?</td></tr>
+                    <tr><td>7</td><td>Advanced Confounding Control</td><td>Is the association real, or explained by something else?</td></tr>
+                    <tr><td>8</td><td>Power, Sample Size &amp; Diagnostic Accuracy</td><td>How many people do we need? How good is the test?</td></tr>
+                    <tr><td>9</td><td>Sources of Public Health Data in Kenya</td><td>Where do our numbers come from, and can we trust them?</td></tr>
+                    <tr><td>10</td><td>Screening in Public Health</td><td>When does early detection help, and when does it harm?</td></tr>
+                    <tr><td>11</td><td>Outbreak Investigation &amp; Prevention</td><td>How do we find and stop an epidemic?</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>Defining Epidemiology, Word by Word</h2>
+            <div class="callout sky">
+                <span class="label">Definition</span>
+                <p style="font-size:16px"><strong>Epidemiology</strong> is the study of the <span class="k">distribution</span> and <span class="k">determinants</span> of <span class="k">health-related states or events</span> in <span class="k">specified populations</span>, and the <span class="k">application</span> of this study to the control of health problems.</p>
+                <p style="font-size:12px;color:var(--muted)">Adapted from Last / Porta, <em>A Dictionary of Epidemiology</em>.</p>
+            </div>
+            <p>Each phrase in the definition carries a method. If you read it as a checklist, it tells you what any epidemiological study must specify.</p>
+            <table>
+                <thead><tr><th style="width:22%">Component</th><th>What it means</th><th style="width:32%">Implication for your analysis</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Study</strong></td><td>Systematic, quantitative and reproducible. Surveillance, description, analytic studies and experiments all count.</td><td>Your methods must be documented well enough for someone else to repeat them, ideally as R scripts.</td></tr>
+                    <tr><td><strong>Distribution</strong></td><td>The frequency and pattern of health events by <em>person</em> (who?), <em>place</em> (where?) and <em>time</em> (when?).</td><td>Descriptive epidemiology: counts, rates, maps, epidemic curves. You always need a denominator.</td></tr>
+                    <tr><td><strong>Determinants</strong></td><td>Factors that influence whether a health event happens: biological, behavioural, social, environmental, structural.</td><td>Analytic epidemiology asks <em>why</em>. Moving from association to causation needs a design and a causal theory.</td></tr>
+                    <tr><td><strong>Health-related states or events</strong></td><td>Not only disease: injuries, births, disability, behaviours, service use, mental health and well-being.</td><td>The outcome must be defined in measurable terms (case definition, coding, validated tool).</td></tr>
+                    <tr><td><strong>Specified populations</strong></td><td>A defined group, by geography, time, setting or characteristics. The population is the unit of concern.</td><td>Define eligibility and the source population before you look at the data. Results apply to <em>that</em> population.</td></tr>
+                    <tr><td><strong>Application</strong></td><td>Epidemiology is an applied science. Its purpose is to inform action.</td><td>Every analysis should end with "so what?": a decision, an intervention, a policy.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>The population vs. the individual</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Clinical medicine</h4>
+                    <ul>
+                        <li>Unit: the <strong>patient</strong></li>
+                        <li>Question: "What does <em>this</em> person have, and how do I treat them?"</li>
+                        <li>Works with numerators: the people who present</li>
+                        <li>Outcome: diagnosis and treatment</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Epidemiology</h4>
+                    <ul>
+                        <li>Unit: the <strong>population</strong></li>
+                        <li>Question: "How often does this occur, in whom, and why?"</li>
+                        <li>Needs numerators <strong>and</strong> denominators</li>
+                        <li>Outcome: prevention, control, policy</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="callout emerald">
+                <span class="label">Worked example: why the denominator matters</span>
+                <p>A news report says County A recorded <strong>120</strong> new TB cases last year and County B recorded <strong>90</strong>. Which county has the bigger TB problem?</p>
+                <table style="background:#fff;margin-bottom:8px">
+                    <thead><tr><th></th><th>New cases</th><th>Population</th><th>Incidence per 100,000</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>County A</strong></td><td>120</td><td>400,000</td><td>120 / 400,000 × 100,000 = <strong>30</strong></td></tr>
+                        <tr><td><strong>County B</strong></td><td>90</td><td>150,000</td><td>90 / 150,000 × 100,000 = <strong>60</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>County B has fewer cases but <strong>twice the risk</strong>. Counts tell you how much work there is (how many beds and drugs you need). Rates tell you about risk, and you need rates to compare populations. You will meet incidence, prevalence and rates formally in Week 4.</p>
+            </div>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>The Epidemiological Approach</h2>
+            <p>Epidemiology answers questions in a fixed order. Each step needs the one before it.</p>
+            <table>
+                <thead><tr><th>Step</th><th>Question</th><th>Typical tools</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Describe</strong></td><td>What is happening? To whom, where, when?</td><td>Surveillance, cross-sectional surveys, rates, maps, epidemic curves</td></tr>
+                    <tr><td><strong>2. Hypothesise</strong></td><td>Why might it be happening?</td><td>Patterns from step 1, literature, biological plausibility</td></tr>
+                    <tr><td><strong>3. Test</strong></td><td>Is the exposure associated with the outcome, and is the link causal?</td><td>Cohort, case-control and experimental designs; measures of association; confounding control</td></tr>
+                    <tr><td><strong>4. Act</strong></td><td>What should we do?</td><td>Interventions, policy, health communication</td></tr>
+                    <tr><td><strong>5. Evaluate</strong></td><td>Did it work, for whom, at what cost?</td><td>Programme evaluation, continued surveillance, impact studies</td></tr>
+                </tbody>
+            </table>
+            <p>In practice, public health agencies turn this approach into a set of <strong>core functions</strong>: public health surveillance, field investigation (e.g. outbreaks), analytic studies, evaluation of programmes, partnership with clinicians, laboratories and communities, and policy development. Each of these comes up later in the course.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Population Thinking: Rose's Prevention Paradox</h2>
+            <p>In <em>"Sick individuals and sick populations"</em> (1985), Geoffrey Rose argued that two different questions are often confused:</p>
+            <div class="grid">
+                <div class="card"><h4>Causes of cases</h4><p>Why do <em>some individuals</em> in this population get the disease? This explains variation <em>within</em> a population.</p></div>
+                <div class="card"><h4>Causes of incidence</h4><p>Why does <em>this population</em> have so much disease? This explains differences <em>between</em> populations.</p></div>
+            </div>
+            <p>If everyone in a population is exposed (say, high average salt intake), a study inside that population cannot find salt as a cause, because there is no contrast. Yet salt may explain why the whole population has a high rate of hypertension.</p>
+
+            <div class="callout amber">
+                <span class="label">The prevention paradox</span>
+                <p>"A large number of people at a small risk may give rise to more cases of disease than the small number who are at a high risk." So a measure that brings large benefits to the community may offer little to each participating individual.</p>
+            </div>
+
+            <table>
+                <thead><tr><th></th><th>High-risk strategy</th><th>Population strategy</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Approach</strong></td><td>Screen to find individuals at high risk, then treat them</td><td>Shift the whole distribution of a risk factor</td></tr>
+                    <tr><td><strong>Example</strong></td><td>Antihypertensives for people with systolic BP ≥ 160 mmHg</td><td>Salt reduction in processed foods; tobacco taxes</td></tr>
+                    <tr><td><strong>Strengths</strong></td><td>Intervention fits the individual; motivated participants; good benefit-to-risk ratio for each person</td><td>Tackles root causes; large total impact; often cheap per person</td></tr>
+                    <tr><td><strong>Weaknesses</strong></td><td>Misses most cases, which come from the large low-risk majority; needs screening; medicalises; doesn't change the underlying causes</td><td>Small benefit to each person (weak motivation); political resistance; any harm is spread across everyone</td></tr>
+                </tbody>
+            </table>
+            <p>Try this in the <strong>Epi Question Lab</strong>. Shifting the mean blood pressure of the whole population by only a few mmHg can prevent more events than intensively treating everyone above 160 mmHg.</p>
+
+            <h3>Levels of prevention</h3>
+            <table>
+                <thead><tr><th>Level</th><th>Aim</th><th>Kenyan example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Primordial</strong></td><td>Stop risk factors from emerging in the first place</td><td>Taxes on sugar-sweetened drinks; urban planning for safe physical activity</td></tr>
+                    <tr><td><strong>Primary</strong></td><td>Prevent disease from starting in people who are exposed</td><td>HPV vaccination of girls; insecticide-treated bed nets</td></tr>
+                    <tr><td><strong>Secondary</strong></td><td>Detect disease early and treat it before it advances</td><td>Cervical screening with VIA/HPV testing; hypertension screening at community health units</td></tr>
+                    <tr><td><strong>Tertiary</strong></td><td>Limit complications and disability from established disease</td><td>Diabetic foot care; stroke rehabilitation</td></tr>
+                    <tr><td><strong>Quaternary</strong></td><td>Protect patients from over-medicalisation and needless intervention</td><td>Avoiding over-screening and over-diagnosis (more in the Screening week)</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Epidemiology in the Age of Data Science</h2>
+            <p>You are training as data scientists in public health. Hernán, Hsu and Healy (2019) argue that every data science task in health belongs to one of three classes. Each class needs a different kind of expertise and a different way of judging success.</p>
+            <table>
+                <thead><tr><th style="width:18%">Task</th><th>Question form</th><th>Example</th><th style="width:28%">What counts as "good"?</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="tag d">Description</span></td><td>"What is the distribution of Y in population P?"</td><td>What proportion of children under five in Turkana are stunted?</td><td>Valid measurement and a representative sample. Correct denominators.</td></tr>
+                    <tr><td><span class="tag p">Prediction</span></td><td>"Given features X, what is Y likely to be?"</td><td>Which admitted children are at high risk of dying within 48 hours?</td><td>Accuracy on new data: discrimination (AUC) and calibration. <em>Causal structure is not required.</em></td></tr>
+                    <tr><td><span class="tag c">Causal inference</span></td><td>"What would happen to Y if we changed X?" (counterfactual)</td><td>Would expanding cash transfers reduce stunting?</td><td>Unbiased effect estimate. Needs a causal model, control of confounding and, ideally, design (e.g. randomisation).</td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout rose">
+                <span class="label">A good predictor is not necessarily a cause</span>
+                <p>Yellow-stained fingers predict lung cancer very well. A model built on them could be useful for <em>risk stratification</em>. But scrubbing fingers would not prevent a single cancer, because both the stains and the cancer are caused by smoking (a <strong>confounder</strong>). A machine learning model that predicts well tells you nothing, on its own, about what will happen if you intervene. Keep this in mind for the confounding and machine learning weeks.</p>
+            </div>
+
+            <h3>The big data paradox</h3>
+            <p>"More data" feels like it should mean "more truth". It doesn't, if the data are not representative. Meng (2018) showed that the error of an estimate depends on three things multiplied together: <strong>data quality</strong> (how strongly being included in the data is correlated with the outcome), <strong>data quantity</strong> (the fraction of the population captured), and <strong>problem difficulty</strong> (how variable the outcome is). Once there is even a small selection bias, adding more records barely reduces the error. A huge non-random dataset can be <em>less</em> accurate than a small random sample.</p>
+            <div class="grid">
+                <div class="card"><h4>Google Flu Trends (2008–2015)</h4><p>Predicted influenza from search queries. It badly overestimated the 2012–13 flu season, because search behaviour changed (media coverage, changes to the search algorithm). Volume of data did not protect against a shifting relationship (Lazer et al., 2014).</p></div>
+                <div class="card"><h4>Facility data (e.g. KHIS)</h4><p>Routine health information captures only people who <em>reach</em> facilities. Rising case counts may reflect better access or reporting, not more disease. Always ask who is missing from the denominator (Week 9).</p></div>
+            </div>
+
+            <div class="callout">
+                <span class="label">Take-home principle</span>
+                <p>Data science supplies the tools: computation, modelling, machine learning. Epidemiology supplies the <strong>questions, designs and causal reasoning</strong> that make those tools valid for public health decisions. You need both.</p>
+            </div>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Epidemiology in the Kenyan Context</h2>
+            <p>Kenya, like many countries in sub-Saharan Africa, faces a <strong>double burden of disease</strong>. Infectious diseases (HIV, TB, malaria, diarrhoeal and respiratory infections) remain important, while non-communicable diseases (hypertension, diabetes, cancers, mental illness) and injuries are rising. The main data sources you will use and critique are:</p>
+            <div class="grid">
+                <div class="card"><h4>KHIS (DHIS2)</h4><p>Routine facility-based reporting. Timely and covers the whole country, but limited to people who use facilities, and quality varies.</p></div>
+                <div class="card"><h4>KDHS</h4><p>Nationally representative household survey, run periodically. Gives population-based estimates, but only every few years and relies on self-report.</p></div>
+                <div class="card"><h4>IDSR</h4><p>Integrated Disease Surveillance and Response: notifiable diseases, outbreak alerts and thresholds.</p></div>
+                <div class="card"><h4>CRVS</h4><p>Civil registration and vital statistics (births, deaths, causes of death). Coverage and cause-of-death certification are still incomplete.</p></div>
+            </div>
+            <p>Each source answers different questions and carries different biases. Picking and combining (triangulating) them is a core epidemiological skill, covered in Week 9.</p>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Key Terms</h2>
+            <dl>
+                <dt>Epidemiology</dt><dd>Study of the distribution and determinants of health-related states in specified populations, and the application of this study to control health problems.</dd>
+                <dt>Distribution</dt><dd>Frequency and pattern of health events by person, place and time.</dd>
+                <dt>Determinant</dt><dd>Any factor (biological, behavioural, social, environmental) that brings about a change in health.</dd>
+                <dt>Population</dt><dd>A defined group of people, the unit of epidemiological concern and the source of the denominator.</dd>
+                <dt>Numerator / Denominator</dt><dd>The number of events / the population at risk from which the events arose. A rate or proportion needs both.</dd>
+                <dt>Descriptive epidemiology</dt><dd>Characterises <em>who, where, when</em>. It generates hypotheses.</dd>
+                <dt>Analytic epidemiology</dt><dd>Tests hypotheses about <em>why</em> and <em>how</em>, using comparison groups.</dd>
+                <dt>Surveillance</dt><dd>Ongoing, systematic collection, analysis and interpretation of health data, shared with those who need to act.</dd>
+                <dt>Confounding</dt><dd>Distortion of an exposure–outcome association by a third factor linked to both.</dd>
+                <dt>Prevention paradox</dt><dd>A measure with large benefit to the population may give little benefit to each individual.</dd>
+                <dt>Primordial → Quaternary prevention</dt><dd>Prevent risk factors → prevent disease → detect early → limit disability → prevent over-medicalisation.</dd>
+                <dt>Description / Prediction / Causal inference</dt><dd>The three classes of data science tasks (Hernán et al., 2019).</dd>
+                <dt>Big data paradox</dt><dd>With non-random selection, larger samples give more confident but no less biased estimates.</dd>
+            </dl>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Self-Assessment &amp; Reflection</h2>
+            <h3>Check your understanding</h3>
+            <ol>
+                <li>Pick one of the definition's six components and describe a published study in which neglecting it led to a misleading conclusion.</li>
+                <li>A hospital reports that 70% of its stroke patients are hypertensive. Why is this figure, on its own, not evidence that hypertension causes stroke? What extra information would you need?</li>
+                <li>For each question, say whether it is description, prediction or causal inference: (a) What is the prevalence of diabetes among adults in Nairobi? (b) Will this pregnant woman develop pre-eclampsia? (c) Does a sugar tax reduce childhood obesity?</li>
+                <li>Use Rose's framework to explain why a population with uniformly high salt intake would struggle to identify salt as a cause of hypertension in a within-population cohort study.</li>
+                <li>An online symptom-reporting app collects 2 million responses. A household survey randomly samples 3,000 people. Which would you trust to estimate national prevalence, and why?</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 2: The Approach &amp; History of Epidemiology</span>
+                <p>Choose one health problem in your community. In a short paragraph (about 200 words), describe how an epidemiologist would study it. Define the <strong>population</strong>, the <strong>health event</strong>, one plausible <strong>determinant</strong>, the <strong>data source</strong> you would use, and say whether your first question is description, prediction or causal inference. Bring it to class.</p>
+            </div>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapter 1.</li>
+                <li>Keyes KM, Galea S. <em>Epidemiology Matters: A New Introduction to Methodological Foundations</em>. Oxford University Press; 2014. Chapter 1.</li>
+            </ul>
+            <h3>Key papers for this week</h3>
+            <ul class="refs">
+                <li>Rose G. Sick individuals and sick populations. <em>Int J Epidemiol</em>. 1985;14(1):32–38.</li>
+                <li>Hernán MA, Hsu J, Healy B. A second chance to get causal inference right: a classification of data science tasks. <em>CHANCE</em>. 2019;32(1):42–49.</li>
+                <li>Meng X-L. Statistical paradises and paradoxes in big data (I): Law of large populations, big data paradox, and the 2016 US presidential election. <em>Ann Appl Stat</em>. 2018;12(2):685–726.</li>
+                <li>Lazer D, Kennedy R, King G, Vespignani A. The parable of Google Flu: traps in big data analysis. <em>Science</em>. 2014;343(6176):1203–1205.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>Porta M, ed. <em>A Dictionary of Epidemiology</em>. 6th ed. Oxford University Press; 2014.</li>
+                <li>Rothman KJ. <em>Epidemiology: An Introduction</em>. 2nd ed. Oxford University Press; 2012.</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018.</li>
+                <li>Kleinbaum DG, Sullivan KM, Barker ND. <em>A Pocket Guide to Epidemiology</em>. Springer; 2007.</li>
+                <li>Journals: <em>American Journal of Epidemiology</em> (Oxford Academic); <em>Journal of Epidemiology and Community Health</em> (BMJ).</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epi Question Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } input[type=range] { accent-color: #0284c7; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+                Epi Question Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1: Prevention paradox -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> Rose's Prevention Paradox Simulator</h2>
+                <p class="text-sm text-slate-500 mt-1">A town of 100,000 adults. Compare treating the high-risk few with shifting the whole blood-pressure distribution.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-5">
+                        <h3 class="font-bold text-slate-800">Population</h3>
+                        <label class="block text-sm">Mean systolic BP: <strong id="mVal"></strong> mmHg
+                            <input id="m" type="range" min="115" max="150" step="1" value="135" class="w-full">
+                        </label>
+                        <label class="block text-sm">Standard deviation: <strong id="sdVal"></strong> mmHg
+                            <input id="sd" type="range" min="10" max="25" step="1" value="18" class="w-full">
+                        </label>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-5">
+                        <h3 class="font-bold text-rose-600">High-risk strategy</h3>
+                        <label class="block text-sm">Treat everyone with SBP ≥ <strong id="tVal"></strong> mmHg
+                            <input id="t" type="range" min="140" max="180" step="5" value="160" class="w-full">
+                        </label>
+                        <label class="block text-sm">Drug lowers their SBP by <strong id="effVal"></strong> mmHg
+                            <input id="eff" type="range" min="5" max="30" step="1" value="20" class="w-full">
+                        </label>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-5">
+                        <h3 class="font-bold text-emerald-600">Population strategy</h3>
+                        <label class="block text-sm">Shift <em>everyone's</em> SBP down by <strong id="shiftVal"></strong> mmHg
+                            <input id="shift" type="range" min="0" max="15" step="1" value="5" class="w-full">
+                        </label>
+                        <p class="text-xs text-slate-500">e.g. salt reduction in bread and processed foods</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="text-xs font-semibold text-slate-400 uppercase">Baseline events</div>
+                            <div id="e0" class="text-2xl font-bold text-slate-900 mt-1"></div>
+                            <div id="below" class="text-xs text-slate-500 mt-1"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-sm">
+                            <div class="text-xs font-semibold text-rose-500 uppercase">High-risk: prevented</div>
+                            <div id="hr" class="text-2xl font-bold text-rose-600 mt-1"></div>
+                            <div id="hrN" class="text-xs text-slate-500 mt-1"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm">
+                            <div class="text-xs font-semibold text-emerald-600 uppercase">Population: prevented</div>
+                            <div id="pop" class="text-2xl font-bold text-emerald-600 mt-1"></div>
+                            <div id="popN" class="text-xs text-slate-500 mt-1"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-1">Where do the cardiovascular events come from?</h3>
+                        <p class="text-xs text-slate-500 mb-4">Bars: people in each 10-mmHg band. Line: expected 10-year events in that band. Red bands are above the treatment threshold.</p>
+                        <div class="relative h-72 w-full"><canvas id="chart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="note"></span>
+                    </div>
+                    <p class="text-xs text-slate-400">Model (illustrative only): SBP ~ Normal(mean, SD); 10-year risk is 5% at 130 mmHg and doubles with every 20 mmHg (logistic). The risk model ignores age, sex and other risk factors.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: Task classifier -->
+        <section>
+            <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> Data Science Task Classifier</h2>
+                    <p class="text-sm text-slate-500 mt-1">Hernán, Hsu &amp; Healy (2019): is each question <strong>description</strong>, <strong>prediction</strong> or <strong>causal inference</strong>?</p>
+                </div>
+                <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm text-sm font-semibold">
+                    Score: <span id="score" class="text-emerald-600">0</span> / <span id="total"></span>
+                </div>
+            </div>
+            <div id="tasks" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // ---------- Part 1: prevention paradox ----------
+        const N = 100000, B0 = Math.log(0.05 / 0.95), B1 = Math.log(2) / 20;
+        const risk = bp => 1 / (1 + Math.exp(-(B0 + B1 * (bp - 130))));
+        const ids = ['m', 'sd', 't', 'eff', 'shift'];
+        const fmt = x => Math.round(x).toLocaleString();
+        let chart;
+
+        function simulate() {
+            const v = Object.fromEntries(ids.map(id => [id, +document.getElementById(id).value]));
+            ids.forEach(id => document.getElementById(id + 'Val').textContent = v[id]);
+
+            const bands = {};
+            let e0 = 0, eHr = 0, ePop = 0, eBelow = 0, nTreated = 0;
+            for (let bp = 70; bp <= 230; bp++) {
+                const n = N * Math.exp(-((bp - v.m) ** 2) / (2 * v.sd ** 2)) / (v.sd * Math.sqrt(2 * Math.PI));
+                const e = n * risk(bp);
+                e0 += e;
+                ePop += n * risk(bp - v.shift);
+                eHr += n * risk(bp >= v.t ? bp - v.eff : bp);
+                if (bp >= v.t) nTreated += n; else eBelow += e;
+                const band = Math.floor(bp / 10) * 10;
+                bands[band] = bands[band] || { n: 0, e: 0 };
+                bands[band].n += n; bands[band].e += e;
+            }
+            const hr = e0 - eHr, pop = e0 - ePop;
+
+            document.getElementById('e0').textContent = fmt(e0);
+            document.getElementById('below').textContent = `${(100 * eBelow / e0).toFixed(0)}% arise in people below ${v.t} mmHg`;
+            document.getElementById('hr').textContent = fmt(hr);
+            document.getElementById('hrN').textContent = `${fmt(nTreated)} people treated (NNT ≈ ${hr > 0 ? fmt(nTreated / hr) : '—'})`;
+            document.getElementById('pop').textContent = fmt(pop);
+            document.getElementById('popN').textContent = `100,000 people each gain ${(100 * pop / N).toFixed(2)} percentage points of risk reduction`;
+            document.getElementById('note').textContent = pop > hr
+                ? `Shifting everyone by just ${v.shift} mmHg prevents ${fmt(pop - hr)} more events than intensively treating the ${fmt(nTreated)} people at highest risk. Most events come from the large group at moderate risk. That is the prevention paradox: a big benefit to the population, but a tiny benefit to each person.`
+                : `Here the high-risk strategy prevents more events. Try a smaller treatment effect, a higher threshold or a larger population shift. When does the population strategy win? Note how many people the high-risk strategy must screen and treat.`;
+
+            const keys = Object.keys(bands).map(Number).filter(k => bands[k].n > 50).sort((a, b) => a - b);
+            const data = {
+                labels: keys.map(k => `${k}–${k + 9}`),
+                datasets: [
+                    { type: 'line', label: 'Expected events', data: keys.map(k => Math.round(bands[k].e)), borderColor: '#0f172a', backgroundColor: '#0f172a', yAxisID: 'y1', tension: 0.3 },
+                    { type: 'bar', label: 'People', data: keys.map(k => Math.round(bands[k].n)), backgroundColor: keys.map(k => k + 9 >= v.t ? '#f43f5e' : '#7dd3fc'), yAxisID: 'y' }
+                ]
+            };
+            if (chart) { chart.data = data; chart.update(); return; }
+            chart = new Chart(document.getElementById('chart'), {
+                data,
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'Number of people' } },
+                        y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Expected events' } },
+                        x: { title: { display: true, text: 'Systolic BP band (mmHg)' } }
+                    }
+                }
+            });
+        }
+        ids.forEach(id => document.getElementById(id).addEventListener('input', simulate));
+        simulate();
+
+        // ---------- Part 2: task classifier ----------
+        const TASKS = [
+            { q: 'What proportion of adults in Kisumu County have uncontrolled hypertension?', a: 'D', why: 'Description. It asks about the distribution of a condition in a defined population. You need a representative sample and valid measurement, not a causal model.' },
+            { q: 'Which children admitted to a county referral hospital are at highest risk of dying within 48 hours, so nurses can prioritise them?', a: 'P', why: 'Prediction. The goal is accurate risk stratification of new patients. Predictors need not be causes. Judge the model by discrimination and calibration on new data.' },
+            { q: 'Would expanding the Inua Jamii cash-transfer programme reduce childhood stunting?', a: 'C', why: 'Causal inference. "Would X change Y?" is a counterfactual question. You need to control confounding, ideally through design (e.g. randomised or staggered rollout).' },
+            { q: 'How did malaria incidence in Kenya vary by county and season between 2018 and 2023?', a: 'D', why: 'Description, by person, place and time. Be careful, though: trends in facility data can reflect changes in access and reporting.' },
+            { q: 'Using KHIS reports from the last 5 years, forecast next month\'s cholera cases in each county to pre-position supplies.', a: 'P', why: 'Prediction (forecasting). Logistics needs an accurate forecast. The model doesn\'t have to explain why cholera rises.' },
+            { q: 'Does indoor biomass cooking fuel increase the risk of childhood pneumonia?', a: 'C', why: 'Causal inference. It asks about the effect of an exposure. Confounders such as household wealth must be addressed.' },
+            { q: 'A model finds that owning a smartphone strongly predicts better HIV viral suppression. Should the Ministry distribute smartphones to improve suppression?', a: 'C', why: 'This is a causal question disguised as a prediction finding. Smartphone ownership may just mark income, education or urban residence (confounders). A good predictor is not necessarily a lever for intervention.' },
+            { q: 'Estimate the number of pregnant women attending at least four antenatal visits in Nairobi last year.', a: 'D', why: 'Description. A count or proportion in a defined population and time period. Be explicit about the denominator (expected pregnancies vs. registered clients).' }
+        ];
+        const LABELS = { D: 'Description', P: 'Prediction', C: 'Causal inference' };
+        const STYLE = { D: 'sky', P: 'amber', C: 'rose' };
+        let score = 0;
+        document.getElementById('total').textContent = TASKS.length;
+        const box = document.getElementById('tasks');
+
+        TASKS.forEach((t, i) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition-colors';
+            card.innerHTML = `
+                <p class="font-semibold text-slate-900 mb-3">${i + 1}. ${t.q}</p>
+                <div class="flex flex-wrap gap-2">${Object.keys(LABELS).map(k =>
+                    `<button data-k="${k}" class="px-3 py-1.5 text-sm rounded-lg border border-slate-200 hover:bg-${STYLE[k]}-50 hover:border-${STYLE[k]}-300 transition-colors">${LABELS[k]}</button>`).join('')}
+                </div>
+                <div class="feedback hidden mt-3 p-3 rounded-lg text-sm border"></div>`;
+            card.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+                card.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.add('opacity-60', 'cursor-not-allowed'); });
+                const ok = btn.dataset.k === t.a;
+                if (ok) document.getElementById('score').textContent = ++score;
+                card.classList.add(ok ? 'border-emerald-400' : 'border-rose-400');
+                const fb = card.querySelector('.feedback');
+                fb.classList.remove('hidden');
+                fb.classList.add(...(ok ? ['bg-emerald-50', 'border-emerald-200', 'text-emerald-800'] : ['bg-rose-50', 'border-rose-200', 'text-rose-800']));
+                fb.innerHTML = `<strong>${ok ? '✅ Correct.' : '❌ Not quite.'}</strong> ${t.why}`;
+            }));
+            box.appendChild(card);
+        });
+    </script>
+</body>
+</html>

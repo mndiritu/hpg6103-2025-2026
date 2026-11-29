@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1 Quiz: Introduction to Epidemiology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .correct { border-color: #10b981; background-color: #ecfdf5; }
+        .wrong { border-color: #ef4444; background-color: #fef2f2; }
+        .feedback { transition: opacity 0.3s ease-in; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-10">
+
+    <div class="max-w-2xl mx-auto px-4">
+
+        <header class="mb-8 text-center sticky top-0 bg-slate-100 py-4 z-10 border-b border-slate-200 relative">
+            <a href="index.html" class="hidden sm:inline-block absolute left-0 top-1/2 -translate-y-1/2 text-sm text-slate-500 hover:text-slate-900 transition-colors">
+                ← Back
+            </a>
+
+            <h1 class="text-3xl font-bold text-slate-900">Week 1 Knowledge Check</h1>
+            <p class="text-slate-500 mt-1">Topic: Introduction to Epidemiology</p>
+
+            <div class="mt-4 flex justify-center gap-4 text-sm font-semibold">
+                <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm">
+                    Score: <span id="currentScore" class="text-emerald-600">0</span> / 10
+                </div>
+                <button onclick="location.reload()" class="text-sky-600 hover:underline">Reset Quiz</button>
+            </div>
+
+            <a href="index.html" class="sm:hidden block mt-4 text-sm text-slate-500">← Back to Course</a>
+        </header>
+
+        <form id="quizForm" class="space-y-6 pb-20">
+
+            <!-- Question 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Without the population at risk you can&#x27;t compute a rate, so you can&#x27;t tell whether more ulcers mean more risk, more diabetics, or more people reaching this clinic.">
+                <h3 class="font-bold text-lg mb-3">1. A clinician sees 40 patients with diabetic foot ulcers in a month and concludes that ulcers are becoming more common in the county. What is the main epidemiological flaw?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The sample size is too small for a p-value</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>There is no denominator: the population at risk and its change over time are unknown</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Foot ulcers are not a health-related event</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The clinician did not use a case-control design</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="120/400,000 = 30 per 100,000; 90/150,000 = 60 per 100,000. Counts measure workload; rates measure risk and allow comparison between populations.">
+                <h3 class="font-bold text-lg mb-3">2. County A reports 120 new TB cases (population 400,000); County B reports 90 (population 150,000). Which statement is correct?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>County A has the higher TB risk because it has more cases</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Both counties have the same risk</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Risk cannot be compared without a p-value</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>County B&#x27;s incidence (60 per 100,000) is twice County A&#x27;s (30 per 100,000)</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="Determinants are broad. They include social and structural factors (poverty, housing, policy) as well as biological and behavioural ones.">
+                <h3 class="font-bold text-lg mb-3">3. In the definition of epidemiology, the term &#x27;determinants&#x27; is best understood as:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Any biological, behavioural, social or environmental factor that influences the occurrence of health events</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Only the microbial agents that cause disease</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The laboratory tests used to confirm a diagnosis</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The statistical methods used to analyse data</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="Because most of the population sits in the middle of a risk-factor distribution, most cases come from people at moderate risk. Shifting the whole distribution prevents more cases, but each person gains only a little.">
+                <h3 class="font-bold text-lg mb-3">4. Rose&#x27;s &#x27;prevention paradox&#x27; states that:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Preventive measures always cost more than treatment</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Individuals at high risk never benefit from prevention</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>A large number of people at small risk may give rise to more cases than a small number at high risk, so population-wide measures can bring large total benefit but little benefit to each individual</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Screening always reduces mortality</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="When everyone is exposed, the variation within the population is driven by other factors. Comparing between populations can reveal what makes the whole population sick.">
+                <h3 class="font-bold text-lg mb-3">5. A Kenyan county has uniformly high salt intake. A cohort study within the county finds no association between salt intake and hypertension. Using Rose&#x27;s framework, the best interpretation is:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The study lacked contrast in exposure: it can find &#x27;causes of cases&#x27; but not the &#x27;cause of incidence&#x27; shared by the whole population</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Salt does not cause hypertension</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The study must have had measurement error</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Hypertension is purely genetic in this population</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="The aim is accurate risk stratification. Predictors need not be causes. Performance is judged by discrimination and calibration in new patients (Hernán et al., 2019).">
+                <h3 class="font-bold text-lg mb-3">6. A team builds a model to identify which admitted children are most likely to die within 48 hours so that nurses can prioritise them. This is primarily a:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Descriptive task</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Causal inference task</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Surveillance task</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Prediction task</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="Prediction does not need causal structure. Intervention does. Smoking causes both the stains and the cancer, so it confounds the association.">
+                <h3 class="font-bold text-lg mb-3">7. A machine learning model finds that yellow-stained fingers strongly predict lung cancer. Which conclusion is correct?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Removing finger stains will reduce lung cancer incidence</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The model is useless and should be discarded</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The feature may be useful for prediction, but the association is confounded by smoking and gives no basis for intervention</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Finger stains are an intermediate step between smoking and cancer</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Meng (2018): once inclusion in the data is correlated with the outcome, error barely shrinks as the sample grows. Big samples just make biased estimates look precise.">
+                <h3 class="font-bold text-lg mb-3">8. An online symptom app collects 2 million self-selected responses; a household survey randomly samples 3,000 people. To estimate national prevalence, which statement is most defensible?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The app is better because larger samples always reduce error</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The random survey may be more accurate, because a huge sample does not correct selection bias (the &#x27;big data paradox&#x27;)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Both are equally valid because they measure the same thing</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Neither can estimate prevalence</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Screening detects disease (or pre-cancer) early, before symptoms, so that treatment can change its course. HPV vaccination would be primary prevention.">
+                <h3 class="font-bold text-lg mb-3">9. Cervical cancer screening using VIA among women aged 25–49 is an example of:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Primordial prevention</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Primary prevention</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Tertiary prevention</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Secondary prevention</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="Descriptive epidemiology generates hypotheses. Analytic designs with comparison groups test them. The findings then inform action, which must itself be evaluated.">
+                <h3 class="font-bold text-lg mb-3">10. In the epidemiological approach, which sequence is correct?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Describe (person, place, time) → generate hypotheses → test with analytic studies → act and evaluate</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Test hypotheses → describe → act</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Act → evaluate → describe</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Generate hypotheses → act → describe</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('change', function(e) {
+            if (e.target.type === 'radio') handleSelection(e.target);
+        });
+
+        let currentScore = 0;
+
+        function handleSelection(input) {
+            const card = input.closest('.question-card');
+            const feedback = card.querySelector('.feedback');
+            const correctValue = card.dataset.correct;
+            const allInputs = card.querySelectorAll('input[type="radio"]');
+
+            allInputs.forEach(inp => inp.disabled = true);
+            feedback.classList.remove('hidden');
+            const explain = `<p class="mt-2 font-normal">${card.dataset.explain}</p>`;
+
+            if (input.value === correctValue) {
+                currentScore++;
+                document.getElementById('currentScore').textContent = currentScore;
+                card.classList.add('correct');
+                feedback.classList.add('bg-emerald-100', 'border-emerald-200', 'text-emerald-800');
+                feedback.innerHTML = `<span class="font-bold">✅ Correct!</span>${explain}`;
+            } else {
+                card.classList.add('wrong');
+                feedback.classList.add('bg-rose-100', 'border-rose-200', 'text-rose-800');
+                let correctLabelText = "";
+                allInputs.forEach(inp => {
+                    if (inp.value === correctValue) {
+                        correctLabelText = inp.nextElementSibling.textContent;
+                        inp.closest('.option-label').classList.add('bg-emerald-50', 'border-emerald-200');
+                    }
+                });
+                feedback.innerHTML = `<span class="font-bold">❌ Incorrect.</span> The correct answer was: <em>${correctLabelText}</em>${explain}`;
+            }
+        }
+    </script>
+</body>
+</html>
