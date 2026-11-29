@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epi History Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Epi History Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1: Snow -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> Snow's Grand Experiment (London, 1854)</h2>
+                <p class="text-sm text-slate-500 mt-1">Two water companies supplied the same streets. Southwark &amp; Vauxhall drew water below the sewage outfalls; Lambeth had moved upstream. Data: Snow (1855), first seven weeks of the epidemic.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-3">Snow's data</h3>
+                        <table class="w-full text-sm">
+                            <thead class="text-slate-500 text-xs uppercase"><tr><th class="text-left py-1">Supply</th><th class="text-right">Houses</th><th class="text-right">Deaths</th></tr></thead>
+                            <tbody id="snowTable" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-slate-800">Display</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button data-mode="count" class="mode px-3 py-2 rounded-lg border text-sm font-medium">Death counts</button>
+                            <button data-mode="rate" class="mode px-3 py-2 rounded-lg border text-sm font-medium">Rate per 10,000 houses</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-slate-800">Rate ratio calculator</h3>
+                        <label class="block text-sm">Exposed group
+                            <select id="exp" class="mt-1 w-full border border-slate-300 rounded p-2 text-sm"></select>
+                        </label>
+                        <label class="block text-sm">Comparison group
+                            <select id="ref" class="mt-1 w-full border border-slate-300 rounded p-2 text-sm"></select>
+                        </label>
+                        <div class="bg-slate-50 p-3 rounded border border-slate-200 text-sm flex justify-between">
+                            <span>Rate ratio:</span><strong id="rr" class="text-slate-900"></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                    <h3 id="chartTitle" class="font-bold text-slate-800 mb-4"></h3>
+                    <div class="relative h-80 w-full"><canvas id="snowChart"></canvas></div>
+                    <div class="mt-4 p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="snowNote"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: Matching -->
+        <section>
+            <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> Pioneers &amp; Their Method Legacy</h2>
+                    <p class="text-sm text-slate-500 mt-1">Match each milestone to the method it gave epidemiology, then check your answers.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm text-sm font-semibold">
+                        Score: <span id="mScore" class="text-emerald-600">–</span> / <span id="mTotal"></span>
+                    </div>
+                    <button id="check" class="bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 text-sm font-medium">Check answers</button>
+                </div>
+            </div>
+            <div id="matches" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // ---------- Part 1 ----------
+        const SNOW = [
+            { name: 'Southwark & Vauxhall', houses: 40046, deaths: 1263, color: '#f43f5e' },
+            { name: 'Lambeth', houses: 26107, deaths: 98, color: '#0ea5e9' },
+            { name: 'Rest of London', houses: 256423, deaths: 1422, color: '#94a3b8' }
+        ];
+        const rate = g => g.deaths / g.houses * 10000;
+        let mode = 'count', snowChart;
+
+        document.getElementById('snowTable').innerHTML = SNOW.map(g =>
+            `<tr><td class="py-2 font-medium">${g.name}</td><td class="text-right">${g.houses.toLocaleString()}</td><td class="text-right">${g.deaths.toLocaleString()}</td></tr>`).join('');
+        ['exp', 'ref'].forEach((id, k) => {
+            const sel = document.getElementById(id);
+            sel.innerHTML = SNOW.map((g, i) => `<option value="${i}">${g.name}</option>`).join('');
+            sel.value = k;  // default: S&V vs Lambeth
+            sel.addEventListener('change', updateRR);
+        });
+
+        function updateRR() {
+            const e = SNOW[+document.getElementById('exp').value], r = SNOW[+document.getElementById('ref').value];
+            document.getElementById('rr').textContent =
+                `${rate(e).toFixed(1)} / ${rate(r).toFixed(1)} = ${(rate(e) / rate(r)).toFixed(1)}`;
+        }
+
+        function drawSnow() {
+            document.querySelectorAll('.mode').forEach(b => {
+                const on = b.dataset.mode === mode;
+                b.className = `mode px-3 py-2 rounded-lg border text-sm font-medium ${on ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-200 hover:bg-slate-50'}`;
+            });
+            const vals = SNOW.map(g => mode === 'count' ? g.deaths : +rate(g).toFixed(1));
+            document.getElementById('chartTitle').textContent = mode === 'count' ? 'Cholera deaths (counts)' : 'Cholera deaths per 10,000 houses (rates)';
+            document.getElementById('snowNote').textContent = mode === 'count'
+                ? 'On counts alone, the "Rest of London" looks worst (1,422 deaths), and Southwark & Vauxhall seems only a little worse than it. But the rest of London had over six times as many houses. Switch to rates.'
+                : 'With the denominator in place, the picture reverses. Southwark & Vauxhall households died at 315 per 10,000 houses, against 37.5 for Lambeth, a rate ratio of about 8.4. Because the two companies served intermixed houses of every class, other differences between the groups were minimised: a natural experiment.';
+            const data = { labels: SNOW.map(g => g.name), datasets: [{ label: mode === 'count' ? 'Deaths' : 'Deaths per 10,000 houses', data: vals, backgroundColor: SNOW.map(g => g.color) }] };
+            if (snowChart) { snowChart.data = data; snowChart.update(); return; }
+            snowChart = new Chart(document.getElementById('snowChart'), {
+                type: 'bar', data,
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+        }
+        document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; drawSnow(); }));
+        drawSnow(); updateRR();
+
+        // ---------- Part 2 ----------
+        const PIONEERS = [
+            { who: 'John Graunt (1662)', did: 'Analysed London\'s Bills of Mortality', legacy: 'Vital statistics & quantitative description of populations' },
+            { who: 'James Lind (1747)', did: 'Tested six remedies on 12 sailors with scurvy', legacy: 'Concurrent comparison groups (early controlled trial)' },
+            { who: 'William Farr (1839→)', did: 'Built the General Register Office system', legacy: 'Routine surveillance and rates with proper denominators' },
+            { who: 'John Snow (1854)', did: 'Compared households by water company', legacy: 'Natural experiment & spatial field epidemiology' },
+            { who: 'Robert Koch (1876–82)', did: 'Linked specific bacteria to anthrax and TB', legacy: 'Germ theory & criteria linking a microbe to a disease' },
+            { who: 'MRC trial (1948)', did: 'Streptomycin vs. bed rest for pulmonary TB', legacy: 'Random, concealed allocation with blinded assessment' },
+            { who: 'Doll & Hill (1950)', did: '709 lung cancer patients vs. 709 matched controls', legacy: 'Case-control design for chronic disease' },
+            { who: 'Framingham (1948→)', did: 'Followed ~5,200 adults for decades', legacy: 'Prospective cohort & the concept of "risk factors"' },
+            { who: 'Denis Burkitt (1958–61)', did: 'Mapped a childhood lymphoma across Africa', legacy: 'Geographical epidemiology generating a causal hypothesis' }
+        ];
+        const legacies = PIONEERS.map(p => p.legacy).sort();
+        document.getElementById('mTotal').textContent = PIONEERS.length;
+        document.getElementById('matches').innerHTML = PIONEERS.map((p, i) => `
+            <div class="match bg-white p-5 rounded-xl border border-slate-200 shadow-sm transition-colors" data-i="${i}">
+                <p class="font-bold text-slate-900">${p.who}</p>
+                <p class="text-sm text-slate-500 mb-3">${p.did}</p>
+                <select class="w-full border border-slate-300 rounded p-2 text-sm">
+                    <option value="">Choose the method legacy…</option>
+                    ${legacies.map(l => `<option>${l}</option>`).join('')}
+                </select>
+                <p class="answer hidden mt-2 text-sm"></p>
+            </div>`).join('');
+
+        document.getElementById('check').addEventListener('click', () => {
+            let score = 0;
+            document.querySelectorAll('.match').forEach(card => {
+                const p = PIONEERS[+card.dataset.i], ok = card.querySelector('select').value === p.legacy;
+                score += ok;
+                card.classList.remove('border-emerald-400', 'border-rose-400', 'bg-emerald-50', 'bg-rose-50');
+                card.classList.add(ok ? 'border-emerald-400' : 'border-rose-400', ok ? 'bg-emerald-50' : 'bg-rose-50');
+                const a = card.querySelector('.answer');
+                a.classList.remove('hidden');
+                a.className = `answer mt-2 text-sm ${ok ? 'text-emerald-700' : 'text-rose-700'}`;
+                a.textContent = ok ? '✅ Correct' : `❌ Answer: ${p.legacy}`;
+            });
+            document.getElementById('mScore').textContent = score;
+        });
+    </script>
+</body>
+</html>

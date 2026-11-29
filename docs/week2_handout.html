@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2 Study Guide: Approach &amp; History of Epidemiology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 2 • Enhanced Study Guide</div>
+                <h1>The Approach &amp; History of Epidemiology</h1>
+                <p>From mortality bills to causal inference: how epidemiology learned to reason from data to action</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week2_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Define public health and its goals, and place epidemiology among the sciences that inform it.</li>
+                    <li>Distinguish basic, clinical and public health research by unit of study, goal and method.</li>
+                    <li>Explain the five key components of epidemiology: population, disease, distribution, determinants and control.</li>
+                    <li>Describe the major historical figures and eras of epidemiology, and the <em>method</em> each one contributed.</li>
+                    <li>Analyse classic historical data (Snow, Lind, the MRC streptomycin trial) using rates and comparison groups.</li>
+                    <li>Apply the Bradford Hill viewpoints to judge whether an association is likely causal.</li>
+                    <li>Discuss current challenges in epidemiology, including in Kenya.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Opening Puzzle: Why Did TB Mortality Fall?</h2>
+            <p>In England and Wales, and across Western Europe and North America, tuberculosis death rates fell steeply from the mid-1800s onwards. Effective antibiotics (streptomycin, 1940s) arrived when mortality was already close to its modern low.</p>
+            <div class="grid">
+                <div class="card">
+                    <h4>The McKeown thesis (1976)</h4>
+                    <p>Thomas McKeown argued that medicine played little part in the decline. He credited rising living standards, especially <strong>better nutrition</strong>, which strengthened resistance to infection.</p>
+                </div>
+                <div class="card">
+                    <h4>The Szreter critique (1988)</h4>
+                    <p>Simon Szreter argued that <strong>organised public health action</strong> (sanitation, clean water, housing reform, local government) mattered more than diet alone, and that progress depended on politics.</p>
+                </div>
+            </div>
+            <div class="callout amber">
+                <span class="label">Why this matters for you</span>
+                <p>Both sides read the <em>same</em> descriptive data and reached different causal conclusions. A time trend alone cannot tell you which of several things that changed at the same time caused the decline. Separating them takes comparison groups, design and causal reasoning. That is the subject of this course.</p>
+            </div>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>Public Health and Where Epidemiology Fits</h2>
+            <div class="callout sky">
+                <span class="label">Definition (Winslow, 1920)</span>
+                <p>Public health is "the science and art of preventing disease, prolonging life, and promoting health through the organized efforts and informed choices of society, organizations, public and private communities, and individuals."</p>
+            </div>
+            <div class="grid three">
+                <div class="card"><h4 style="color:var(--sky)">Prevent</h4><p>Reduce the incidence of disease, e.g. vaccination, health education, bed nets.</p></div>
+                <div class="card"><h4 style="color:var(--emerald)">Promote</h4><p>Encourage healthy behaviours and environments, e.g. nutrition, physical activity, tobacco control.</p></div>
+                <div class="card"><h4 style="color:var(--rose)">Protect</h4><p>Safeguard communities from threats, e.g. outbreak response, food and water safety, environmental hazards.</p></div>
+            </div>
+
+            <h3>Sources of scientific information</h3>
+            <p>Public health draws on <strong>basic sciences</strong> (pathology, microbiology, toxicology), <strong>clinical sciences</strong> (internal medicine, paediatrics, surgery), <strong>public health sciences</strong> (epidemiology, environmental health, behavioural science, health education) and other disciplines (engineering for sanitation, economics for cost-effectiveness, and increasingly data science).</p>
+
+            <table>
+                <thead><tr><th></th><th>Basic research</th><th>Clinical research</th><th>Public health research</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Unit studied</strong></td><td>Cells, tissues, animals in the laboratory</td><td>Patients who reach health facilities</td><td>Populations and communities</td></tr>
+                    <tr><td><strong>Goal</strong></td><td>Understand disease mechanisms</td><td>Improve diagnosis and treatment</td><td>Prevent disease, promote health</td></tr>
+                    <tr><td><strong>Typical control of conditions</strong></td><td>High (experimental)</td><td>Moderate (trials, case series)</td><td>Often low: observational, free-living people</td></tr>
+                    <tr><td><strong>Main threat to validity</strong></td><td>Generalising from model to human</td><td>Selection: patients who present are not the population</td><td>Confounding, selection and measurement bias</td></tr>
+                    <tr><td><strong>Examples</strong></td><td>Toxicology, immunology</td><td>Drug trials, prognostic studies</td><td>Epidemiology, environmental health</td></tr>
+                </tbody>
+            </table>
+            <p>These traditions feed each other. Burkitt's lymphoma (Section 5) went from <em>clinical observation</em> in Uganda, to <em>geographical epidemiology</em> across East Africa, to <em>laboratory discovery</em> of the Epstein–Barr virus.</p>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>How the Definition Evolved</h2>
+            <table>
+                <thead><tr><th>Period</th><th>Definition / scope</th><th>What changed</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1850</strong><br>London Epidemiological Society</td><td>"The branch of medical science which treats epidemics."</td><td>Focus on infectious epidemics such as cholera and smallpox.</td></tr>
+                    <tr><td><strong>Mid-20th century</strong></td><td>Extended to chronic disease, injuries, mental health, environmental exposures.</td><td>Smoking and lung cancer, and cardiovascular cohorts, showed the methods work beyond infection.</td></tr>
+                    <tr><td><strong>Current</strong></td><td>"The study of the distribution and determinants of health-related states or events in specified populations, and the application of this study to control health problems."</td><td>Explicitly <em>applied</em>, multi-level (biological, social, environmental) and policy-oriented.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>The five key components</h3>
+            <table>
+                <thead><tr><th style="width:18%">Component</th><th>Meaning</th><th style="width:38%">Master's-level note</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Population</strong></td><td>Groups sharing a characteristic: location, age, condition, use of a service.</td><td>Distinguish the <em>target</em> population (where you want answers), the <em>source</em> population (where you sample) and the <em>study</em> sample. Results only generalise as far as these line up.</td></tr>
+                    <tr><td><strong>Disease</strong></td><td>Any health-related state, from classic illness (measles, HIV, diabetes, leukaemia) to non-disease outcomes (pregnancy, malnutrition, physical activity, death).</td><td>Outcomes must be operationalised as case definitions, codes (ICD-11) or validated scales. How you define the outcome changes what you estimate.</td></tr>
+                    <tr><td><strong>Distribution</strong></td><td>Patterns by person (who?), place (where?) and time (when?).</td><td>Description helps you understand health status, generate hypotheses, and plan and evaluate programmes. It does not establish cause.</td></tr>
+                    <tr><td><strong>Determinants</strong></td><td>Anything that changes the likelihood of disease. Causal and preventive factors are both "causes".</td><td>Determinants work at several levels: individual (genes, age, behaviour), environmental, and social/structural (income, education, policy). See the Dahlgren–Whitehead "rainbow" model.</td></tr>
+                    <tr><td><strong>Disease control</strong></td><td>Applying findings through health education, policy and regulation, and changes to clinical practice.</td><td>Needs collaboration across sectors. Every action should be <strong>evaluated</strong>, and epidemiologists usually lead that evaluation.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Eras of Epidemiology</h2>
+            <p>Susser and Susser (1996) described epidemiology as a series of eras. Each era had a dominant <strong>paradigm</strong>: a shared idea of what causes disease and how to study it.</p>
+            <table>
+                <thead><tr><th>Era</th><th>Paradigm</th><th>Key methods</th><th>Typical intervention</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Sanitary statistics</strong><br>(early–mid 1800s)</td><td><em>Miasma</em>: disease from foul air, filth and overcrowding</td><td>Mortality statistics, rates by district (Farr)</td><td>Drainage, sewers, clean water, housing</td></tr>
+                    <tr><td><strong>Infectious disease</strong><br>(late 1800s–mid 1900s)</td><td><em>Germ theory</em>: one agent, one disease</td><td>Laboratory isolation; Koch's postulates</td><td>Vaccines, isolation, antibiotics</td></tr>
+                    <tr><td><strong>Chronic disease</strong><br>(post-1945)</td><td><em>Black box</em>: exposures linked to outcomes; risk factors</td><td>Case-control and cohort studies, RCTs, multivariable models</td><td>Changing risk factors (smoking, diet, blood pressure)</td></tr>
+                    <tr><td><strong>Eco-epidemiology</strong><br>(proposed 1990s →)</td><td><em>Chinese boxes</em>: causes at several levels, from molecules to societies</td><td>Multilevel models, molecular and genetic epidemiology, life-course approaches</td><td>Interventions at several levels at once</td></tr>
+                </tbody>
+            </table>
+            <p>Many would add a current era of <strong>causal inference and data science</strong>: explicit counterfactual frameworks, directed acyclic graphs (DAGs), target-trial emulation, electronic health records, genomics and machine learning. Your degree sits in this era.</p>
+            <div class="callout">
+                <span class="label">The epidemiologic transition (Omran, 1971)</span>
+                <p>Populations move from an <em>age of pestilence and famine</em>, through an <em>age of receding pandemics</em>, to an <em>age of degenerative and human-made diseases</em>. Kenya is part-way through this transition: infections (HIV, TB, malaria) persist while hypertension, diabetes, cancers and injuries rise. The result is a <strong>double burden</strong> that demands both sets of methods.</p>
+            </div>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Historical Milestones and the Methods They Gave Us</h2>
+            <p>History matters here because each milestone added a <strong>method</strong> you will use this semester.</p>
+            <table>
+                <thead><tr><th style="width:17%">Who / when</th><th>What they did</th><th style="width:30%">Method legacy</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Hippocrates</strong><br>c. 400 BCE</td><td><em>On Airs, Waters, and Places</em>: linked disease to climate, water, season and way of life rather than to the supernatural.</td><td>Disease has natural, environmental causes that can be observed.</td></tr>
+                    <tr><td><strong>John Graunt</strong><br>1662</td><td><em>Natural and Political Observations … upon the Bills of Mortality</em>: counted London deaths. Noted more male than female births, high child mortality, seasonal and urban–rural differences.</td><td>Vital statistics; describing populations quantitatively; the beginnings of demography and life tables.</td></tr>
+                    <tr><td><strong>James Lind</strong><br>1747</td><td>Gave 12 sailors with scurvy six different treatments, two sailors per treatment. The pair given oranges and lemons recovered rapidly.</td><td>Concurrent comparison groups under similar conditions: an early controlled trial.</td></tr>
+                    <tr><td><strong>Ignaz Semmelweis</strong><br>1847</td><td>Maternal deaths from puerperal fever were far higher in the Vienna clinic staffed by doctors than in the one staffed by midwives. Chlorinated-lime handwashing cut deaths sharply. Colleagues largely rejected his findings.</td><td>Comparing rates between groups; an intervention evaluated with data. Also a lesson that evidence alone does not change practice.</td></tr>
+                    <tr><td><strong>William Farr</strong><br>1839 onwards</td><td>Compiler of abstracts at the General Register Office. Built routine vital registration and cause-of-death classification. Insisted on proper denominators.</td><td>Population-based surveillance; rates; standardised comparison. (He also illustrates the ecological fallacy, below.)</td></tr>
+                    <tr><td><strong>John Snow</strong><br>1849–1855</td><td>Mapped cholera deaths around the Broad Street pump (1854). In the "Grand Experiment" he compared households supplied by two water companies.</td><td>Field epidemiology, spatial analysis and a natural experiment. Reasoning to a mechanism (waterborne spread) before the agent was identified.</td></tr>
+                    <tr><td><strong>Robert Koch</strong><br>1876–1882</td><td>Showed <em>Bacillus anthracis</em> causes anthrax (1876) and identified the tubercle bacillus (1882).</td><td>Germ theory; Koch's postulates. These fail for carriers, multi-causal and non-infectious diseases.</td></tr>
+                    <tr><td><strong>MRC streptomycin trial</strong><br>1948</td><td>Patients with pulmonary TB were randomly allocated to streptomycin plus bed rest or bed rest alone. X-rays were assessed by readers who didn't know the allocation.</td><td>Randomisation by concealed allocation; blinded outcome assessment. The template for the modern RCT.</td></tr>
+                    <tr><td><strong>Framingham Heart Study</strong><br>1948 – present</td><td>About 5,200 adults in Framingham, Massachusetts, followed for decades, now across three generations.</td><td>Prospective cohort. Gave us the term "risk factor" (hypertension, cholesterol, smoking, diabetes, inactivity).</td></tr>
+                    <tr><td><strong>Doll &amp; Hill</strong><br>1950–1954</td><td>Case-control study of 709 lung cancer patients and 709 matched controls (1950), then the British Doctors cohort (from 1951).</td><td>Case-control and cohort designs for chronic disease. Showed that observational evidence can establish cause.</td></tr>
+                    <tr><td><strong>Denis Burkitt</strong><br>1958–1961</td><td>A surgeon in Uganda who mapped a childhood jaw lymphoma across a "lymphoma belt" in Africa. Its limits by altitude and rainfall matched malaria's. This led to the discovery of the Epstein–Barr virus (1964).</td><td>Geographical epidemiology generating a causal hypothesis. A landmark from East Africa.</td></tr>
+                    <tr><td><strong>Kisumu circumcision trial</strong><br>2007</td><td>An RCT in young men in Kisumu, Kenya, found male circumcision reduced HIV acquisition by about 53%. Trials in South Africa and Uganda agreed.</td><td>African-led RCT evidence that changed WHO policy and Kenya's prevention programme.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Case Studies in Reasoning from Data</h2>
+
+            <h3>6a. Snow's Grand Experiment (1854)</h3>
+            <p>In south London, two companies supplied water to the same streets, often to neighbouring houses. Southwark &amp; Vauxhall drew water from the Thames below the sewage outfalls. Lambeth had moved its intake upstream in 1852. Households could not choose freely, and "rich and poor, both high and low" were mixed together, which made it a <strong>natural experiment</strong>.</p>
+            <table>
+                <thead><tr><th>Water supply</th><th>Houses</th><th>Cholera deaths</th><th>Deaths per 10,000 houses</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Southwark &amp; Vauxhall</strong></td><td>40,046</td><td>1,263</td><td><strong>315</strong></td></tr>
+                    <tr><td><strong>Lambeth</strong></td><td>26,107</td><td>98</td><td><strong>37.5</strong></td></tr>
+                    <tr><td>Rest of London</td><td>256,423</td><td>1,422</td><td>59</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:12px;color:var(--muted)">Rates computed from Snow's counts. Snow's printed table gives 315, 37 and 59 (he rounded Lambeth down).</p>
+            <p>Rate ratio: 315.4 / 37.5 ≈ <strong>8.4</strong>. Houses supplied with sewage-contaminated water had more than eight times the cholera death rate. Snow measured the denominator (houses), compared groups that were alike in other respects, and showed a large effect. Thirty years before Koch identified <em>Vibrio cholerae</em> (1883–84), he had the causal mechanism right.</p>
+
+            <h3>6b. Farr's elevation trap: the ecological fallacy</h3>
+            <p>Farr found that cholera mortality in London districts fell steadily with altitude above the Thames. The data fit his miasma theory, in which low-lying districts had denser, fouler air, almost perfectly. But elevation was a <strong>marker</strong> of lower districts' dependence on contaminated river water. A strong district-level correlation can be explained by a factor that varies with it (here, the water source). Inferring individual causes from group-level data risks the <strong>ecological fallacy</strong> and <strong>confounding</strong>. Farr himself accepted the water theory after the 1866 East London epidemic.</p>
+
+            <h3>6c. The MRC streptomycin trial (1948)</h3>
+            <table>
+                <thead><tr><th>Group</th><th>Patients</th><th>Deaths at 6 months</th><th>Risk</th></tr></thead>
+                <tbody>
+                    <tr><td>Streptomycin + bed rest</td><td>55</td><td>4</td><td>7%</td></tr>
+                    <tr><td>Bed rest alone</td><td>52</td><td>14</td><td>27%</td></tr>
+                </tbody>
+            </table>
+            <p>Random allocation, concealed in sealed envelopes, meant that the clinicians' judgement could not decide who got the drug. Known and unknown prognostic factors should therefore be balanced on average. Supplies of streptomycin were scarce, so randomising was ethically defensible: not everyone could be treated anyway.</p>
+
+            <div class="callout rose">
+                <span class="label">Cautionary tale: hormone replacement therapy</span>
+                <p>Large observational cohorts in the 1980s–90s found that women taking HRT had substantially lower coronary heart disease. The Women's Health Initiative RCT (2002) found that oestrogen plus progestin <em>increased</em> coronary risk. HRT users had been healthier, wealthier and more health-conscious (the "healthy-user" effect, a form of confounding). Observational data need careful design and confounding control (Week 7).</p>
+            </div>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>From Association to Causation: Bradford Hill (1965)</h2>
+            <p>In <em>"The environment and disease: association or causation?"</em>, Austin Bradford Hill listed nine viewpoints to weigh <strong>after</strong> chance, bias and confounding have been reasonably excluded. He stressed that none is a necessary or sufficient "criterion", with the possible exception of temporality.</p>
+            <table>
+                <thead><tr><th style="width:22%">Viewpoint</th><th>Question</th><th style="width:36%">Smoking → lung cancer</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Strength</strong></td><td>How large is the association?</td><td>Heavy smokers have many times the risk of non-smokers.</td></tr>
+                    <tr><td><strong>Consistency</strong></td><td>Is it replicated in different people, places and designs?</td><td>Case-control and cohort studies in many countries.</td></tr>
+                    <tr><td><strong>Specificity</strong></td><td>One exposure, one outcome? (weak viewpoint)</td><td>Smoking causes many diseases, so this viewpoint isn't met. That doesn't argue against cause.</td></tr>
+                    <tr><td><strong>Temporality</strong></td><td>Does exposure come before outcome? <em>(essential)</em></td><td>Smoking precedes diagnosis by decades.</td></tr>
+                    <tr><td><strong>Biological gradient</strong></td><td>Is there a dose–response relationship?</td><td>Risk rises with cigarettes per day; falls after quitting.</td></tr>
+                    <tr><td><strong>Plausibility</strong></td><td>Is there a believable mechanism?</td><td>Carcinogens in tobacco smoke.</td></tr>
+                    <tr><td><strong>Coherence</strong></td><td>Does it fit what we know about the disease's natural history?</td><td>Rising lung cancer followed the rise in cigarette consumption, with a lag.</td></tr>
+                    <tr><td><strong>Experiment</strong></td><td>Does removing the exposure reduce disease?</td><td>Lower risk in ex-smokers; animal studies.</td></tr>
+                    <tr><td><strong>Analogy</strong></td><td>Are there similar established relationships?</td><td>Other inhaled carcinogens (e.g. asbestos).</td></tr>
+                </tbody>
+            </table>
+            <p>Hill's viewpoints are still used in evidence reviews (e.g. IARC, GRADE). Modern causal inference adds formal tools such as counterfactuals, DAGs and sensitivity analysis. You'll meet these in later weeks.</p>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Modern Epidemiology: Applications and Challenges</h2>
+            <p>Modern epidemiological studies investigate the distribution and determinants of health using cohort, case-control, cross-sectional and randomised designs. They support <strong>evidence-based medicine and policy</strong>, help explain <strong>disease mechanisms and risk factors</strong>, and shape <strong>prevention, control and health promotion</strong>.</p>
+            <div class="grid">
+                <div class="card"><h4>Challenges in methods</h4><ul><li>Confounding and selection bias in routine and "big" data</li><li>Reproducibility and multiple testing</li><li>Causal inference from observational records (target-trial emulation)</li><li>Validating machine learning models across populations</li></ul></div>
+                <div class="card"><h4>Challenges in Kenya and the region</h4><ul><li>Incomplete CRVS and cause-of-death data</li><li>Variable quality and completeness of routine data (KHIS)</li><li>Double burden: infectious diseases plus rising NCDs</li><li>Emerging threats: antimicrobial resistance, climate-sensitive disease, zoonoses (One Health)</li></ul></div>
+            </div>
+            <div class="callout emerald">
+                <span class="label">Assets to build on</span>
+                <p>Kenya has strong research platforms: health and demographic surveillance systems (e.g. in Kilifi and western Kenya), KEMRI and university research programmes, national surveys (KDHS, STEPS) and DHIS2-based routine reporting. Your job as public health data scientists is to use them rigorously.</p>
+            </div>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Key Takeaways</h2>
+            <ol>
+                <li><strong>Data to action.</strong> Epidemiology connects data to public health action, from Snow's pump handle to Kenya's HIV prevention programme.</li>
+                <li><strong>Methods have a history.</strong> Vital statistics (Graunt, Farr), comparison groups (Lind, Semmelweis), natural experiments (Snow), randomisation (MRC 1948), and cohort and case-control designs (Framingham, Doll &amp; Hill).</li>
+                <li><strong>Paradigms shape what we see.</strong> Miasma, germ theory, risk factors and multi-level causation each made some causes visible and hid others.</li>
+                <li><strong>Correlation needs scrutiny.</strong> Farr's elevation data and the HRT story show strong associations misleading us. Design and causal reasoning protect against this.</li>
+                <li><strong>Local relevance.</strong> East Africa has contributed landmark epidemiology (Burkitt, Kisumu). You can contribute the next.</li>
+            </ol>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Key Terms</h2>
+            <dl>
+                <dt>Public health</dt><dd>The science and art of preventing disease, prolonging life and promoting health through organised efforts of society.</dd>
+                <dt>Paradigm</dt><dd>A shared framework of what causes disease and how it should be studied (e.g. miasma, germ theory).</dd>
+                <dt>Vital statistics</dt><dd>Systematic data on births, deaths, marriages and causes of death.</dd>
+                <dt>Natural experiment</dt><dd>A situation where exposure is assigned by circumstances unrelated to the outcome, mimicking randomisation.</dd>
+                <dt>Randomised controlled trial</dt><dd>An experiment where participants are allocated to interventions by chance, balancing known and unknown confounders on average.</dd>
+                <dt>Cohort study</dt><dd>Follows exposed and unexposed people over time to compare incidence.</dd>
+                <dt>Case-control study</dt><dd>Compares past exposures of people with the disease (cases) to people without it (controls).</dd>
+                <dt>Ecological fallacy</dt><dd>Wrongly inferring individual-level relationships from group-level data.</dd>
+                <dt>Confounding</dt><dd>Distortion of an exposure–outcome association by a third factor associated with both.</dd>
+                <dt>Koch's postulates</dt><dd>Criteria linking a microbe to a disease. Too strict for carriers and multi-causal disease.</dd>
+                <dt>Bradford Hill viewpoints</dt><dd>Nine considerations for judging whether an association is causal.</dd>
+                <dt>Epidemiologic transition</dt><dd>The shift in a population's disease pattern from infectious to chronic diseases as mortality falls.</dd>
+            </dl>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>Using Snow's table, compute the cholera death rate ratio comparing Southwark &amp; Vauxhall to the rest of London. Why might this comparison be <em>less</em> convincing than Southwark &amp; Vauxhall vs. Lambeth?</li>
+                <li>Lind gave each treatment to only two sailors. List two threats to validity in his trial. How did the 1948 MRC trial address them?</li>
+                <li>Explain why Farr's elevation finding was "right in the data but wrong in the inference". Name the two methodological problems involved.</li>
+                <li>Take a current Kenyan health question (e.g. does air pollution in Nairobi increase childhood asthma?). Which Bradford Hill viewpoints could you assess with existing data, and which would need new studies?</li>
+                <li>Was the decline in TB mortality before antibiotics due to nutrition or to public health action? Design an epidemiological study (historical or modern) that could help separate the two.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 3: Infectious Disease Epidemiology</span>
+                <p>Revisit Snow and Koch. Bring one infectious disease important in your county and note (a) the agent, (b) how it is transmitted, and (c) one factor in the host and one in the environment that affect its spread.</p>
+            </div>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapter 1 (definition, history, modern applications).</li>
+                <li>Keyes KM, Galea S. <em>Epidemiology Matters</em>. Oxford University Press; 2014. Chapters 1–2.</li>
+            </ul>
+            <h3>Key papers and primary sources</h3>
+            <ul class="refs">
+                <li>Snow J. <em>On the Mode of Communication of Cholera</em>. 2nd ed. London: John Churchill; 1855.</li>
+                <li>Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. <em>BMJ</em>. 1948;2(4582):769–782.</li>
+                <li>Doll R, Hill AB. Smoking and carcinoma of the lung: preliminary report. <em>BMJ</em>. 1950;2(4682):739–748.</li>
+                <li>Hill AB. The environment and disease: association or causation? <em>Proc R Soc Med</em>. 1965;58(5):295–300.</li>
+                <li>Susser M, Susser E. Choosing a future for epidemiology: I. Eras and paradigms. <em>Am J Public Health</em>. 1996;86(5):668–673.</li>
+                <li>Omran AR. The epidemiologic transition: a theory of the epidemiology of population change. <em>Milbank Mem Fund Q</em>. 1971;49(4):509–538.</li>
+                <li>Szreter S. The importance of social intervention in Britain's mortality decline c.1850–1914: a re-interpretation of the role of public health. <em>Soc Hist Med</em>. 1988;1(1):1–38.</li>
+                <li>Winslow CEA. The untilled fields of public health. <em>Science</em>. 1920;51(1306):23–33.</li>
+                <li>Bailey RC, Moses S, Parker CB, et al. Male circumcision for HIV prevention in young men in Kisumu, Kenya: a randomised controlled trial. <em>Lancet</em>. 2007;369(9562):643–656.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>McKeown T. <em>The Role of Medicine: Dream, Mirage, or Nemesis?</em> London: Nuffield Provincial Hospitals Trust; 1976.</li>
+                <li>Dahlgren G, Whitehead M. <em>Policies and Strategies to Promote Social Equity in Health</em>. Stockholm: Institute for Futures Studies; 1991.</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018. Chapter 1.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>

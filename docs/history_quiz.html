@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2 Quiz: Approach & History of Epidemiology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .correct { border-color: #10b981; background-color: #ecfdf5; }
+        .wrong { border-color: #ef4444; background-color: #fef2f2; }
+        .feedback { transition: opacity 0.3s ease-in; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-10">
+
+    <div class="max-w-2xl mx-auto px-4">
+
+        <header class="mb-8 text-center sticky top-0 bg-slate-100 py-4 z-10 border-b border-slate-200 relative">
+            <a href="index.html" class="hidden sm:inline-block absolute left-0 top-1/2 -translate-y-1/2 text-sm text-slate-500 hover:text-slate-900 transition-colors">
+                ← Back
+            </a>
+
+            <h1 class="text-3xl font-bold text-slate-900">Week 2 Knowledge Check</h1>
+            <p class="text-slate-500 mt-1">Topic: Approach & History of Epidemiology</p>
+
+            <div class="mt-4 flex justify-center gap-4 text-sm font-semibold">
+                <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm">
+                    Score: <span id="currentScore" class="text-emerald-600">0</span> / 10
+                </div>
+                <button onclick="location.reload()" class="text-sky-600 hover:underline">Reset Quiz</button>
+            </div>
+
+            <a href="index.html" class="sm:hidden block mt-4 text-sm text-slate-500">← Back to Course</a>
+        </header>
+
+        <form id="quizForm" class="space-y-6 pb-20">
+
+            <!-- Question 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="The trend rules out antibiotics as the main driver of the pre-1950 decline. But nutrition (McKeown) and sanitation and social reform (Szreter) all changed at the same time. Separating them needs comparison and design.">
+                <h3 class="font-bold text-lg mb-3">1. TB mortality in Western Europe fell steeply for nearly a century before streptomycin became available in the late 1940s. What is the strongest conclusion from this time trend alone?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Streptomycin had no effect on TB</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Improved nutrition caused the decline</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Factors other than antibiotics drove most of the decline, but the trend alone cannot identify which ones</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>TB was misdiagnosed before 1950</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="Clinical research studies patients who present to facilities, to improve diagnosis and treatment. Public health research studies populations, to prevent disease and promote health.">
+                <h3 class="font-bold text-lg mb-3">2. Which feature best distinguishes public health research from clinical research?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Its unit of study is populations or communities, and its main goal is prevention and health promotion</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Public health research never uses statistics</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It only studies infectious diseases</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It is always experimental</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Snow didn&#x27;t randomise, and the vibrio wasn&#x27;t identified until 1883–84. The strength lay in comparable groups: assignment to a company was largely unrelated to other cholera risk factors.">
+                <h3 class="font-bold text-lg mb-3">3. Using Snow&#x27;s data, Southwark &amp; Vauxhall houses had 315 cholera deaths per 10,000 and Lambeth houses had 37.5 per 10,000. What made this comparison especially convincing?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The sample size exceeded 1,000</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The two companies supplied intermixed houses of all classes, so households differed mainly in water source: a natural experiment</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Snow had laboratory confirmation of Vibrio cholerae</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Snow randomised households to water companies</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="District-level correlations can be explained by a factor that varies with the exposure. Low-lying districts drew more sewage-contaminated Thames water.">
+                <h3 class="font-bold text-lg mb-3">4. William Farr found cholera mortality fell steadily with district elevation and took this as support for miasma theory. His error illustrates:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Measurement bias in death certificates</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Random error due to small numbers</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Lead-time bias</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The ecological fallacy and confounding: elevation was a marker for contaminated water supply</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Lind used concurrent comparison groups (six pairs of sailors with similar scurvy, same diet and quarters). He did not randomise or blind, and vitamin C was not discovered until the 1930s.">
+                <h3 class="font-bold text-lg mb-3">5. James Lind&#x27;s 1747 scurvy study is regarded as an early controlled trial mainly because:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>He randomised 1,000 sailors</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>He compared several treatments given at the same time to similar patients under similar conditions</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>He used placebo tablets and double blinding</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>He measured vitamin C levels in the blood</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="Control groups were used before (e.g. Lind). The MRC trial added concealed random allocation, so clinicians couldn&#x27;t choose who was treated, and blinded outcome assessment.">
+                <h3 class="font-bold text-lg mb-3">6. The key methodological innovation of the 1948 MRC streptomycin trial was:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Random allocation concealed from clinicians, with blinded assessment of X-rays</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The first use of a control group</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>A case-control design</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Using vital statistics to measure outcomes</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Women who chose HRT differed systematically from non-users. Randomisation breaks the link between these characteristics and treatment.">
+                <h3 class="font-bold text-lg mb-3">7. Observational cohorts suggested HRT protected women against coronary heart disease, but the Women&#x27;s Health Initiative RCT found increased risk. The most likely explanation for the discrepancy is:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The RCT was too small</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Coronary disease was misclassified in the RCT</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>HRT works differently in trials</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Confounding by the &#x27;healthy-user&#x27; effect: women who chose HRT were healthier and wealthier</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="The exposure must come before the outcome. Hill said none of his viewpoints was a necessary criterion except, arguably, temporality. Specificity is the weakest: smoking causes many diseases.">
+                <h3 class="font-bold text-lg mb-3">8. Which Bradford Hill viewpoint is regarded as essential?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Specificity</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Analogy</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Temporality</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Coherence</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Risk-factor epidemiology (Framingham, Doll &amp; Hill) linked exposures to outcomes using cohort and case-control designs, often without knowing the mechanism inside the &#x27;box&#x27;.">
+                <h3 class="font-bold text-lg mb-3">9. In Susser and Susser&#x27;s eras of epidemiology, the post-war &#x27;chronic disease&#x27; era is characterised by which paradigm?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Miasma</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>The &#x27;black box&#x27;: linking exposures to outcomes (risk factors) without necessarily knowing the mechanism</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Germ theory: a single agent for each disease</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Eco-epidemiology: causes at multiple levels</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="The tumour&#x27;s distribution followed altitude and rainfall limits, like malaria. Descriptive epidemiology by place pointed to an infectious and environmental cause, and laboratory work then found EBV.">
+                <h3 class="font-bold text-lg mb-3">10. Denis Burkitt&#x27;s mapping of a childhood lymphoma across Africa&#x27;s &#x27;lymphoma belt&#x27; is an example of:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>A randomised trial</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Laboratory basic science</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>A case-control study</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Descriptive geographical epidemiology generating a causal hypothesis, which led to the discovery of the Epstein-Barr virus</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('change', function(e) {
+            if (e.target.type === 'radio') handleSelection(e.target);
+        });
+
+        let currentScore = 0;
+
+        function handleSelection(input) {
+            const card = input.closest('.question-card');
+            const feedback = card.querySelector('.feedback');
+            const correctValue = card.dataset.correct;
+            const allInputs = card.querySelectorAll('input[type="radio"]');
+
+            allInputs.forEach(inp => inp.disabled = true);
+            feedback.classList.remove('hidden');
+            const explain = `<p class="mt-2 font-normal">${card.dataset.explain}</p>`;
+
+            if (input.value === correctValue) {
+                currentScore++;
+                document.getElementById('currentScore').textContent = currentScore;
+                card.classList.add('correct');
+                feedback.classList.add('bg-emerald-100', 'border-emerald-200', 'text-emerald-800');
+                feedback.innerHTML = `<span class="font-bold">✅ Correct!</span>${explain}`;
+            } else {
+                card.classList.add('wrong');
+                feedback.classList.add('bg-rose-100', 'border-rose-200', 'text-rose-800');
+                let correctLabelText = "";
+                allInputs.forEach(inp => {
+                    if (inp.value === correctValue) {
+                        correctLabelText = inp.nextElementSibling.textContent;
+                        inp.closest('.option-label').classList.add('bg-emerald-50', 'border-emerald-200');
+                    }
+                });
+                feedback.innerHTML = `<span class="font-bold">❌ Incorrect.</span> The correct answer was: <em>${correctLabelText}</em>${explain}`;
+            }
+        }
+    </script>
+</body>
+</html>
