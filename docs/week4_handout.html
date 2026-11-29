@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4 Study Guide: Measures of Disease Frequency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 4 • Enhanced Study Guide</div>
+                <h1>Measures of Disease Frequency</h1>
+                <p>How much disease exists, and how fast it occurs</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week4_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Distinguish ratios, proportions, odds and rates, including their ranges and units.</li>
+                    <li>Define the population at risk for fixed (closed) and dynamic (open) populations.</li>
+                    <li>Calculate and interpret cumulative incidence, incidence rate (person-time) and prevalence, and know which assumptions each needs.</li>
+                    <li>Convert between rates and risks, and use the steady-state relationship between prevalence, incidence and duration.</li>
+                    <li>Recognise mortality "rates" that are really ratios or proportions (CFR, IMR, MMR).</li>
+                    <li>Explain why crude rates mislead when populations differ in age, and carry out direct age standardisation.</li>
+                    <li>Judge whether a change in measured frequency reflects a true change or an artefact.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Why Measure Frequency?</h2>
+            <p>Epidemiology is about patterns, and patterns need numbers. We measure disease frequency to:</p>
+            <div class="grid">
+                <div class="card"><h4>Describe</h4><p>The health status of a population, e.g. diabetes prevalence in Kiambu.</p></div>
+                <div class="card"><h4>Compare</h4><p>Occurrence across groups, places or time, e.g. TB incidence by county.</p></div>
+                <div class="card"><h4>Identify</h4><p>High-risk populations, e.g. HIV incidence among adolescent girls and young women.</p></div>
+                <div class="card"><h4>Evaluate</h4><p>Interventions and programmes, e.g. malaria incidence before and after a bed-net campaign.</p></div>
+            </div>
+            <div class="callout amber">
+                <span class="label">The key question</span>
+                <p>"How common is this disease, and is it increasing or decreasing?" Answering it needs three things: a <strong>numerator</strong> (cases), a <strong>denominator</strong> (population at risk) and a <strong>time frame</strong>.</p>
+            </div>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>Ratios, Proportions, Odds and Rates</h2>
+            <table>
+                <thead><tr><th style="width:15%">Type</th><th>Definition</th><th style="width:16%">Range / units</th><th style="width:30%">Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Ratio</strong></td><td>Any quantity divided by another. Numerator and denominator need not be related.</td><td>0 to ∞; any units</td><td>Sex ratio at birth (males per 100 females); doctors per 10,000 population</td></tr>
+                    <tr><td><strong>Proportion</strong></td><td>A ratio where the numerator is <em>included in</em> the denominator</td><td>0 to 1 (or %); no units</td><td>Prevalence; cumulative incidence; case-fatality ratio</td></tr>
+                    <tr><td><strong>Odds</strong></td><td>Probability of an event divided by probability of no event: p / (1 − p)</td><td>0 to ∞; no units</td><td>If prevalence is 20%, odds = 0.2 / 0.8 = 0.25. Used in case-control studies (Week 6).</td></tr>
+                    <tr><td><strong>Rate</strong></td><td>Change in one quantity per unit of another, usually <em>time</em>. A speed of occurrence.</td><td>0 to ∞; units of time⁻¹</td><td>Incidence rate: 2.5 cases per 100 person-years</td></tr>
+                </tbody>
+            </table>
+            <div class="callout rose">
+                <span class="label">Watch the vocabulary</span>
+                <p>Everyday usage (even on our slides and in official reports) calls many quantities "rates" when they are not. "Prevalence rate" and "attack rate" are <strong>proportions</strong>, with no time units. A true rate always has time in the denominator. Getting this right matters when you choose statistical models later: logistic regression for proportions, Poisson regression for rates.</p>
+            </div>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>Defining the Population at Risk</h2>
+            <p>A population at risk is a group of people who <strong>could</strong> develop the outcome. People who already have it, are immune to it, or lack the organ involved are not at risk.</p>
+            <div class="grid">
+                <div class="card"><h4>Fixed (closed) population</h4><p>Membership is defined by an event and doesn't change. People leave only by getting the outcome or dying, e.g. UoN 1990 graduates, survivors of a disaster, guests at a wedding.</p></div>
+                <div class="card"><h4>Dynamic (open) population</h4><p>People enter and leave continually through birth, migration and ageing, e.g. current residents of Nairobi, patients registered at a clinic.</p></div>
+            </div>
+            <table>
+                <thead><tr><th>Outcome</th><th>Wrong denominator</th><th>Correct population at risk</th></tr></thead>
+                <tbody>
+                    <tr><td>Pregnancy incidence</td><td>All adults</td><td>Women of reproductive age (15–49)</td></tr>
+                    <tr><td>Cervical cancer incidence</td><td>Total population</td><td>Women, ideally excluding those who have had a hysterectomy</td></tr>
+                    <tr><td>Measles incidence</td><td>All children</td><td>Susceptible children (not immune from vaccination or past infection)</td></tr>
+                    <tr><td>New hypertension cases</td><td>All adults</td><td>Adults <em>without</em> hypertension at baseline</td></tr>
+                </tbody>
+            </table>
+            <p>The rule: <strong>the denominator in every measure is the population at risk.</strong> If you define it wrongly, your measure is biased, usually <em>underestimating</em> risk because people who can't get the outcome dilute the denominator.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Incidence: How Fast New Disease Occurs</h2>
+            <p><strong>Incidence</strong> counts <em>new</em> cases arising in a population at risk during a specified period. It measures <strong>risk</strong> and is the measure we use to study causes. There are two forms:</p>
+            <table>
+                <thead><tr><th></th><th>Cumulative incidence (risk, incidence proportion)</th><th>Incidence rate (incidence density)</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Formula</strong></td><td><span class="formula">new cases ÷ people at risk at start</span></td><td><span class="formula">new cases ÷ total person-time at risk</span></td></tr>
+                    <tr><td><strong>Type</strong></td><td>Proportion (0–1); time period must be stated</td><td>Rate (0–∞); units per person-time</td></tr>
+                    <tr><td><strong>Example</strong></td><td>5 new TB cases among 100 household contacts in 1 year = <strong>5% per year</strong></td><td>5 cases over 200 person-years = <strong>2.5 per 100 person-years</strong></td></tr>
+                    <tr><td><strong>Interpretation</strong></td><td>The probability that an individual develops disease during the period</td><td>How quickly new cases occur in the population</td></tr>
+                    <tr><td><strong>Needs</strong></td><td>A closed population, complete follow-up, and few competing risks (deaths from other causes)</td><td>Person-time for each individual. Copes with varying follow-up, late entry, loss to follow-up and dynamic populations.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Calculating person-time</h3>
+            <p>Each person contributes time <em>at risk</em> from entry until they develop the outcome, are lost to follow-up, die, or the study ends, whichever comes first. After becoming a case, they no longer contribute.</p>
+            <table>
+                <thead><tr><th>Person</th><th>Follow-up</th><th>Outcome</th><th>Person-years</th></tr></thead>
+                <tbody>
+                    <tr><td>A</td><td>Enrolled at start, followed 5 years</td><td>No disease</td><td>5.0</td></tr>
+                    <tr><td>B</td><td>Enrolled at start, diagnosed at 2 years</td><td><strong>Case</strong></td><td>2.0</td></tr>
+                    <tr><td>C</td><td>Enrolled at 1 year, lost to follow-up at 3.5 years</td><td>Censored</td><td>2.5</td></tr>
+                    <tr><td>D</td><td>Enrolled at start, diagnosed at 4 years</td><td><strong>Case</strong></td><td>4.0</td></tr>
+                    <tr><td>E</td><td>Enrolled at 2 years, followed to end (year 5)</td><td>No disease</td><td>3.0</td></tr>
+                    <tr><td colspan="3" style="text-align:right"><strong>Total</strong></td><td><strong>16.5</strong></td></tr>
+                </tbody>
+            </table>
+            <p>Incidence rate = 2 cases ÷ 16.5 person-years = <strong>12.1 per 100 person-years</strong>. Cumulative incidence can't be computed directly here, because C was lost and E entered late. That is exactly why person-time exists.</p>
+            <p><strong>Dynamic populations:</strong> when individual person-time isn't available, as in national registers and KHIS, approximate it with the <em>mid-period population × length of period</em>. Annual TB incidence per 100,000 is computed this way.</p>
+
+            <div class="callout sky">
+                <span class="label">Linking rate and risk</span>
+                <p>If the incidence rate (IR) is constant over a period t, then <span class="formula">CI = 1 − e<sup>−IR × t</sup></span>. When IR × t is small (below about 0.1), <span class="formula">CI ≈ IR × t</span>.</p>
+                <p style="font-size:13px">Example: IR = 2.5 per 100 PY. Over 1 year, CI = 1 − e<sup>−0.025</sup> = 2.47% (≈ 2.5%). Over 10 years, CI = 1 − e<sup>−0.25</sup> = 22.1%, not 25%. The shortcut overstates risk over long periods because people who already have the disease can't get it again.</p>
+            </div>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Prevalence: How Widespread Disease Is</h2>
+            <p><strong>Prevalence</strong> is the proportion of a population that <em>has</em> the condition at a specified time, counting both new and existing cases. It measures <strong>burden</strong>.</p>
+            <div class="grid three">
+                <div class="card"><h4>Point prevalence</h4><p>At a single moment ("today", "at the survey interview"). Most cross-sectional surveys, such as KDHS and STEPS.</p></div>
+                <div class="card"><h4>Period prevalence</h4><p>At any time during a period ("in the past 12 months"). Cases existing at the start plus new cases during the period.</p></div>
+                <div class="card"><h4>Lifetime prevalence</h4><p>Ever had the condition. Common in mental health surveys. Prone to recall bias.</p></div>
+            </div>
+            <p><strong>Example:</strong> if 100 of 1,000 surveyed adults have hypertension, point prevalence = 100 / 1,000 = <strong>10%</strong>. That is a proportion, not a rate.</p>
+
+            <h3>How incidence, prevalence and duration interact</h3>
+            <p>Think of prevalence as water in a <strong>bathtub</strong>. Incidence is the tap filling it. Recovery and death are the drain emptying it. Average duration (D) is set by how fast the drain works.</p>
+            <div class="callout emerald">
+                <span class="label">The relationship</span>
+                <p>In a steady state (stable incidence and duration, no migration):</p>
+                <p style="text-align:center;font-size:16px"><span class="formula">P / (1 − P) = I × D</span> &nbsp;&nbsp;and, when P is small (&lt; ~10%), &nbsp;&nbsp;<span class="formula">P ≈ I × D</span></p>
+                <ul>
+                    <li><strong>Incidence rises</strong> → prevalence rises.</li>
+                    <li><strong>Duration rises</strong> (survival improves, cure doesn't) → prevalence rises.</li>
+                    <li><strong>Cure or case fatality rises</strong> → duration shortens → prevalence falls, even if incidence is unchanged.</li>
+                </ul>
+                <p style="font-size:13px">Worked example: diabetes incidence 10 per 1,000 PY with an average duration of 20 years gives I × D = 0.2. The approximation says P ≈ 20%, but the exact steady state is P = 0.2 / 1.2 = <strong>16.7%</strong>. Use the exact form when the disease is common.</p>
+            </div>
+            <div class="grid">
+                <div class="card"><h4>HIV in Kenya</h4><p>Antiretroviral therapy greatly extended survival (D went up). Prevalence stayed high, or rose, even as <em>incidence fell</em>. Rising prevalence here is a sign of programme success, not failure.</p></div>
+                <div class="card"><h4>Malaria</h4><p>An acute illness with short duration. Prevalence responds within weeks to changes in incidence, which makes parasite-prevalence surveys a sensitive marker of transmission.</p></div>
+            </div>
+            <p>Try this in the <strong>Frequency Lab</strong>'s prevalence pool simulator.</p>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Mortality Measures</h2>
+            <p>Many standard mortality indicators are called "rates" but are really ratios or proportions. Know which is which:</p>
+            <table>
+                <thead><tr><th style="width:26%">Measure</th><th>Formula</th><th style="width:20%">Actually a…</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Crude death rate</strong></td><td>Deaths in a year ÷ mid-year population (× 1,000)</td><td>Rate</td></tr>
+                    <tr><td><strong>Cause-specific mortality rate</strong></td><td>Deaths from a cause ÷ mid-year population (× 100,000)</td><td>Rate</td></tr>
+                    <tr><td><strong>Age-specific mortality rate</strong></td><td>Deaths in an age group ÷ mid-year population of that age group</td><td>Rate</td></tr>
+                    <tr><td><strong>Case-fatality ratio (CFR)</strong></td><td>Deaths from a disease ÷ cases of that disease</td><td>Proportion (measures severity)</td></tr>
+                    <tr><td><strong>Proportionate mortality</strong></td><td>Deaths from a cause ÷ all deaths</td><td>Proportion</td></tr>
+                    <tr><td><strong>Infant mortality rate (IMR)</strong></td><td>Deaths under age 1 ÷ live births in the same year (× 1,000)</td><td>Ratio (some deaths come from the previous year's births)</td></tr>
+                    <tr><td><strong>Maternal mortality ratio (MMR)</strong></td><td>Maternal deaths ÷ live births (× 100,000)</td><td>Ratio (the denominator isn't the population at risk, which is pregnancies)</td></tr>
+                </tbody>
+            </table>
+            <p>Mortality equals incidence only for diseases that are almost always fatal and short. For diseases that are survivable or long-lasting, mortality tells you little about incidence.</p>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Comparing Populations: Crude vs. Standardised Rates</h2>
+            <p>Crude rates summarise the whole population. Age is the strongest determinant of most diseases and of death, so two populations with different age structures can't be compared fairly with crude rates.</p>
+            <div class="callout emerald">
+                <span class="label">Worked example: direct age standardisation (illustrative data)</span>
+                <table style="background:#fff">
+                    <thead><tr><th>Age</th><th>County A pop.</th><th>A rate /1,000</th><th>County B pop.</th><th>B rate /1,000</th><th>Standard pop. (A + B)</th></tr></thead>
+                    <tbody>
+                        <tr><td>0–14</td><td>40,000</td><td>2.0</td><td>20,000</td><td>1.5</td><td>60,000</td></tr>
+                        <tr><td>15–49</td><td>50,000</td><td>3.0</td><td>40,000</td><td>2.5</td><td>90,000</td></tr>
+                        <tr><td>50+</td><td>10,000</td><td>30.0</td><td>40,000</td><td>25.0</td><td>50,000</td></tr>
+                        <tr><td><strong>Crude rate</strong></td><td colspan="2"><strong>5.3</strong> per 1,000</td><td colspan="2"><strong>11.3</strong> per 1,000</td><td></td></tr>
+                        <tr><td><strong>Age-standardised</strong></td><td colspan="2"><strong>9.45</strong> per 1,000</td><td colspan="2"><strong>7.83</strong> per 1,000</td><td></td></tr>
+                    </tbody>
+                </table>
+                <p>County B has <em>lower</em> death rates in <strong>every</strong> age group, but its crude rate is more than double, because 40% of its population is aged 50+ against 10% in County A. Direct standardisation applies each county's age-specific rates to the <strong>same standard population</strong>: Σ(rateᵢ × standard popᵢ) ÷ Σ standard popᵢ. Once age is accounted for, County B has the lower mortality.</p>
+            </div>
+            <p>Age here is a <strong>confounder</strong>: it is associated with both "county" and death. Standardisation is a first tool for controlling confounding (Week 7). The standard population can be any agreed one, such as the WHO World Standard Population (2001) or the combined study population. Standardised rates are for <em>comparison only</em>. Their absolute value depends on the standard chosen. Try the <strong>Frequency Lab</strong> standardisation calculator.</p>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Choosing the Right Measure</h2>
+            <table>
+                <thead><tr><th>Purpose</th><th>Best measure</th><th>Example</th></tr></thead>
+                <tbody>
+                    <tr><td>Describe current burden, plan services</td><td><strong>Prevalence</strong></td><td>% of adults living with diabetes in Kiambu County, to plan clinic capacity and drug supply</td></tr>
+                    <tr><td>Study risk or causes of new disease</td><td><strong>Incidence</strong> (risk or rate)</td><td>New HIV infections among adolescents in 2024</td></tr>
+                    <tr><td>Evaluate an intervention</td><td><strong>Incidence rate</strong></td><td>TB incidence before vs. after DOTS rollout</td></tr>
+                    <tr><td>Compare populations with different structures</td><td><strong>Standardised rate</strong></td><td>Age-adjusted cancer incidence by county</td></tr>
+                    <tr><td>Severity of a disease</td><td><strong>Case-fatality ratio</strong></td><td>Cholera CFR as an indicator of quality of care</td></tr>
+                </tbody>
+            </table>
+            <p>Why use incidence, not prevalence, for causes? Prevalence = incidence × duration, so a factor associated with prevalence may affect <em>survival or duration</em> rather than causing the disease. Prevalent cases are also "survivors", which introduces <strong>prevalence–incidence (Neyman) bias</strong>.</p>
+
+            <h3>Kenyan examples</h3>
+            <table>
+                <thead><tr><th>Condition</th><th>Measure</th><th>Approximate value</th><th>Interpretation</th></tr></thead>
+                <tbody>
+                    <tr><td>HIV, adults 15–64 (KENPHIA 2018)</td><td>Prevalence</td><td>4.9%</td><td>Long-term burden, sustained by survival on ART</td></tr>
+                    <tr><td>Malaria, Lake region (illustrative)</td><td>Incidence rate</td><td>~200 per 1,000 person-years</td><td>High transmission intensity</td></tr>
+                    <tr><td>Raised blood pressure, adults 18–69 (STEPS 2015)</td><td>Prevalence</td><td>~24%</td><td>Chronic, slow turnover, so high long-term demand for services</td></tr>
+                    <tr><td>TB, national (WHO estimate)</td><td>Incidence rate</td><td>~250 per 100,000 per year</td><td>Ongoing transmission; many cases still undiagnosed</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:12px;color:var(--muted)">Values change between survey rounds. Always cite the source, year, age group and definition when you quote a figure.</p>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Interpreting Changes and Avoiding Pitfalls</h2>
+            <h3>Is the change real?</h3>
+            <p>A change in measured frequency does not always mean the disease truly changed. Before concluding it did, rule out:</p>
+            <table>
+                <thead><tr><th style="width:24%">Explanation</th><th>Example</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>True change</strong></td><td>A real shift in risk or exposure, e.g. falling malaria after bed-net scale-up</td></tr>
+                    <tr><td><strong>Case definition changes</strong></td><td>Revisions to AIDS surveillance definitions (1985, 1987, 1993, 2008, 2014) each changed reported counts overnight</td></tr>
+                    <tr><td><strong>Improved detection</strong></td><td>GeneXpert rollout raised TB notifications; more screening finds more hypertension</td></tr>
+                    <tr><td><strong>Data quality</strong></td><td>Reporting completeness in KHIS changes; denominators are based on outdated censuses</td></tr>
+                    <tr><td><strong>Population changes</strong></td><td>Ageing, migration and urbanisation change the population at risk</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Common measurement pitfalls</h3>
+            <ol>
+                <li><strong>Wrong denominator:</strong> total population instead of population at risk (e.g. prostate cancer counting women).</li>
+                <li><strong>Inconsistent time frames:</strong> comparing monthly with annual figures without converting.</li>
+                <li><strong>Misclassification:</strong> inaccurate diagnosis or inconsistent case definitions.</li>
+                <li><strong>Double-counting:</strong> the same patient attending several facilities and being reported by each (common in routine data without unique IDs).</li>
+                <li><strong>Missing data and migration:</strong> wrong population estimates bias every rate.</li>
+                <li><strong>Confusing incidence with prevalence:</strong> treating "how many have it" as "how many got it".</li>
+            </ol>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Applied Exercise (with Model Answers)</h2>
+            <div class="callout amber">
+                <span class="label">Scenario</span>
+                <p>A community of 10,000 adults is followed for one year. At the start, 100 already have hypertension. During the year, 200 new cases are diagnosed. Assume no deaths, cures or migration.</p>
+            </div>
+            <table>
+                <thead><tr><th style="width:28%">Task</th><th>Answer</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Prevalence at year-end</strong></td><td>(100 existing + 200 new) ÷ 10,000 = <strong>3.0%</strong>. Total burden at year-end.</td></tr>
+                    <tr><td><strong>2. Prevalence at start</strong></td><td>100 ÷ 10,000 = <strong>1.0%</strong></td></tr>
+                    <tr><td><strong>3. Cumulative incidence (1 year)</strong></td><td>200 ÷ (10,000 − 100) = 200 ÷ 9,900 = <strong>2.02%</strong>. The 100 existing cases are <em>not at risk</em>, so they leave the denominator.</td></tr>
+                    <tr><td><strong>4. Incidence rate (extension)</strong></td><td>If new cases were diagnosed evenly through the year, each case contributes about 0.5 years at risk. Person-time ≈ 9,700 × 1 + 200 × 0.5 = 9,800 PY. IR ≈ 200 ÷ 9,800 = <strong>2.04 per 100 PY</strong>.</td></tr>
+                    <tr><td><strong>5. Interpretation</strong></td><td>3% describes how many people <em>need care</em> (burden). 2% describes each healthy adult's <em>chance of developing</em> hypertension this year (risk). Use prevalence to plan services and incidence to study causes and prevention.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Key Takeaways</h2>
+            <ol>
+                <li><strong>Incidence measures risk</strong>: new cases over time. Use it for causes and to evaluate interventions.</li>
+                <li><strong>Prevalence measures burden</strong>: all existing cases at a time. Use it to plan resources.</li>
+                <li><strong>True rates have time in the denominator</strong>, and person-time handles varying follow-up.</li>
+                <li><strong>P/(1 − P) = I × D</strong>. Prevalence can rise because people survive longer, not only because more people get sick.</li>
+                <li><strong>Standardise before comparing</strong> populations with different age structures.</li>
+                <li><strong>Clear denominators, time frames and definitions</strong> are essential. Apparent trends may be artefacts of the data.</li>
+            </ol>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Key Terms</h2>
+            <dl>
+                <dt>Population at risk</dt><dd>People capable of developing the outcome during the period.</dd>
+                <dt>Cumulative incidence</dt><dd>Proportion of an at-risk population that develops the outcome over a stated period (risk).</dd>
+                <dt>Incidence rate</dt><dd>New cases per unit of person-time at risk.</dd>
+                <dt>Person-time</dt><dd>Sum of the time each person is observed while at risk.</dd>
+                <dt>Censoring</dt><dd>End of observation before the outcome occurs (loss to follow-up, study end, competing death).</dd>
+                <dt>Point / period prevalence</dt><dd>Proportion with the condition at one moment / at any time during a period.</dd>
+                <dt>Steady state</dt><dd>Incidence, duration and population stable over time, so P/(1 − P) = I × D holds.</dd>
+                <dt>Case-fatality ratio</dt><dd>Proportion of cases who die from the disease.</dd>
+                <dt>Crude rate</dt><dd>Rate for a whole population, not accounting for its structure.</dd>
+                <dt>Direct standardisation</dt><dd>Applying age-specific rates to a common standard population, to compare populations fairly.</dd>
+                <dt>Neyman bias</dt><dd>Bias from studying prevalent (surviving) cases instead of incident cases.</dd>
+            </dl>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>Six workers are followed for a respiratory condition: W1 for 4 years (no disease), W2 for 1.5 years (case), W3 for 3 years (lost), W4 for 2 years (case), W5 for 4 years (no disease), W6 for 0.5 years (died of another cause). Compute the incidence rate per 100 person-years.</li>
+                <li>Diabetes prevalence in a county rose from 4% to 6% over ten years, while incidence was stable. Give two explanations consistent with P ≈ I × D.</li>
+                <li>Explain why the maternal mortality ratio is a ratio, not a rate. What would the correct denominator for a maternal mortality <em>rate</em> be?</li>
+                <li>Using the standardisation example, recompute both counties' standardised rates using County A's population as the standard. Does the conclusion change? Does the absolute value?</li>
+                <li>Pick an indicator in KHIS or a KDHS report. Write down its numerator, denominator and time frame, and say whether it is a ratio, proportion or rate.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Practice &amp; preparation for Week 5: Study Designs</span>
+                <p><strong>Practice:</strong> compute prevalence and incidence for three conditions using DHIS2 or KDHS data, decide whether each reflects burden or risk, and discuss in your tutorial group. <strong>Prepare:</strong> read ahead on study designs (Lecture 05). Reflect on which designs can estimate incidence and which only prevalence.</p>
+            </div>
+        </section>
+
+        <!-- 14 -->
+        <section>
+            <h2><span class="num">14.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapter 2 (Measures of Disease Frequency) and Chapter 3.</li>
+                <li>Lecture 04 slides and worked examples.</li>
+            </ul>
+            <h3>Recommended</h3>
+            <ul class="refs">
+                <li>Rothman KJ. <em>Epidemiology: An Introduction</em>. 2nd ed. Oxford University Press; 2012. Chapter 4: Measuring disease occurrence and causal effects.</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018. Chapters 3–4: The occurrence of disease (morbidity; mortality).</li>
+                <li>Rothman KJ, Greenland S, Lash TL. <em>Modern Epidemiology</em>. 3rd ed. Lippincott Williams &amp; Wilkins; 2008. Chapter 3: Measures of occurrence.</li>
+                <li>Ahmad OB, Boschi-Pinto C, Lopez AD, et al. <em>Age Standardization of Rates: A New WHO Standard</em>. GPE Discussion Paper No. 31. Geneva: WHO; 2001.</li>
+                <li>Keiding N. Age-specific incidence and prevalence: a statistical perspective. <em>J R Stat Soc Ser A</em>. 1991;154(3):371–412.</li>
+            </ul>
+            <h3>Data sources</h3>
+            <ul class="refs">
+                <li>National AIDS and STI Control Programme (NASCOP). <em>Kenya Population-based HIV Impact Assessment (KENPHIA) 2018</em>.</li>
+                <li>Kenya Ministry of Health and KNBS. <em>Kenya STEPwise Survey for Non-communicable Disease Risk Factors 2015 Report</em>.</li>
+                <li>World Health Organization. <em>Global Tuberculosis Report</em> (latest edition): country profile for Kenya.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>

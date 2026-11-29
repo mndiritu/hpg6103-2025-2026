@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4 Quiz: Measures of Disease Frequency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .correct { border-color: #10b981; background-color: #ecfdf5; }
+        .wrong { border-color: #ef4444; background-color: #fef2f2; }
+        .feedback { transition: opacity 0.3s ease-in; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-10">
+
+    <div class="max-w-2xl mx-auto px-4">
+
+        <header class="mb-8 text-center sticky top-0 bg-slate-100 py-4 z-10 border-b border-slate-200 relative">
+            <a href="index.html" class="hidden sm:inline-block absolute left-0 top-1/2 -translate-y-1/2 text-sm text-slate-500 hover:text-slate-900 transition-colors">
+                ← Back
+            </a>
+
+            <h1 class="text-3xl font-bold text-slate-900">Week 4 Knowledge Check</h1>
+            <p class="text-slate-500 mt-1">Topic: Measures of Disease Frequency</p>
+
+            <div class="mt-4 flex justify-center gap-4 text-sm font-semibold">
+                <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm">
+                    Score: <span id="currentScore" class="text-emerald-600">0</span> / 10
+                </div>
+                <button onclick="location.reload()" class="text-sky-600 hover:underline">Reset Quiz</button>
+            </div>
+
+            <a href="index.html" class="sm:hidden block mt-4 text-sm text-slate-500">← Back to Course</a>
+        </header>
+
+        <form id="quizForm" class="space-y-6 pb-20">
+
+            <!-- Question 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="A true rate has time in the denominator (units of time⁻¹). Prevalence, CFR and the &#x27;attack rate&#x27; are proportions, whatever they are called.">
+                <h3 class="font-bold text-lg mb-3">1. Which of the following is a true rate in the epidemiological sense?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>12 new TB cases per 1,000 person-years of follow-up</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Prevalence of diabetes: 6% of adults</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Case-fatality of 2% in a cholera outbreak</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q1" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>45 of 150 wedding guests fell ill (attack rate)</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="The denominator is the population at risk at baseline. The 100 existing cases can&#x27;t become new cases, so 10,000 − 100 = 9,900. 200/9,900 = 2.02%.">
+                <h3 class="font-bold text-lg mb-3">2. A community of 10,000 adults has 100 existing hypertension cases at baseline; 200 new cases occur during the year. What is the one-year cumulative incidence?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>2.00% (200/10,000)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>3.00% (300/10,000)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>2.02% (200/9,900)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q2" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>1.00% (100/10,000)</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Person-time = 16.5 years. IR = 2 / 16.5 = 0.121 = 12.1 per 100 PY. Cumulative incidence (2/5 = 40%) is wrong when follow-up varies.">
+                <h3 class="font-bold text-lg mb-3">3. Five people contribute 5.0, 2.0, 2.5, 4.0 and 3.0 years of follow-up; two develop the disease. What is the incidence rate?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>40 per 100 person-years</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>2 per 5 people</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>20 per 100 person-years</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q3" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>12.1 per 100 person-years</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Cumulative incidence needs a closed cohort with complete follow-up. Person-time lets each person contribute exactly the time they were observed at risk.">
+                <h3 class="font-bold text-lg mb-3">4. Why is the incidence rate (person-time) often preferred to cumulative incidence in real cohort studies?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It is always larger</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It accommodates varying follow-up, late entry, loss to follow-up and dynamic populations</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It does not need a denominator</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q4" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It measures burden rather than risk</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="a" data-explain="Prevalence reflects both inflow (incidence) and duration. Longer survival on ART keeps prevalence high, so judge prevention success by incidence.">
+                <h3 class="font-bold text-lg mb-3">5. After ART scale-up in Kenya, HIV incidence fell but HIV prevalence stayed high. The best explanation is:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>ART greatly increased survival, so average duration (D) rose. Since P ≈ I × D, prevalence can stay high or rise even as incidence falls</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>HIV prevalence surveys are inaccurate</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>ART increased HIV incidence</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q5" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Prevalence and incidence are unrelated</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="I × D = 0.2. Exactly, P = 0.2/(1 + 0.2) = 16.7%. P ≈ I × D (20%) is only a good approximation when prevalence is low (below about 10%).">
+                <h3 class="font-bold text-lg mb-3">6. Incidence of a chronic disease is 10 per 1,000 person-years and its average duration is 20 years. At steady state, prevalence is closest to:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>20%, because P = I × D</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>2%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>0.2%</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q6" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>16.7%, using P/(1 − P) = I × D</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="Planning services depends on burden: how many people currently need care. Incidence is the measure for studying causes and evaluating prevention.">
+                <h3 class="font-bold text-lg mb-3">7. A county health team must plan dialysis capacity for next year. Which measure is most useful?</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Incidence rate of chronic kidney disease</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Prevalence of end-stage kidney disease</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Case-fatality ratio</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q7" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Proportionate mortality</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="c" data-explain="Crude rates are weighted averages of age-specific rates, with the population&#x27;s own age structure as weights. Standardising applies a common age structure to both counties.">
+                <h3 class="font-bold text-lg mb-3">8. County B has lower age-specific death rates than County A in every age group, yet a much higher crude death rate. The most likely reason is:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>County B&#x27;s data are wrong</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Crude rates are always higher in rural counties</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>County B has an older population. Age confounds the crude comparison, so age-standardised rates should be compared</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q8" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>County A has under-reporting</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="d" data-explain="Better diagnostics, case definition changes, reporting completeness and population changes can all change measured frequency without any true change in risk.">
+                <h3 class="font-bold text-lg mb-3">9. TB notifications rose sharply in the two years after GeneXpert testing was rolled out nationally. Before concluding TB incidence increased, you should first consider:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Seasonal variation only</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>That GeneXpert causes TB</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>That prevalence has fallen</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q9" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Improved detection (an artefact of the case-finding method) rather than a true increase in incidence</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 question-card transition-colors duration-300" data-correct="b" data-explain="A rate needs the population at risk and the time at risk. Live births approximate the number of pregnancies but exclude miscarriages, stillbirths and abortions, so MMR is a ratio.">
+                <h3 class="font-bold text-lg mb-3">10. The maternal mortality ratio is called a &#x27;ratio&#x27; rather than a rate mainly because:</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="a" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It is multiplied by 100,000</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="b" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>Its denominator (live births) is not the population at risk (pregnant women), and maternal deaths are not a subset of live births</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="c" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It excludes deaths after delivery</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors option-label">
+                        <input type="radio" name="q10" value="d" class="h-4 w-4 text-sky-600 focus:ring-sky-500">
+                        <span>It is only measured in surveys</span>
+                    </label>
+                </div>
+                <div class="feedback hidden mt-4 p-3 rounded-lg text-sm font-medium border"></div>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('change', function(e) {
+            if (e.target.type === 'radio') handleSelection(e.target);
+        });
+
+        let currentScore = 0;
+
+        function handleSelection(input) {
+            const card = input.closest('.question-card');
+            const feedback = card.querySelector('.feedback');
+            const correctValue = card.dataset.correct;
+            const allInputs = card.querySelectorAll('input[type="radio"]');
+
+            allInputs.forEach(inp => inp.disabled = true);
+            feedback.classList.remove('hidden');
+            const explain = `<p class="mt-2 font-normal">${card.dataset.explain}</p>`;
+
+            if (input.value === correctValue) {
+                currentScore++;
+                document.getElementById('currentScore').textContent = currentScore;
+                card.classList.add('correct');
+                feedback.classList.add('bg-emerald-100', 'border-emerald-200', 'text-emerald-800');
+                feedback.innerHTML = `<span class="font-bold">✅ Correct!</span>${explain}`;
+            } else {
+                card.classList.add('wrong');
+                feedback.classList.add('bg-rose-100', 'border-rose-200', 'text-rose-800');
+                let correctLabelText = "";
+                allInputs.forEach(inp => {
+                    if (inp.value === correctValue) {
+                        correctLabelText = inp.nextElementSibling.textContent;
+                        inp.closest('.option-label').classList.add('bg-emerald-50', 'border-emerald-200');
+                    }
+                });
+                feedback.innerHTML = `<span class="font-bold">❌ Incorrect.</span> The correct answer was: <em>${correctLabelText}</em>${explain}`;
+            }
+        }
+    </script>
+</body>
+</html>

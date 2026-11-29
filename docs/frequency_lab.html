@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequency Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } input[type=range] { accent-color: #0284c7; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Frequency Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1: Prevalence pool -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> The Prevalence Pool</h2>
+                <p class="text-sm text-slate-500 mt-1">Incidence fills the pool; recovery and death drain it. Change incidence or duration at year 20 and watch prevalence move toward its new steady state, P/(1 − P) = I × D.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-3">Scenario</h3>
+                        <div id="presets" class="grid grid-cols-1 gap-2"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-slate-800">Years 0–20</h3>
+                        <label class="block text-sm">Incidence: <strong id="i1Val"></strong> per 1,000 PY
+                            <input id="i1" type="range" min="1" max="250" step="1" value="5" class="w-full">
+                        </label>
+                        <label class="block text-sm">Average duration: <strong id="d1Val"></strong> years
+                            <input id="d1" type="range" min="0.05" max="40" step="0.05" value="10" class="w-full">
+                        </label>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-slate-800">Years 20–60</h3>
+                        <label class="block text-sm">Incidence: <strong id="i2Val"></strong> per 1,000 PY
+                            <input id="i2" type="range" min="1" max="250" step="1" value="5" class="w-full">
+                        </label>
+                        <label class="block text-sm">Average duration: <strong id="d2Val"></strong> years
+                            <input id="d2" type="range" min="0.05" max="40" step="0.05" value="30" class="w-full">
+                        </label>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Steady state before</div><div id="pBefore" class="text-2xl font-bold text-slate-900 mt-1"></div><div id="pBeforeApprox" class="text-xs text-slate-500"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Steady state after</div><div id="pAfter" class="text-2xl font-bold text-sky-600 mt-1"></div><div id="pAfterApprox" class="text-xs text-slate-500"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Prevalence at year 60</div><div id="pEnd" class="text-2xl font-bold text-slate-900 mt-1"></div><div class="text-xs text-slate-500">from the simulation</div></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="relative h-72 w-full"><canvas id="poolChart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="poolNote"></span>
+                    </div>
+                    <p class="text-xs text-slate-400">Model: closed population of 100,000; new cases arise at rate I among people without the condition and leave the pool (recovery or death) at rate 1/D. Scenario values are illustrative.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: Standardisation -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> Direct Age Standardisation</h2>
+                <p class="text-sm text-slate-500 mt-1">Edit populations and age-specific death rates (per 1,000). Compare crude and age-standardised rates, and see how the choice of standard affects the values but not the comparison.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-sm text-center">
+                        <thead class="text-xs text-slate-500 uppercase">
+                            <tr><th class="text-left py-2">Age</th><th>County A pop.</th><th>A rate</th><th>County B pop.</th><th>B rate</th><th>Standard pop.</th></tr>
+                        </thead>
+                        <tbody id="stdBody"></tbody>
+                    </table>
+                    <div class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+                        <span class="font-semibold text-slate-700">Standard population:</span>
+                        <select id="stdChoice" class="border border-slate-300 rounded p-2 text-sm">
+                            <option value="combined">Combined (A + B)</option>
+                            <option value="A">County A</option>
+                            <option value="B">County B</option>
+                        </select>
+                        <button id="resetStd" class="text-sky-600 hover:underline">Reset example</button>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-sm">
+                            <thead class="text-xs text-slate-500 uppercase"><tr><th class="text-left">per 1,000</th><th class="text-right">Crude</th><th class="text-right">Standardised</th></tr></thead>
+                            <tbody>
+                                <tr><td class="py-2 font-semibold text-rose-600">County A</td><td id="crA" class="text-right"></td><td id="asA" class="text-right font-bold"></td></tr>
+                                <tr><td class="py-2 font-semibold text-sky-600">County B</td><td id="crB" class="text-right"></td><td id="asB" class="text-right font-bold"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="relative h-48"><canvas id="stdChart"></canvas></div></div>
+                </div>
+            </div>
+            <div class="mt-6 p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                <strong>Interpreter's Note:</strong> <span id="stdNote"></span>
+            </div>
+        </section>
+
+        <!-- PART 3: classifier -->
+        <section>
+            <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">3</span> Ratio, Proportion or Rate?</h2>
+                    <p class="text-sm text-slate-500 mt-1">Many indicators called "rates" are not. Classify each one.</p>
+                </div>
+                <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm text-sm font-semibold">
+                    Score: <span id="kScore" class="text-emerald-600">0</span> / <span id="kTotal"></span>
+                </div>
+            </div>
+            <div id="kinds" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        // ---------- Part 1: prevalence pool ----------
+        const SCEN = {
+            'ART scale-up (survival improves)': { i1: 5, d1: 10, i2: 5, d2: 30 },
+            'Prevention cuts incidence': { i1: 10, d1: 20, i2: 4, d2: 20 },
+            'Both: ART + falling incidence': { i1: 8, d1: 10, i2: 3, d2: 30 },
+            'Acute illness (malaria-like)': { i1: 200, d1: 0.1, i2: 80, d2: 0.1 }
+        };
+        const pIds = ['i1', 'd1', 'i2', 'd2'];
+        let poolChart;
+        $('presets').innerHTML = Object.keys(SCEN).map(k => `<button data-s="${k}" class="text-left px-3 py-2 text-sm rounded-lg border border-slate-200 hover:border-sky-400 hover:bg-sky-50">${k}</button>`).join('');
+        $('presets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+            const s = SCEN[b.dataset.s]; pIds.forEach(id => $(id).value = s[id]); runPool();
+        }));
+        const steady = (i, d) => { const x = i / 1000 * d; return x / (1 + x); };
+        const pct = x => (x * 100).toFixed(x < 0.1 ? 2 : 1) + '%';
+
+        function runPool() {
+            const v = Object.fromEntries(pIds.map(id => [id, +$(id).value]));
+            pIds.forEach(id => $(id + 'Val').textContent = v[id]);
+            const N = 1e5, dt = 0.01;
+            let P = N * steady(v.i1, v.d1);   // start at the 'before' steady state
+            const years = [], prev = [], inc = [];
+            for (let step = 0; step <= 60 / dt; step++) {
+                const t = step * dt, after = t >= 20;
+                const I = (after ? v.i2 : v.i1) / 1000, D = after ? v.d2 : v.d1;
+                if (step % 50 === 0) { years.push(+t.toFixed(1)); prev.push(+(P / N * 100).toFixed(3)); inc.push(I * 1000); }
+                const flowIn = I * (N - P) * dt, flowOut = P / D * dt;
+                P += flowIn - Math.min(flowOut, P + flowIn);
+            }
+            const pb = steady(v.i1, v.d1), pa = steady(v.i2, v.d2);
+            $('pBefore').textContent = pct(pb);
+            $('pBeforeApprox').textContent = `I × D approximation: ${pct(v.i1 / 1000 * v.d1)}`;
+            $('pAfter').textContent = pct(pa);
+            $('pAfterApprox').textContent = `I × D approximation: ${pct(v.i2 / 1000 * v.d2)}`;
+            $('pEnd').textContent = pct(prev[prev.length - 1] / 100);
+
+            const dI = v.i2 - v.i1, dD = v.d2 - v.d1;
+            let note;
+            if (dI <= 0 && dD > 0 && pa > pb) note = `Prevalence rises from ${pct(pb)} to ${pct(pa)} even though incidence ${dI < 0 ? 'falls' : 'is unchanged'}. People live longer with the condition. This is the HIV-and-ART pattern: rising prevalence can signal programme success, so judge prevention with incidence, not prevalence.`;
+            else if (dI < 0 && dD === 0) note = `Incidence falls and duration is unchanged, so prevalence falls toward ${pct(pa)}. The new steady state takes several durations to reach: the pool drains slowly for long-lasting conditions and within weeks for acute ones.`;
+            else note = `Prevalence moves from ${pct(pb)} to ${pct(pa)}. Compare the exact steady state with the I × D approximation: they agree when prevalence is low and diverge as it rises. The time to adjust depends on the duration.`;
+            if (Math.abs(v.i1 / 1000 * v.d1 - pb) > 0.02 || Math.abs(v.i2 / 1000 * v.d2 - pa) > 0.02) note += ' Here P is large enough that P ≈ I × D noticeably overstates prevalence. Use P/(1 − P) = I × D.';
+            $('poolNote').textContent = note;
+
+            const data = { labels: years, datasets: [
+                { label: 'Prevalence (%)', data: prev, borderColor: '#0ea5e9', backgroundColor: 'rgba(14,165,233,.12)', fill: true, pointRadius: 0, borderWidth: 2, yAxisID: 'y' },
+                { label: 'Incidence (per 1,000 PY)', data: inc, borderColor: '#f43f5e', borderDash: [6, 4], pointRadius: 0, borderWidth: 2, stepped: true, yAxisID: 'y1' }
+            ] };
+            if (poolChart) { poolChart.data = data; poolChart.update('none'); return; }
+            poolChart = new Chart($('poolChart'), { type: 'line', data, options: {
+                responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+                scales: {
+                    x: { title: { display: true, text: 'Year' }, ticks: { maxTicksLimit: 13 } },
+                    y: { beginAtZero: true, title: { display: true, text: 'Prevalence (%)' } },
+                    y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Incidence per 1,000 PY' } }
+                } } });
+        }
+        pIds.forEach(id => $(id).addEventListener('input', runPool));
+        runPool();
+
+        // ---------- Part 2: standardisation ----------
+        const AGES = ['0–14', '15–49', '50+'];
+        const DEFAULT = { aPop: [40000, 50000, 10000], aRate: [2, 3, 30], bPop: [20000, 40000, 40000], bRate: [1.5, 2.5, 25] };
+        let stdChart;
+        function buildTable(d) {
+            const cell = (k, i) => `<td class="py-1 px-1"><input data-k="${k}" data-i="${i}" type="number" min="0" step="any" value="${d[k][i]}" class="w-full border border-slate-300 rounded p-1 text-center focus:ring-2 focus:ring-sky-500 outline-none"></td>`;
+            $('stdBody').innerHTML = AGES.map((a, i) => `<tr><td class="text-left font-semibold py-1">${a}</td>${cell('aPop', i)}${cell('aRate', i)}${cell('bPop', i)}${cell('bRate', i)}<td id="sp${i}" class="text-slate-500"></td></tr>`).join('');
+            $('stdBody').querySelectorAll('input').forEach(inp => inp.addEventListener('input', runStd));
+        }
+        function read() {
+            const d = { aPop: [], aRate: [], bPop: [], bRate: [] };
+            $('stdBody').querySelectorAll('input').forEach(inp => d[inp.dataset.k][+inp.dataset.i] = Math.max(0, +inp.value || 0));
+            return d;
+        }
+        function runStd() {
+            const d = read(), choice = $('stdChoice').value;
+            const sp = AGES.map((_, i) => choice === 'A' ? d.aPop[i] : choice === 'B' ? d.bPop[i] : d.aPop[i] + d.bPop[i]);
+            sp.forEach((p, i) => $('sp' + i).textContent = p.toLocaleString());
+            const sum = a => a.reduce((x, y) => x + y, 0);
+            const crude = (pop, r) => sum(pop) ? sum(pop.map((p, i) => p * r[i])) / sum(pop) : 0;
+            const adj = r => sum(sp) ? sum(sp.map((p, i) => p * r[i])) / sum(sp) : 0;
+            const cA = crude(d.aPop, d.aRate), cB = crude(d.bPop, d.bRate), sA = adj(d.aRate), sB = adj(d.bRate);
+            $('crA').textContent = cA.toFixed(2); $('crB').textContent = cB.toFixed(2);
+            $('asA').textContent = sA.toFixed(2); $('asB').textContent = sB.toFixed(2);
+            const crudeHigher = cA > cB ? 'A' : 'B', stdHigher = sA > sB ? 'A' : 'B';
+            const old = p => sum(p) ? (p[2] / sum(p) * 100).toFixed(0) : 0;
+            $('stdNote').textContent = crudeHigher !== stdHigher
+                ? `The comparison reverses. On crude rates County ${crudeHigher} looks worse, but after age standardisation County ${stdHigher} has the higher mortality. Aged 50+: ${old(d.aPop)}% of County A vs ${old(d.bPop)}% of County B. Age confounds the crude comparison. Try other standard populations: the standardised values change, but the ranking stays the same here.`
+                : `County ${stdHigher} has the higher rate on both crude and standardised measures, so age structure isn't reversing the comparison here. It may still change its size. Compare the ratio of crude rates (${(cA / cB).toFixed(2)}) with the ratio of standardised rates (${(sA / sB).toFixed(2)}).`;
+            const data = { labels: ['Crude', 'Age-standardised'], datasets: [
+                { label: 'County A', data: [cA, sA], backgroundColor: '#f43f5e' },
+                { label: 'County B', data: [cB, sB], backgroundColor: '#0ea5e9' }] };
+            if (stdChart) { stdChart.data = data; stdChart.update('none'); return; }
+            stdChart = new Chart($('stdChart'), { type: 'bar', data, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } } });
+        }
+        $('stdChoice').addEventListener('change', runStd);
+        $('resetStd').addEventListener('click', () => { buildTable(DEFAULT); runStd(); });
+        buildTable(DEFAULT); runStd();
+
+        // ---------- Part 3: classifier ----------
+        const KINDS = [
+            { q: 'Prevalence of hypertension: 240 of 1,000 adults surveyed', a: 'Proportion', why: 'Cases are part of the surveyed population; no time unit. "Prevalence rate" is a misnomer.' },
+            { q: 'TB incidence: 12 new cases per 1,000 person-years', a: 'Rate', why: 'Person-time in the denominator gives units of time⁻¹. A true rate.' },
+            { q: 'Cholera case-fatality: 18 deaths among 900 cases', a: 'Proportion', why: 'Deaths are a subset of cases. A measure of severity, despite often being called a "rate".' },
+            { q: 'Maternal mortality: 355 maternal deaths per 100,000 live births', a: 'Ratio', why: 'Live births are not the population at risk (pregnant women), and deaths aren\'t a subset of births. A ratio.' },
+            { q: 'Infant mortality: 32 deaths under age 1 per 1,000 live births in the same year', a: 'Ratio', why: 'Some infant deaths come from the previous year\'s births, so the numerator isn\'t strictly part of the denominator.' },
+            { q: 'Sex ratio at birth: 103 boys per 100 girls', a: 'Ratio', why: 'Two separate groups compared; neither is part of the other.' },
+            { q: 'Crude death rate: 6 deaths per 1,000 mid-year population per year', a: 'Rate', why: 'Mid-year population × 1 year approximates the person-time at risk.' },
+            { q: 'Attack rate in a wedding outbreak: 45 of 150 guests became ill', a: 'Proportion', why: 'A cumulative incidence over the outbreak period. Despite the name, not a rate.' }
+        ];
+        let kScore = 0;
+        $('kTotal').textContent = KINDS.length;
+        $('kinds').innerHTML = KINDS.map((k, i) => `
+            <div class="kind bg-white p-5 rounded-xl border border-slate-200 shadow-sm" data-i="${i}">
+                <p class="font-semibold text-slate-900 mb-3">${k.q}</p>
+                <div class="flex flex-wrap gap-2">${['Ratio', 'Proportion', 'Rate'].map(o => `<button data-o="${o}" class="px-3 py-1.5 text-sm rounded-lg border border-slate-200 hover:bg-slate-50">${o}</button>`).join('')}</div>
+                <div class="fb hidden mt-3 p-3 rounded-lg text-sm border"></div>
+            </div>`).join('');
+        document.querySelectorAll('.kind').forEach(card => card.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+            const k = KINDS[+card.dataset.i], ok = btn.dataset.o === k.a;
+            card.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.add('opacity-60', 'cursor-not-allowed'); });
+            if (ok) $('kScore').textContent = ++kScore;
+            card.classList.add(ok ? 'border-emerald-400' : 'border-rose-400');
+            const fb = card.querySelector('.fb');
+            fb.classList.remove('hidden');
+            fb.classList.add(...(ok ? ['bg-emerald-50', 'border-emerald-200', 'text-emerald-800'] : ['bg-rose-50', 'border-rose-200', 'text-rose-800']));
+            fb.innerHTML = `<strong>${ok ? '✅ Correct.' : `❌ It's a ${k.a.toLowerCase()}.`}</strong> ${k.why}`;
+        })));
+    </script>
+</body>
+</html>
