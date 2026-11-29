@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Design Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } input[type=range] { accent-color: #0284c7; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+                </svg>
+                Study Design Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1 -->
+        <section>
+            <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> Design Detective</h2>
+                    <p class="text-sm text-slate-500 mt-1">You are a county epidemiologist. Pick the most appropriate design for each question.</p>
+                </div>
+                <div class="px-4 py-1 bg-white rounded-full border border-slate-200 shadow-sm text-sm font-semibold">
+                    Score: <span id="dScore" class="text-emerald-600">0</span> / <span id="dTotal"></span>
+                </div>
+            </div>
+            <div id="detective" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- PART 2 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> One Population, Two Designs</h2>
+                <p class="text-sm text-slate-500 mt-1">A source population of 100,000. Study it as a cohort (fix exposure groups, follow everyone) or as a case-control study (take all cases plus a sample of non-cases). Expected counts shown.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <label class="block text-sm">Exposure prevalence: <strong id="eVal"></strong>%
+                            <input id="e" type="range" min="5" max="80" step="1" value="30" class="w-full">
+                        </label>
+                        <label class="block text-sm">Risk in unexposed (baseline): <strong id="p0Val"></strong>%
+                            <input id="p0" type="range" min="0.1" max="40" step="0.1" value="1" class="w-full">
+                        </label>
+                        <label class="block text-sm">True risk ratio: <strong id="rrVal"></strong>
+                            <input id="rr" type="range" min="1" max="5" step="0.1" value="2" class="w-full">
+                        </label>
+                        <label class="block text-sm">Controls per case: <strong id="kVal"></strong>
+                            <input id="k" type="range" min="1" max="4" step="1" value="2" class="w-full">
+                        </label>
+                        <p id="capNote" class="text-xs text-rose-600 hidden">Risk in the exposed is capped at 99%. Lower the baseline risk or RR.</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-1">Cohort study</h3>
+                            <p class="text-xs text-slate-500 mb-3">Rows (exposure groups) fixed by design</p>
+                            <div id="cohortTable"></div>
+                            <div id="cohortMeasures" class="mt-3 text-sm space-y-1"></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-1">Case-control study</h3>
+                            <p class="text-xs text-slate-500 mb-3">Columns (cases, controls) fixed by design</p>
+                            <div id="ccTable"></div>
+                            <div id="ccMeasures" class="mt-3 text-sm space-y-1"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-1">Odds ratio vs. risk ratio as the outcome becomes common</h3>
+                        <p class="text-xs text-slate-500 mb-3">For the current true RR, how the OR behaves across baseline risks. The dot marks your current setting.</p>
+                        <div class="relative h-64 w-full"><canvas id="orChart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="note"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        // ---------- Part 1 ----------
+        const DESIGNS = ['RCT', 'Cohort', 'Case-control', 'Cross-sectional', 'Ecological'];
+        const CASES = [
+            { q: 'Does a new community-delivered TB preventive therapy regimen reduce TB incidence among household contacts compared with standard care?', a: 'RCT', why: '"Does it work?" with an intervention that can ethically be assigned. Randomisation (possibly by household cluster) controls confounding.' },
+            { q: 'What proportion of adults in Kisumu County have raised blood pressure, to plan NCD clinic capacity?', a: 'Cross-sectional', why: 'A prevalence question for planning. A representative survey at one point in time answers it quickly.' },
+            { q: 'What are the risk factors for Burkitt lymphoma, a rare childhood cancer, in western Kenya?', a: 'Case-control', why: 'Rare outcome, many candidate exposures. Start with cases and compare their past exposures with suitable controls.' },
+            { q: 'Do workers exposed to a solvent in a Thika factory develop kidney disease, liver disease or cancers more often than other workers?', a: 'Cohort', why: 'Rare exposure, several outcomes. Follow exposed and comparable unexposed workers (possibly a retrospective cohort from employment records).' },
+            { q: 'Across Kenya\'s 47 counties, is higher average rainfall associated with higher reported malaria incidence?', a: 'Ecological', why: 'County-level exposure and outcome from aggregate data. Good for hypotheses, but beware the ecological fallacy and differences in reporting.' },
+            { q: 'Forty people fell ill after a funeral feast in Bungoma and many dishes were served. Which food caused it?', a: 'Case-control', why: 'Outbreak with several possible exposures. If the guest list is complete, a retrospective cohort is also excellent (attack rates by dish). Case-control is the usual choice when the population is ill-defined.' },
+            { q: 'Does household cooking with charcoal or kerosene increase the incidence of childhood pneumonia in Nairobi informal settlements over five years?', a: 'Cohort', why: 'Common exposure that can\'t ethically be assigned. Following children forward establishes temporality and incidence (e.g. within an HDSS).' },
+            { q: 'Does giving schoolchildren a daily nutritious meal improve attendance? The county can choose which schools start first.', a: 'RCT', why: 'The intervention is assignable, so randomise schools (cluster RCT), or use a stepped-wedge design if every school must eventually receive it.' }
+        ];
+        let dScore = 0;
+        $('dTotal').textContent = CASES.length;
+        $('detective').innerHTML = CASES.map((c, i) => `
+            <div class="case bg-white p-5 rounded-xl border border-slate-200 shadow-sm" data-i="${i}">
+                <p class="font-semibold text-slate-900 mb-3">${i + 1}. ${c.q}</p>
+                <div class="flex flex-wrap gap-2">${DESIGNS.map(d => `<button data-d="${d}" class="px-3 py-1.5 text-sm rounded-lg border border-slate-200 hover:bg-slate-50">${d}</button>`).join('')}</div>
+                <div class="fb hidden mt-3 p-3 rounded-lg text-sm border"></div>
+            </div>`).join('');
+        document.querySelectorAll('.case').forEach(card => card.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+            const c = CASES[+card.dataset.i], ok = btn.dataset.d === c.a;
+            card.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.add('opacity-60', 'cursor-not-allowed'); });
+            if (ok) $('dScore').textContent = ++dScore;
+            card.classList.add(ok ? 'border-emerald-400' : 'border-rose-400');
+            const fb = card.querySelector('.fb');
+            fb.classList.remove('hidden');
+            fb.classList.add(...(ok ? ['bg-emerald-50', 'border-emerald-200', 'text-emerald-800'] : ['bg-rose-50', 'border-rose-200', 'text-rose-800']));
+            fb.innerHTML = `<strong>${ok ? '✅ Correct.' : `❌ Best answer: ${c.a}.`}</strong> ${c.why}`;
+        })));
+
+        // ---------- Part 2 ----------
+        const ids = ['e', 'p0', 'rr', 'k'];
+        const fmt = x => Math.round(x).toLocaleString();
+        const orOf = (p0, rr) => { const p1 = Math.min(p0 * rr, 0.99); return (p1 / (1 - p1)) / (p0 / (1 - p0)); };
+        let chart;
+        const table = (a, b, c, d, colA, colB) => `
+            <table class="w-full text-sm text-center">
+                <thead class="text-xs text-slate-500"><tr><th></th><th>${colA}</th><th>${colB}</th><th>Total</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="text-left font-semibold py-1">Exposed</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="text-slate-400">${fmt(a + b)}</td></tr>
+                    <tr><td class="text-left font-semibold py-1">Unexposed</td><td>${fmt(c)}</td><td>${fmt(d)}</td><td class="text-slate-400">${fmt(c + d)}</td></tr>
+                    <tr><td class="text-left text-slate-400 py-1">Total</td><td class="text-slate-400">${fmt(a + c)}</td><td class="text-slate-400">${fmt(b + d)}</td><td></td></tr>
+                </tbody>
+            </table>`;
+
+        function run() {
+            const v = Object.fromEntries(ids.map(id => [id, +$(id).value]));
+            ids.forEach(id => $(id + 'Val').textContent = v[id]);
+            const N = 1e5, e = v.e / 100, p0 = v.p0 / 100;
+            const p1 = Math.min(p0 * v.rr, 0.99);
+            $('capNote').classList.toggle('hidden', p0 * v.rr <= 0.99);
+
+            // cohort = whole source population
+            const a = N * e * p1, b = N * e - a, c = N * (1 - e) * p0, d = N * (1 - e) - c;
+            const rr = (a / (a + b)) / (c / (c + d)), or = (a * d) / (b * c);
+            $('cohortTable').innerHTML = table(a, b, c, d, 'Disease +', 'Disease −');
+            $('cohortMeasures').innerHTML = `
+                <div class="flex justify-between"><span>Risk exposed / unexposed</span><strong>${(p1 * 100).toFixed(1)}% / ${(p0 * 100).toFixed(1)}%</strong></div>
+                <div class="flex justify-between"><span>Risk ratio</span><strong>${rr.toFixed(2)}</strong></div>
+                <div class="flex justify-between"><span>Odds ratio</span><strong>${or.toFixed(2)}</strong></div>`;
+
+            // case-control: all cases, k controls per case sampled from non-cases (independent of exposure)
+            const cases = a + c, ctrls = v.k * cases;
+            const ca = a, cc = c, cb = ctrls * b / (b + d), cd = ctrls * d / (b + d);
+            const ccOr = (ca * cd) / (cb * cc), fakeRisk = ca / (ca + cb);
+            $('ccTable').innerHTML = table(ca, cb, cc, cd, 'Cases', 'Controls');
+            $('ccMeasures').innerHTML = `
+                <div class="flex justify-between"><span>Odds ratio</span><strong>${ccOr.toFixed(2)}</strong></div>
+                <div class="flex justify-between text-rose-600"><span>"Risk" in exposed (invalid)</span><strong>${(fakeRisk * 100).toFixed(1)}%</strong></div>
+                <div class="text-xs text-slate-500">That "risk" depends on how many controls you chose, not on the population. Change the controls-per-case slider and watch it move while the OR stays fixed.</div>`;
+
+            const gap = (or / rr - 1) * 100;
+            $('note').textContent = gap < 10
+                ? `The disease is rare enough (${(p0 * 100).toFixed(1)}% baseline) that the OR (${or.toFixed(2)}) is within ${gap.toFixed(0)}% of the RR (${rr.toFixed(2)}). The case-control OR equals the population OR, so here it is a good estimate of the RR.`
+                : `With a ${(p0 * 100).toFixed(1)}% baseline risk the OR (${or.toFixed(2)}) overstates the RR (${rr.toFixed(2)}) by ${gap.toFixed(0)}%. The case-control study still estimates the population OR correctly, but reading it as a risk ratio would exaggerate the effect. For common outcomes in cohorts or cross-sectional studies, report RRs or prevalence ratios.`;
+
+            // chart: OR across baseline risks for the current RR
+            const xs = [], ys = [];
+            for (let x = 0.1; x <= 40; x += 0.5) { if (x / 100 * v.rr > 0.99) break; xs.push(+x.toFixed(1)); ys.push(+orOf(x / 100, v.rr).toFixed(3)); }
+            const nearest = xs.reduce((best, x, i) => Math.abs(x - v.p0) < Math.abs(xs[best] - v.p0) ? i : best, 0);
+            const data = { labels: xs, datasets: [
+                { label: 'Odds ratio', data: ys, borderColor: '#f43f5e', pointRadius: 0, borderWidth: 2 },
+                { label: 'True risk ratio', data: xs.map(() => v.rr), borderColor: '#0ea5e9', borderDash: [6, 4], pointRadius: 0, borderWidth: 2 },
+                { label: 'Current setting', data: xs.map((x, i) => i === nearest ? +or.toFixed(3) : null), borderColor: '#0f172a', backgroundColor: '#0f172a', pointRadius: 6, showLine: false }
+            ] };
+            if (chart) { chart.data = data; chart.update('none'); return; }
+            chart = new Chart($('orChart'), { type: 'line', data, options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: { x: { title: { display: true, text: 'Risk in unexposed (%)' }, ticks: { maxTicksLimit: 9 } }, y: { title: { display: true, text: 'Ratio' } } } } });
+        }
+        ids.forEach(id => $(id).addEventListener('input', run));
+        run();
+    </script>
+</body>
+</html>

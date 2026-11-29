@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5 Study Guide: Overview of Study Designs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 5 • Enhanced Study Guide</div>
+                <h1>Overview of Epidemiological Study Designs</h1>
+                <p>Matching the design to the question: control, realism and feasibility</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week5_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Classify studies as experimental or observational, descriptive or analytic, and individual- or group-level.</li>
+                    <li>Describe the structure, measures, strengths and weaknesses of RCTs, cohort, case-control, cross-sectional and ecological studies.</li>
+                    <li>Explain which margins of the 2×2 table each design fixes, and therefore which measures each design can estimate.</li>
+                    <li>Explain when the odds ratio from a case-control study approximates the risk ratio.</li>
+                    <li>Choose a defensible design for a public health question, weighing control, realism and feasibility.</li>
+                    <li>Recognise hybrid and quasi-experimental designs used with routine and "big" data.</li>
+                    <li>Identify threats to validity common to all designs: bias, confounding and random error.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>Why Study Designs Matter</h2>
+            <p>Study design is the backbone of valid epidemiologic inference. It decides <strong>what conclusions we can draw</strong> and <strong>how confident we can be</strong>. No amount of statistical sophistication can rescue a study whose design can't answer its question.</p>
+            <div class="grid three">
+                <div class="card"><h4 style="color:var(--sky)">Control</h4><p>Minimising bias and confounding: randomisation, blinding, standardised measurement.</p></div>
+                <div class="card"><h4 style="color:var(--emerald)">Realism</h4><p>Generalisability to real-world populations, settings and conditions of use.</p></div>
+                <div class="card"><h4 style="color:var(--amber)">Feasibility</h4><p>Ethics, cost, time, sample size and available data.</p></div>
+            </div>
+            <p>Every design trades these off. A tightly controlled trial in highly selected volunteers may have excellent internal validity but poor external validity. A national survey is realistic but can't establish temporal order. Epidemiology is a <strong>science of trade-offs</strong>.</p>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>Classifying Designs</h2>
+            <p>Three questions place almost any study in the taxonomy:</p>
+            <table>
+                <thead><tr><th style="width:34%">Question</th><th>If yes</th><th>If no</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>1. Did the investigator assign the exposure?</strong></td><td><strong>Experimental</strong> (trial). Randomised → RCT; not randomised → non-randomised or quasi-experimental trial.</td><td><strong>Observational</strong>: exposure happens naturally or by choice.</td></tr>
+                    <tr><td><strong>2. Is there a comparison group?</strong></td><td><strong>Analytic</strong>: tests a hypothesis about exposure and outcome.</td><td><strong>Descriptive</strong>: case reports, case series, descriptive surveys. Generates hypotheses.</td></tr>
+                    <tr><td><strong>3. What is the unit of analysis?</strong></td><td><strong>Individuals</strong>: cohort, case-control, cross-sectional, RCT.</td><td><strong>Groups</strong>: ecological studies (counties, countries, time periods).</td></tr>
+                </tbody>
+            </table>
+            <p>For analytic observational studies, a fourth question decides the type: <strong>where does sampling start?</strong> With exposure (cohort), with outcome (case-control), or with neither, taking everyone at one time (cross-sectional).</p>
+
+            <h3>The control-to-reality spectrum</h3>
+            <table>
+                <thead><tr><th>Design</th><th>Direction</th><th>Main measure</th><th>Position</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Randomised controlled trial</strong></td><td>Forward (assigned exposure)</td><td>Risk ratio, risk difference, rate ratio</td><td>Maximum control</td></tr>
+                    <tr><td><strong>Cohort</strong></td><td>Forward from exposure</td><td>Incidence, RR, rate ratio</td><td>↓</td></tr>
+                    <tr><td><strong>Case-control</strong></td><td>Backward from outcome</td><td>Odds ratio</td><td>↓</td></tr>
+                    <tr><td><strong>Cross-sectional</strong></td><td>Single point in time</td><td>Prevalence, prevalence ratio or prevalence OR</td><td>↓</td></tr>
+                    <tr><td><strong>Ecological</strong></td><td>Group-level, any timing</td><td>Correlation, group rates</td><td>Maximum realism, weakest causal inference</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>Experimental Studies: Randomised Controlled Trials</h2>
+            <table>
+                <thead><tr><th style="width:24%">Feature</th><th>What it does</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Assignment</strong></td><td>The investigator assigns the intervention. This is possible only under <em>equipoise</em>: genuine uncertainty about which arm is better.</td></tr>
+                    <tr><td><strong>Randomisation</strong></td><td>Balances <em>known and unknown</em> confounders on average, so differences in outcome can be attributed to the intervention.</td></tr>
+                    <tr><td><strong>Allocation concealment</strong></td><td>Hides the next assignment from recruiters (e.g. central or web randomisation, sealed opaque envelopes). Without it, randomisation can be subverted.</td></tr>
+                    <tr><td><strong>Blinding (masking)</strong></td><td>Participants, providers or outcome assessors don't know the allocation. Reduces performance and detection bias.</td></tr>
+                    <tr><td><strong>Analysis</strong></td><td><em>Intention-to-treat</em> (analyse as randomised) preserves the benefit of randomisation and estimates the effect of <em>offering</em> the intervention. <em>Per-protocol</em> analysis estimates the effect of receiving it, but can reintroduce confounding.</td></tr>
+                    <tr><td><strong>Reporting</strong></td><td>CONSORT guidelines; trial registration before enrolment.</td></tr>
+                </tbody>
+            </table>
+            <div class="grid">
+                <div class="card"><h4>Variants</h4><ul><li><strong>Individual RCT:</strong> people randomised.</li><li><strong>Cluster RCT:</strong> villages, schools or facilities randomised. Used when the intervention acts on groups or contamination is likely. Needs a larger sample (design effect).</li><li><strong>Stepped-wedge:</strong> all clusters eventually receive the intervention, in random order. Useful for rollouts.</li><li><strong>Factorial, crossover, non-inferiority</strong> trials.</li></ul></div>
+                <div class="card"><h4>Limitations</h4><ul><li>Costly and slow; impractical for rare or long-delayed outcomes</li><li>Unethical for harmful exposures (we can't randomise smoking)</li><li>Selected participants and ideal conditions limit generalisability (<em>efficacy</em> vs. <em>effectiveness</em>)</li><li>Loss to follow-up and non-adherence</li></ul></div>
+            </div>
+            <div class="callout emerald">
+                <span class="label">Kenyan examples</span>
+                <p><strong>RTS,S/AS01 malaria vaccine</strong>: a phase 3 trial across seven African countries, including Kenyan sites, found that four doses gave young children roughly one-third protection against clinical malaria over about four years of follow-up. This informed WHO's 2021 recommendation. <strong>Insecticide-treated nets in Asembo, western Kenya</strong>: a large <em>cluster</em>-randomised trial in the 1990s found reduced child mortality, which helped make ITNs global policy. <strong>Kisumu circumcision trial</strong> (2007): about 53% reduction in HIV acquisition (Week 2).</p>
+            </div>
+            <p>Calling RCTs the "gold standard" for causal inference is fair for <em>internal validity</em>. A small, biased or unrepresentative trial can still be outweighed by well-designed observational evidence, and many important questions can only be studied observationally.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Cohort Studies</h2>
+            <p>Start with people <strong>free of the outcome</strong>, classify them by <strong>exposure</strong>, and follow them forward to measure <strong>incidence</strong>.</p>
+            <div class="grid">
+                <div class="card"><h4>Prospective (concurrent)</h4><p>Exposure is measured now and outcomes accrue in the future. Best data quality, but slow and expensive. Example: Framingham.</p></div>
+                <div class="card"><h4>Retrospective (historical)</h4><p>Both exposure and outcome have already happened and are reconstructed from records (occupational, EHR, HDSS data). Faster and cheaper, but limited by record quality.</p></div>
+            </div>
+            <table>
+                <thead><tr><th>Strengths</th><th>Weaknesses</th></tr></thead>
+                <tbody>
+                    <tr><td>
+                        <ul><li>Clear <strong>temporality</strong>: exposure measured before the outcome</li><li>Directly estimates incidence, risk, rate, RR and risk difference</li><li>Can study <strong>many outcomes</strong> of one exposure</li><li>Efficient for <strong>rare exposures</strong> (by selecting exposed groups)</li><li>Exposure measurement is not influenced by the outcome</li></ul>
+                    </td><td>
+                        <ul><li>Inefficient for <strong>rare</strong> or long-latency <strong>outcomes</strong></li><li>Expensive and slow (prospective)</li><li><strong>Loss to follow-up</strong> causes selection bias if it is related to exposure and outcome</li><li>Exposure can change over time</li><li>Still observational: <strong>confounding</strong> remains</li></ul>
+                    </td></tr>
+                </tbody>
+            </table>
+            <p><strong>Example:</strong> a cohort within the Nairobi Urban Health and Demographic Surveillance System (Korogocho and Viwandani) could follow children with different household air-pollution exposure (cooking fuel, proximity to roads or dumpsites) and compare asthma incidence. HDSS platforms, including Kilifi, Siaya/Karemo and Nairobi, are ready-made dynamic cohorts for Kenyan research.</p>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Case-Control Studies</h2>
+            <p>Start with people who <strong>have</strong> the outcome (cases) and a sample of people who <strong>don't</strong> (controls), from the <em>same source population</em>, and compare their <strong>past exposures</strong>.</p>
+            <table>
+                <thead><tr><th style="width:26%">Principle</th><th>Guidance</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Case definition</strong></td><td>Clear, consistent criteria. Prefer <em>incident</em> (new) cases to prevalent ones, to avoid confusing causes of disease with causes of survival.</td></tr>
+                    <tr><td><strong>Control selection</strong></td><td>Controls should represent the <strong>exposure distribution of the population that produced the cases</strong> (the study base). Ask: "If this control had developed the disease, would they have become a case in my study?" Options include population, neighbourhood, hospital and friend controls.</td></tr>
+                    <tr><td><strong>Matching</strong></td><td>Matching controls to cases on strong confounders (age, sex, area) improves efficiency, but the analysis must account for it (e.g. conditional logistic regression). Never match on the exposure of interest or its consequences.</td></tr>
+                    <tr><td><strong>Exposure measurement</strong></td><td>Use the same methods for cases and controls. Recall bias (cases search their memory harder) is a classic threat, so use records or biomarkers where possible.</td></tr>
+                </tbody>
+            </table>
+            <div class="grid">
+                <div class="card"><h4>Strengths</h4><ul><li>Efficient for <strong>rare diseases</strong> and long latency</li><li>Quick and cheap; few participants needed</li><li>Can study <strong>many exposures</strong> for one outcome</li><li>Ideal for outbreak investigation (Week 11)</li></ul></div>
+                <div class="card"><h4>Weaknesses</h4><ul><li>Can't directly estimate incidence or risk</li><li>Selection bias from poor control choice</li><li>Recall and information bias</li><li>Temporality can be unclear</li><li>Inefficient for rare exposures</li></ul></div>
+            </div>
+            <p><strong>Example:</strong> to study why some women die in childbirth, compare antenatal-care attendance among maternal deaths (cases) with surviving mothers who delivered in the same facilities or communities (controls). Maternal death is rare, so a cohort would need an enormous sample.</p>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>What Each Design Can Estimate: the 2×2 Table</h2>
+            <table>
+                <thead><tr><th></th><th>Disease +</th><th>Disease −</th><th>Total</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Exposed</strong></td><td>a</td><td>b</td><td>a + b</td></tr>
+                    <tr><td><strong>Unexposed</strong></td><td>c</td><td>d</td><td>c + d</td></tr>
+                    <tr><td><strong>Total</strong></td><td>a + c</td><td>b + d</td><td>N</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead><tr><th style="width:18%">Design</th><th>What the investigator fixes</th><th>Valid measures</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Cohort / RCT</strong></td><td>Row totals (numbers exposed and unexposed)</td><td>Risks a/(a+b) and c/(c+d), so <strong>RR</strong>, risk difference and OR</td></tr>
+                    <tr><td><strong>Case-control</strong></td><td>Column totals (numbers of cases and controls)</td><td>Only the <strong>OR</strong> = ad/bc. Risks are meaningless because the investigator chose the case-to-control ratio.</td></tr>
+                    <tr><td><strong>Cross-sectional</strong></td><td>Only N (the total sample)</td><td>Prevalence, prevalence ratio, prevalence OR</td></tr>
+                </tbody>
+            </table>
+            <div class="callout sky">
+                <span class="label">When does the odds ratio approximate the risk ratio?</span>
+                <p>The OR is symmetric. The exposure odds ratio among cases vs. controls equals the disease odds ratio among exposed vs. unexposed, which is why a case-control study can estimate it. It approximates the RR when:</p>
+                <ul>
+                    <li><strong>The disease is rare</strong> (below about 10%) in the source population (the "rare disease assumption"). With RR = 2: baseline risk 1% gives OR = 2.02; baseline 10% gives OR = 2.25; baseline 30% gives OR = 3.5.</li>
+                    <li><strong>Or controls are sampled by incidence density</strong> (from people at risk at the time each case occurs). Then the OR estimates the <em>rate ratio</em> without any rare-disease assumption.</li>
+                </ul>
+                <p>When the outcome is common, reporting an OR as if it were an RR <strong>exaggerates</strong> the association. Explore this in the <strong>Design Lab</strong>.</p>
+            </div>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Cross-Sectional and Ecological Studies</h2>
+            <h3>Cross-sectional studies</h3>
+            <p>Measure exposure and outcome at the <strong>same point in time</strong> in a sample of a defined population. National examples include the KDHS, KENPHIA and the Kenya STEPS survey of NCD risk factors (e.g. hypertension prevalence).</p>
+            <div class="grid">
+                <div class="card"><h4>Strengths</h4><ul><li>Quick and affordable</li><li>Estimates <strong>prevalence</strong> and burden for planning</li><li>Representative if properly sampled</li><li>Repeated rounds (serial cross-sections) track trends</li></ul></div>
+                <div class="card"><h4>Weaknesses</h4><ul><li><strong>Temporality</strong> unclear: reverse causation (does depression reduce physical activity, or vice versa?)</li><li>Captures prevalent cases, biased toward long-duration disease (Neyman bias)</li><li>Not suited to rare or short-lived conditions</li></ul></div>
+            </div>
+            <h3>Ecological studies</h3>
+            <p>The unit of analysis is a <strong>group</strong> (county, country, year), using aggregate data such as DHIS2, KDHS summaries, the census and county reports.</p>
+            <ul>
+                <li><strong>Strengths:</strong> cheap and fast with existing data; good for generating hypotheses; the right design for group-level exposures (policies, taxes, climate).</li>
+                <li><strong>Ecological fallacy:</strong> associations between groups need not hold for individuals (Farr's elevation data, Week 2).</li>
+                <li><strong>Artefacts:</strong> counties with higher TB rates may simply have better case-finding and reporting. Confounding by area-level factors is hard to control.</li>
+            </ul>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>Beyond the Big Five: Hybrid and Quasi-Experimental Designs</h2>
+            <p>Data scientists increasingly work with these designs, especially with routine data, EHRs and policy evaluations:</p>
+            <table>
+                <thead><tr><th style="width:24%">Design</th><th>Idea</th><th style="width:30%">Use when…</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Nested case-control</strong></td><td>Cases and sampled controls drawn from within an existing cohort</td><td>Expensive measurements (e.g. stored blood) can't be done on the whole cohort</td></tr>
+                    <tr><td><strong>Case-cohort</strong></td><td>All cases plus a random subcohort, which serves as the comparison for several outcomes</td><td>Several outcomes share one comparison group</td></tr>
+                    <tr><td><strong>Case-crossover</strong></td><td>Each case is its own control, comparing exposure just before the event with earlier periods</td><td>Transient exposures with acute effects (air pollution spikes and asthma attacks)</td></tr>
+                    <tr><td><strong>Interrupted time series</strong></td><td>Compares trends before and after an intervention at a known time</td><td>Evaluating policies (e.g. user-fee removal) with routine monthly data</td></tr>
+                    <tr><td><strong>Difference-in-differences</strong></td><td>Compares the change over time in an intervention group with the change in a comparison group</td><td>Staggered county rollouts of a programme</td></tr>
+                    <tr><td><strong>Regression discontinuity</strong></td><td>Compares people just above and below an eligibility threshold</td><td>Programmes assigned by a cut-off (age, score, income)</td></tr>
+                    <tr><td><strong>Target trial emulation</strong></td><td>Specify the ideal RCT, then emulate it with observational data (eligibility, time zero, strategies, follow-up)</td><td>Causal questions using EHR or registry data where a trial isn't feasible</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Choosing the Right Design</h2>
+            <table>
+                <thead><tr><th>Question</th><th>Best design</th><th>Why</th></tr></thead>
+                <tbody>
+                    <tr><td>Does it work?</td><td><strong>RCT</strong> (or quasi-experiment)</td><td>Assignment controls confounding, which establishes causality</td></tr>
+                    <tr><td>What causes it?</td><td><strong>Cohort</strong> or <strong>case-control</strong></td><td>Establishes the exposure–outcome sequence with a comparison group</td></tr>
+                    <tr><td>How common is it?</td><td><strong>Cross-sectional</strong></td><td>Estimates prevalence</td></tr>
+                    <tr><td>Are there patterns between places or over time?</td><td><strong>Ecological</strong></td><td>Generates hypotheses cheaply</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead><tr><th>If your situation is…</th><th>Prefer</th></tr></thead>
+                <tbody>
+                    <tr><td>Rare outcome (e.g. a childhood cancer, maternal death)</td><td>Case-control</td></tr>
+                    <tr><td>Rare exposure (e.g. an industrial chemical)</td><td>Cohort of exposed workers vs. comparison group</td></tr>
+                    <tr><td>Several outcomes of one exposure</td><td>Cohort</td></tr>
+                    <tr><td>Several possible exposures for one outcome (e.g. an outbreak)</td><td>Case-control</td></tr>
+                    <tr><td>Exposure is harmful or can't be assigned</td><td>Observational (cohort or case-control)</td></tr>
+                    <tr><td>Group-level exposure (policy, tax, climate)</td><td>Ecological or quasi-experimental (ITS, DiD)</td></tr>
+                    <tr><td>Need answers quickly with little money</td><td>Cross-sectional or case-control, or existing data</td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout amber">
+                <span class="label">Reflection prompt, with a model answer</span>
+                <p><em>Which design would best study the link between smartphone use and mental health among Kenyan students, and why?</em></p>
+                <ul>
+                    <li><strong>Cross-sectional survey</strong>: quick and cheap and estimates prevalence, but can't tell whether heavy use causes distress or distressed students use phones more (<em>reverse causation</em>).</li>
+                    <li><strong>Prospective cohort</strong> (follow first-year students, measuring use objectively with screen-time logs and mental health with validated scales at several points): establishes <em>temporality</em> and can adjust for confounders (sleep, family, academic stress). <strong>The strongest feasible observational design.</strong></li>
+                    <li><strong>RCT</strong> of a <em>reduction</em> intervention (e.g. a structured screen-time limit vs. usual use): ethical, because reducing use isn't harmful. Answers "does cutting use help?", though blinding and adherence are hard.</li>
+                    <li><strong>Case-control</strong>: possible (students with diagnosed depression vs. controls) but suffers from recall bias in self-reported past use. Less suitable for a common outcome.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>Common Errors Across Designs</h2>
+            <table>
+                <thead><tr><th style="width:20%">Error</th><th>Definition</th><th style="width:36%">Examples and remedies</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Selection bias</strong></td><td>Systematic error from how participants are selected or retained</td><td>Hospital controls; loss to follow-up related to exposure and outcome; volunteers. Remedy: a well-defined study base, high follow-up.</td></tr>
+                    <tr><td><strong>Information bias</strong></td><td>Systematic error in measuring exposure or outcome</td><td>Recall bias; interviewer bias; misclassification. Remedy: standardised, blinded, validated measurement.</td></tr>
+                    <tr><td><strong>Confounding</strong></td><td>A third factor associated with exposure and a cause of the outcome distorts the association</td><td>Age in county comparisons; smoking in alcohol–lung cancer studies. Remedy: randomisation, restriction, matching, stratification, multivariable models (Week 7).</td></tr>
+                    <tr><td><strong>Random error</strong></td><td>Chance variation, especially with small samples</td><td>Wide confidence intervals. Remedy: adequate sample size (Week 8).</td></tr>
+                    <tr><td><strong>Wrong denominator</strong></td><td>Population at risk misdefined</td><td>Counting prostate cancer in women (Week 4).</td></tr>
+                </tbody>
+            </table>
+            <p>Bias and confounding are <strong>systematic</strong>: a bigger sample doesn't fix them (recall the big data paradox, Week 1). Random error <strong>does</strong> shrink with a larger sample.</p>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Key Takeaways</h2>
+            <ol>
+                <li>There is no perfect design, only the right one for the question.</li>
+                <li>Strong designs maximise validity and minimise bias. Epidemiology is a science of trade-offs between control, realism and feasibility.</li>
+                <li>The design fixes the margins of the 2×2 table, and therefore which measures are valid. Case-control studies give ORs, not risks.</li>
+                <li>The OR approximates the RR only for rare outcomes, or with density-sampled controls.</li>
+                <li>Hybrid and quasi-experimental designs, and target-trial emulation, extend causal inference to routine and big data.</li>
+            </ol>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Key Terms</h2>
+            <dl>
+                <dt>Equipoise</dt><dd>Genuine uncertainty about which arm of a trial is better. An ethical prerequisite for randomising.</dd>
+                <dt>Allocation concealment</dt><dd>Keeping the upcoming assignment hidden from those enrolling participants.</dd>
+                <dt>Intention-to-treat</dt><dd>Analysing participants in the groups to which they were randomised, regardless of adherence.</dd>
+                <dt>Cluster randomisation</dt><dd>Randomising groups rather than individuals.</dd>
+                <dt>Prospective / retrospective cohort</dt><dd>Outcomes occur after / before the study begins. Both follow exposure → outcome.</dd>
+                <dt>Study base</dt><dd>The population and person-time that gave rise to the cases. Controls should represent it.</dd>
+                <dt>Matching</dt><dd>Selecting controls similar to cases on chosen confounders.</dd>
+                <dt>Rare disease assumption</dt><dd>OR ≈ RR when the outcome is rare in the source population.</dd>
+                <dt>Incidence density sampling</dt><dd>Selecting controls from people at risk at the time each case occurs. The OR then estimates the rate ratio.</dd>
+                <dt>Ecological fallacy</dt><dd>Inferring individual-level relationships from group-level data.</dd>
+                <dt>Target trial emulation</dt><dd>Designing an observational analysis to mimic a specified hypothetical RCT.</dd>
+            </dl>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>For each question, choose a design and justify it: (a) prevalence of hypertension among matatu drivers in Nairobi; (b) whether a new TB vaccine prevents disease; (c) risk factors for a rare childhood leukaemia; (d) whether a county's removal of maternity fees reduced home deliveries.</li>
+                <li>In a case-control study, 60 of 200 cases and 30 of 200 controls were exposed. Compute the OR. Why can't you compute the risk of disease among the exposed?</li>
+                <li>A prospective cohort loses 30% of participants, mostly heavy drinkers who developed liver disease. In which direction might this bias the RR for alcohol and liver disease?</li>
+                <li>Explain why the OR overstates the RR when the outcome is common. What would you report instead from a cohort or cross-sectional study?</li>
+                <li>Design a target-trial emulation, using KHIS or hospital records, for the question "Does starting ART on the day of diagnosis improve retention in care?". Specify eligibility, treatment strategies, time zero and outcome.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 6: Measures of Association</span>
+                <p>We'll calculate and interpret RR, OR, risk difference, attributable fractions and their confidence intervals. Practise filling in 2×2 tables for each design from this week.</p>
+            </div>
+        </section>
+
+        <!-- 14 -->
+        <section>
+            <h2><span class="num">14.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapters on the overview of study designs, experimental, cohort and case-control studies.</li>
+                <li>Celentano DD, Szklo M. <em>Gordis Epidemiology</em>. 6th ed. Elsevier; 2018. Chapters on randomised trials, cohort and case-control studies.</li>
+            </ul>
+            <h3>Key papers</h3>
+            <ul class="refs">
+                <li>RTS,S Clinical Trials Partnership. Efficacy and safety of RTS,S/AS01 malaria vaccine with or without a booster dose in infants and children in Africa: final results of a phase 3, individually randomised, controlled trial. <em>Lancet</em>. 2015;386(9988):31–45.</li>
+                <li>Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. <em>Am J Epidemiol</em>. 2016;183(8):758–764.</li>
+                <li>Schulz KF, Grimes DA. Case-control studies: research in reverse. <em>Lancet</em>. 2002;359(9304):431–434.</li>
+                <li>Grimes DA, Schulz KF. Cohort studies: marching towards outcomes. <em>Lancet</em>. 2002;359(9303):341–345.</li>
+                <li>Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. <em>BMJ</em>. 2010;340:c332.</li>
+                <li>von Elm E, Altman DG, Egger M, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement. <em>Lancet</em>. 2007;370(9596):1453–1457.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>Rothman KJ, Greenland S, Lash TL. <em>Modern Epidemiology</em>. 3rd ed. Lippincott Williams &amp; Wilkins; 2008. Chapters 6–8 (types of studies; cohort; case-control).</li>
+                <li>Hernán MA, Robins JM. <em>Causal Inference: What If</em>. Boca Raton: Chapman &amp; Hall/CRC; 2020.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>
