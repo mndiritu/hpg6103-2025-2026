@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confounding Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } input[type=range] { accent-color: #0284c7; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                Confounding Lab
+            </h1>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white transition-colors shrink-0">← Back to Course</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-6 space-y-10">
+
+        <!-- PART 1 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">1</span> Stratified Analysis &amp; Mantel-Haenszel</h2>
+                <p class="text-sm text-slate-500 mt-1">Enter cases and totals for exposed and unexposed people in two strata of a potential confounder. Compare crude, stratum-specific and Mantel-Haenszel estimates.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-3">Preset</h3>
+                        <div id="presets" class="grid grid-cols-1 gap-2"></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4" id="strataInputs"></div>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="text-xs text-slate-500 uppercase"><tr><th class="text-left py-2"></th><th class="text-right">Risk exp.</th><th class="text-right">Risk unexp.</th><th class="text-right">% exposed</th><th class="text-right">RR</th><th class="text-right">OR</th></tr></thead>
+                            <tbody id="strataTable" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Crude RR</div><div id="crudeRR" class="text-2xl font-bold text-slate-900 mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-sky-200 shadow-sm"><div class="text-xs font-semibold text-sky-600 uppercase">MH RR (95% CI)</div><div id="mhRR" class="text-2xl font-bold text-sky-600 mt-1"></div><div id="mhRRci" class="text-xs text-slate-500"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">MH OR (95% CI)</div><div id="mhOR" class="text-2xl font-bold text-slate-900 mt-1"></div><div id="mhORci" class="text-xs text-slate-500"></div></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="note1"></span>
+                    </div>
+                    <p class="text-xs text-slate-400">CIs: Greenland-Robins (MH RR) and Robins-Breslow-Greenland (MH OR). Homogeneity: Woolf test on log RRs. Verified against R (epiR, mantelhaen.test).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">2</span> Propensity Scores &amp; IPTW Simulator</h2>
+                <p class="text-sm text-slate-500 mt-1">Simulated cohort of 5,000. Age raises both the chance of exposure and the risk of the outcome. A propensity score model is fitted and inverse-probability weights are applied.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <label class="block text-sm">Confounding strength (age → exposure): <strong id="gVal"></strong>
+                        <input id="g" type="range" min="0" max="2.5" step="0.1" value="0.5" class="w-full">
+                    </label>
+                    <label class="block text-sm">True causal RR: <strong id="tVal"></strong>
+                        <input id="t" type="range" min="0.5" max="3" step="0.1" value="1" class="w-full">
+                    </label>
+                    <label class="block text-sm">Truncate weights at percentile: <strong id="trVal"></strong>
+                        <input id="tr" type="range" min="90" max="100" step="1" value="100" class="w-full">
+                    </label>
+                    <button id="resim" class="w-full bg-slate-800 text-white py-2 rounded-lg hover:bg-slate-700 text-sm font-medium">New random sample</button>
+                    <p class="text-xs text-slate-500">Age (18–80) multiplies outcome risk 1.8-fold per decade. Exposure log-odds rise by the confounding strength per decade of age.</p>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">True RR</div><div id="trueRR" class="text-2xl font-bold text-slate-900 mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-sm"><div class="text-xs font-semibold text-rose-500 uppercase">Crude RR</div><div id="crudeSim" class="text-2xl font-bold text-rose-600 mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm"><div class="text-xs font-semibold text-emerald-600 uppercase">IPTW RR</div><div id="iptwSim" class="text-2xl font-bold text-emerald-600 mt-1"></div></div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-400 uppercase">Age SMD</div><div id="smd" class="text-lg font-bold text-slate-900 mt-1"></div><div id="maxw" class="text-xs text-slate-500"></div></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-1">Propensity score distributions (overlap)</h3>
+                        <div class="relative h-56 w-full"><canvas id="psChart"></canvas></div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-200">
+                        <strong>Interpreter's Note:</strong> <span id="note2"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 3 -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2"><span class="bg-sky-100 text-sky-600 px-2 rounded">3</span> E-value &amp; Bias Factor</h2>
+                <p class="text-sm text-slate-500 mt-1">How strong would an unmeasured confounder need to be to explain away your result?</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="text-sm">Observed estimate<input id="est" type="number" step="0.01" value="2.5" class="mt-1 w-full border border-slate-300 rounded p-2"></label>
+                        <label class="text-sm">CI limit closest to 1<input id="lim" type="number" step="0.01" value="1.8" class="mt-1 w-full border border-slate-300 rounded p-2"></label>
+                    </div>
+                    <label class="block text-sm">Measure
+                        <select id="meas" class="mt-1 w-full border border-slate-300 rounded p-2 text-sm">
+                            <option value="rr">Risk ratio (or OR/HR with rare outcome)</option>
+                            <option value="common">OR or HR with common outcome (&gt; 15%): RR ≈ √OR</option>
+                        </select>
+                    </label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><div class="text-xs font-semibold text-slate-400 uppercase">E-value (estimate)</div><div id="ev" class="text-3xl font-bold text-sky-600 mt-1"></div></div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><div class="text-xs font-semibold text-slate-400 uppercase">E-value (CI limit)</div><div id="evl" class="text-3xl font-bold text-slate-900 mt-1"></div></div>
+                    </div>
+                    <p id="evNote" class="text-sm text-slate-600"></p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-800">A specific unmeasured confounder</h3>
+                    <label class="block text-sm">RR between confounder and exposure (RR<sub>EU</sub>): <strong id="euVal"></strong>
+                        <input id="eu" type="range" min="1" max="8" step="0.1" value="3" class="w-full">
+                    </label>
+                    <label class="block text-sm">RR between confounder and outcome (RR<sub>UD</sub>): <strong id="udVal"></strong>
+                        <input id="ud" type="range" min="1" max="8" step="0.1" value="2" class="w-full">
+                    </label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><div class="text-xs font-semibold text-slate-400 uppercase">Max bias factor</div><div id="bf" class="text-2xl font-bold text-slate-900 mt-1"></div></div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200"><div class="text-xs font-semibold text-slate-400 uppercase">Most-adjusted estimate</div><div id="adjEst" class="text-2xl font-bold mt-1"></div></div>
+                    </div>
+                    <p id="bfNote" class="text-sm text-slate-600"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const f2 = x => isFinite(x) ? x.toFixed(2) : '—';
+
+        // ---------- Part 1: stratified analysis ----------
+        // verified against R: epiR::epi.2by2 (RR.mh.wald) and mantelhaen.test
+        function mh(strata) {
+            let nR = 0, dR = 0, vR = 0, sR = 0, sS = 0, sPR = 0, sPSQR = 0, sQS = 0;
+            for (const [a, n1, c, n0] of strata) {
+                const b = n1 - a, d = n0 - c, N = n1 + n0, M = a + c;
+                nR += a * n0 / N; dR += c * n1 / N; vR += (n1 * n0 * M - a * c * N) / (N * N);
+                const R = a * d / N, S = b * c / N, P = (a + d) / N, Q = (b + c) / N;
+                sR += R; sS += S; sPR += P * R; sPSQR += P * S + Q * R; sQS += Q * S;
+            }
+            const rr = nR / dR, seRR = Math.sqrt(vR / (nR * dR));
+            const or = sR / sS, seOR = Math.sqrt(sPR / (2 * sR * sR) + sPSQR / (2 * sR * sS) + sQS / (2 * sS * sS));
+            const ci = (e, se) => [e * Math.exp(-1.96 * se), e * Math.exp(1.96 * se)];
+            return { rr, rrCI: ci(rr, seRR), or, orCI: ci(or, seOR) };
+        }
+        // erfc approximation (Abramowitz & Stegun 7.1.26) for chi-square(1) p-values
+        function erfc(x) { const t = 1 / (1 + 0.3275911 * x); return t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-x * x); }
+
+        const PRESETS = {
+            'Confounding by age': { names: ['Under 50', '50 and over'], s: [[10, 200, 20, 800], [120, 600, 40, 400]] },
+            'Effect modification': { names: ['Women', 'Men'], s: [[10, 500, 10, 500], [80, 500, 20, 500]] },
+            'Negative confounding (crude hides effect)': { names: ['Young', 'Old'], s: [[32, 800, 4, 200], [40, 200, 80, 800]] },
+            'No confounding': { names: ['Stratum 1', 'Stratum 2'], s: [[20, 500, 10, 500], [40, 500, 20, 500]] }
+        };
+        let names = [];
+        $('presets').innerHTML = Object.keys(PRESETS).map(k => `<button data-p="${k}" class="text-left px-3 py-2 text-sm rounded-lg border border-slate-200 hover:border-sky-400 hover:bg-sky-50">${k}</button>`).join('');
+        $('presets').querySelectorAll('button').forEach(b => b.addEventListener('click', () => loadPreset(b.dataset.p)));
+
+        function loadPreset(k) {
+            const p = PRESETS[k]; names = p.names;
+            $('strataInputs').innerHTML = p.s.map((row, i) => `
+                <div>
+                    <h4 class="font-semibold text-slate-800 text-sm mb-2">${p.names[i]}</h4>
+                    <div class="grid grid-cols-3 gap-2 text-xs text-center text-slate-500 mb-1"><div></div><div>Cases</div><div>Total</div></div>
+                    <div class="grid grid-cols-3 gap-2 items-center mb-1"><div class="text-xs font-bold text-right">Exposed</div>
+                        <input data-s="${i}" data-j="0" type="number" min="0" value="${row[0]}" class="border border-slate-300 rounded p-1 text-center text-sm">
+                        <input data-s="${i}" data-j="1" type="number" min="1" value="${row[1]}" class="border border-slate-300 rounded p-1 text-center text-sm"></div>
+                    <div class="grid grid-cols-3 gap-2 items-center"><div class="text-xs font-bold text-right">Unexposed</div>
+                        <input data-s="${i}" data-j="2" type="number" min="0" value="${row[2]}" class="border border-slate-300 rounded p-1 text-center text-sm">
+                        <input data-s="${i}" data-j="3" type="number" min="1" value="${row[3]}" class="border border-slate-300 rounded p-1 text-center text-sm"></div>
+                </div>`).join('');
+            $('strataInputs').querySelectorAll('input').forEach(inp => inp.addEventListener('input', strat));
+            strat();
+        }
+
+        function strat() {
+            const s = [[0, 0, 0, 0], [0, 0, 0, 0]];
+            $('strataInputs').querySelectorAll('input').forEach(inp => s[+inp.dataset.s][+inp.dataset.j] = Math.max(0, +inp.value || 0));
+            const valid = s.every(([a, n1, c, n0]) => n1 > 0 && n0 > 0 && a <= n1 && c <= n0 && c > 0 && a > 0 && a < n1 && c < n0);
+            const crude = [s[0][0] + s[1][0], s[0][1] + s[1][1], s[0][2] + s[1][2], s[0][3] + s[1][3]];
+            const measures = ([a, n1, c, n0]) => {
+                const r1 = a / n1, r0 = c / n0;
+                return { r1, r0, pe: n1 / (n1 + n0), rr: r1 / r0, or: (a * (n0 - c)) / ((n1 - a) * c) };
+            };
+            const rows = [...s.map((x, i) => [names[i], measures(x)]), ['Crude (pooled)', measures(crude)]];
+            $('strataTable').innerHTML = rows.map(([n, m], i) => `<tr class="${i === 2 ? 'font-semibold' : ''}"><td class="py-2">${n}</td><td class="text-right">${(m.r1 * 100).toFixed(1)}%</td><td class="text-right">${(m.r0 * 100).toFixed(1)}%</td><td class="text-right">${(m.pe * 100).toFixed(0)}%</td><td class="text-right">${f2(m.rr)}</td><td class="text-right">${f2(m.or)}</td></tr>`).join('');
+            if (!valid) { ['crudeRR', 'mhRR', 'mhOR'].forEach(id => $(id).textContent = '—'); $('mhRRci').textContent = $('mhORci').textContent = ''; $('note1').textContent = 'Each cell needs at least one case and one non-case, and cases cannot exceed totals.'; return; }
+            const res = mh(s), cr = measures(crude).rr;
+            $('crudeRR').textContent = f2(cr);
+            $('mhRR').textContent = f2(res.rr); $('mhRRci').textContent = `${f2(res.rrCI[0])} – ${f2(res.rrCI[1])}`;
+            $('mhOR').textContent = f2(res.or); $('mhORci').textContent = `${f2(res.orCI[0])} – ${f2(res.orCI[1])}`;
+            // Woolf homogeneity test on log RR
+            const lr = s.map(([a, n1, c, n0]) => ({ l: Math.log((a / n1) / (c / n0)), w: 1 / (1 / a - 1 / n1 + 1 / c - 1 / n0) }));
+            const lw = lr.reduce((t, x) => t + x.w * x.l, 0) / lr.reduce((t, x) => t + x.w, 0);
+            const chi = lr.reduce((t, x) => t + x.w * (x.l - lw) ** 2, 0), p = erfc(Math.sqrt(chi / 2));
+            const change = Math.abs(cr - res.rr) / res.rr * 100;
+            const [m1, m2] = s.map(measures);
+            let note = `Stratum RRs: ${f2(m1.rr)} and ${f2(m2.rr)} (homogeneity test p = ${p < 0.001 ? '<0.001' : p.toFixed(3)}). `;
+            if (p < 0.05) note += `The stratum effects differ: this looks like <b>effect modification</b>. Report the stratum-specific RRs separately; a single MH summary would hide a real difference.`;
+            else if (change >= 10) note += `The strata agree, but the crude RR (${f2(cr)}) differs from the MH RR (${f2(res.rr)}) by ${change.toFixed(0)}%. The crude estimate is <b>confounded</b>. The exposed are ${m2.pe > m1.pe ? 'concentrated in' : 'scarcer in'} "${names[1]}", where baseline risk is ${m2.r0 > m1.r0 ? 'higher' : 'lower'}. ${(cr - 1) * (res.rr - 1) < 0 || Math.abs(cr - 1) < Math.abs(res.rr - 1) ? 'Here confounding pulled the crude estimate toward (or across) the null: <b>negative confounding</b>.' : 'Here confounding pushed the crude estimate away from the null: <b>positive confounding</b>.'}`;
+            else note += `Crude and MH estimates are similar (${change.toFixed(0)}% change), so this factor is not an important confounder here.`;
+            $('note1').innerHTML = note;
+        }
+        loadPreset('Confounding by age');
+
+        // ---------- Part 2: IPTW simulator ----------
+        function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+        let seed = 6103, psChart;
+        const expit = x => 1 / (1 + Math.exp(-x));
+        function fitLogit(x, y) {   // Newton-Raphson for logit(p) = b0 + b1 x
+            let b0 = 0, b1 = 0;
+            for (let it = 0; it < 25; it++) {
+                let g0 = 0, g1 = 0, h00 = 0, h01 = 0, h11 = 0;
+                for (let i = 0; i < x.length; i++) {
+                    const p = expit(b0 + b1 * x[i]), w = p * (1 - p), r = y[i] - p;
+                    g0 += r; g1 += r * x[i]; h00 += w; h01 += w * x[i]; h11 += w * x[i] * x[i];
+                }
+                const det = h00 * h11 - h01 * h01; if (Math.abs(det) < 1e-12) break;
+                b0 += (h11 * g0 - h01 * g1) / det; b1 += (-h01 * g0 + h00 * g1) / det;
+            }
+            return [b0, b1];
+        }
+        function sim() {
+            const g = +$('g').value, trueRR = +$('t').value, trunc = +$('tr').value;
+            $('gVal').textContent = g; $('tVal').textContent = trueRR; $('trVal').textContent = trunc === 100 ? 'none' : trunc + 'th';
+            const R = rng(seed), n = 5000, age = [], T = [], Y = [], age10 = [];
+            let sp0 = 0, sp1 = 0;
+            for (let i = 0; i < n; i++) {
+                const a = 18 + R() * 62, z = (a - 49) / 10;
+                const t = R() < expit(-0.5 + g * z) ? 1 : 0;
+                const p0 = Math.min(0.04 * Math.pow(1.8, z), 0.9), p1 = Math.min(p0 * trueRR, 0.95);
+                sp0 += p0; sp1 += p1;
+                age.push(a); age10.push(z); T.push(t); Y.push(R() < (t ? p1 : p0) ? 1 : 0);
+            }
+            const [b0, b1] = fitLogit(age10, T);
+            const ps = age10.map(z => expit(b0 + b1 * z)), pT = T.reduce((s, x) => s + x, 0) / n;
+            let w = T.map((t, i) => t ? pT / ps[i] : (1 - pT) / (1 - ps[i]));
+            if (trunc < 100) { const cap = [...w].sort((a, b) => a - b)[Math.floor(n * trunc / 100) - 1]; w = w.map(x => Math.min(x, cap)); }
+            const wr = (tt, wt) => { let num = 0, den = 0; for (let i = 0; i < n; i++) if (T[i] === tt) { num += wt[i] * Y[i]; den += wt[i]; } return num / den; };
+            const ones = new Array(n).fill(1);
+            const crude = wr(1, ones) / wr(0, ones), iptw = wr(1, w) / wr(0, w), truth = sp1 / sp0;
+            const smd = wt => {
+                const m = tt => { let s = 0, d = 0; for (let i = 0; i < n; i++) if (T[i] === tt) { s += wt[i] * age[i]; d += wt[i]; } return s / d; };
+                const v = tt => { const a = age.filter((_, i) => T[i] === tt), mu = a.reduce((s, x) => s + x, 0) / a.length; return a.reduce((s, x) => s + (x - mu) ** 2, 0) / (a.length - 1); };
+                return (m(1) - m(0)) / Math.sqrt((v(1) + v(0)) / 2);
+            };
+            $('trueRR').textContent = f2(truth); $('crudeSim').textContent = f2(crude); $('iptwSim').textContent = f2(iptw);
+            const s0 = smd(ones), s1 = smd(w), maxW = Math.max(...w);
+            $('smd').textContent = `${f2(s0)} → ${f2(s1)}`; $('maxw').textContent = `max weight ${maxW.toFixed(1)}`;
+            const minPS = Math.min(...ps), maxPS = Math.max(...ps);
+            let note = `Crude RR ${f2(crude)} vs true ${f2(truth)}: ${Math.abs(crude - truth) / truth > 0.1 ? 'confounding by age distorts the crude estimate' : 'little confounding at this setting'}. IPTW gives ${f2(iptw)} and reduces the age imbalance (SMD ${f2(s0)} → ${f2(s1)}; target < 0.1). `;
+            if (maxW > 10 || minPS < 0.02 || maxPS > 0.98) note += `⚠ Some propensity scores are near 0 or 1 (range ${minPS.toFixed(3)}–${maxPS.toFixed(3)}), giving extreme weights (max ${maxW.toFixed(1)}): a <b>positivity</b> problem. Estimates become unstable. Try truncating the weights and watch the bias/variance trade-off.`;
+            else note += `The overlap is adequate and the weights are moderate. IPTW only works because age, the only confounder, is <b>measured</b>. An unmeasured confounder would remain.`;
+            $('note2').innerHTML = note;
+            const bins = 20, h = tt => { const c = new Array(bins).fill(0); ps.forEach((p, i) => { if (T[i] === tt) c[Math.min(bins - 1, Math.floor(p * bins))]++; }); return c; };
+            const data = { labels: [...Array(bins)].map((_, i) => (i / bins).toFixed(2)), datasets: [
+                { label: 'Exposed', data: h(1), backgroundColor: 'rgba(244,63,94,.6)' },
+                { label: 'Unexposed', data: h(0), backgroundColor: 'rgba(14,165,233,.6)' }] };
+            if (psChart) { psChart.data = data; psChart.update('none'); return; }
+            psChart = new Chart($('psChart'), { type: 'bar', data, options: { responsive: true, maintainAspectRatio: false,
+                scales: { x: { stacked: false, title: { display: true, text: 'Propensity score' } }, y: { title: { display: true, text: 'People' } } } } });
+        }
+        ['g', 't', 'tr'].forEach(id => $(id).addEventListener('input', sim));
+        $('resim').addEventListener('click', () => { seed = Math.floor(Math.random() * 1e9); sim(); });
+        sim();
+
+        // ---------- Part 3: E-value ----------
+        const ev = rr => { if (!(rr > 0)) return NaN; rr = rr < 1 ? 1 / rr : rr; return rr + Math.sqrt(rr * (rr - 1)); };
+        function evalue() {
+            let est = +$('est').value, lim = +$('lim').value;
+            if ($('meas').value === 'common') { est = Math.sqrt(est); lim = Math.sqrt(lim); }
+            const crosses = (est > 1 && lim <= 1) || (est < 1 && lim >= 1);
+            $('ev').textContent = f2(ev(est)); $('evl').textContent = crosses ? '1.00' : f2(ev(lim));
+            $('evNote').textContent = `An unmeasured confounder associated with both exposure and outcome by a risk ratio of at least ${f2(ev(est))} each (above and beyond measured confounders) could explain away the estimate${$('meas').value === 'common' ? ` (after converting to RR ≈ ${f2(est)})` : ''}. Weaker confounding could not. ${crosses ? 'The CI already includes 1, so its E-value is 1.' : `To shift the CI to include 1 would need ${f2(ev(lim))}.`}`;
+            const eu = +$('eu').value, ud = +$('ud').value, B = eu * ud / (eu + ud - 1);
+            $('euVal').textContent = eu; $('udVal').textContent = ud;
+            const e0 = +$('est').value > 0 ? ($('meas').value === 'common' ? Math.sqrt(+$('est').value) : +$('est').value) : NaN;
+            const adj = e0 >= 1 ? e0 / B : e0 * B;
+            $('bf').textContent = f2(B); $('adjEst').textContent = f2(adj);
+            $('adjEst').className = `text-2xl font-bold mt-1 ${(e0 >= 1 ? adj > 1 : adj < 1) ? 'text-emerald-600' : 'text-rose-600'}`;
+            $('bfNote').textContent = (e0 >= 1 ? adj > 1 : adj < 1)
+                ? `Even this confounder could at most move the estimate to ${f2(adj)}, still on the same side of 1. It cannot fully explain the association.`
+                : `A confounder this strong could fully explain away the association (adjusted estimate ${f2(adj)}). Is such a confounder plausible in your setting?`;
+        }
+        ['est', 'lim', 'meas', 'eu', 'ud'].forEach(id => $(id).addEventListener('input', evalue));
+        evalue();
+    </script>
+</body>
+</html>

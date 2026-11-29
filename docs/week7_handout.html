@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 7 Study Guide: Advanced Confounding Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plain CSS (no Tailwind CDN) so this page also prints cleanly to the week PDF study guide -->
+    <style>
+        :root {
+            --ink: #1e293b; --muted: #475569; --faint: #94a3b8; --line: #e2e8f0; --panel: #f8fafc;
+            --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-dark: #312e81;
+            --sky: #0284c7; --sky-bg: #f0f9ff; --emerald: #059669; --emerald-bg: #ecfdf5;
+            --rose: #e11d48; --rose-bg: #fff1f2; --amber: #b45309; --amber-bg: #fffbeb;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 'Inter', system-ui, sans-serif; padding: 40px 16px; }
+        h1, h2, h3 { font-family: 'Merriweather', Georgia, serif; line-height: 1.3; color: #0f172a; }
+        article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px -10px rgba(15,23,42,.15); }
+        header.cover { background: #0f172a; color: #fff; padding: 40px 44px; }
+        .cover .kicker { color: #38bdf8; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .cover h1 { color: #fff; font-size: 30px; margin: 8px 0 6px; }
+        .cover p { color: #94a3b8; margin: 0; }
+        .cover .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .cover .actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+        .cover a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+        .cover a:hover { color: #fff; }
+        .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .meta span { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; }
+        .content { padding: 36px 44px; }
+        section { margin-bottom: 38px; }
+        h2 { font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 16px; }
+        h2 .num { color: var(--indigo); margin-right: 8px; }
+        h3 { font-size: 16px; margin: 20px 0 8px; }
+        p { margin: 0 0 12px; }
+        ul, ol { margin: 0 0 12px; padding-left: 22px; }
+        li { margin-bottom: 5px; }
+        .lead { font-size: 16px; color: var(--muted); }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; break-inside: avoid; }
+        .card h4 { margin: 0 0 4px; font-size: 14px; }
+        .card p, .card li { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+        .callout { border-left: 4px solid var(--indigo); background: var(--indigo-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; break-inside: avoid; }
+        .callout.sky { border-color: var(--sky); background: var(--sky-bg); }
+        .callout.emerald { border-color: var(--emerald); background: var(--emerald-bg); }
+        .callout.rose { border-color: var(--rose); background: var(--rose-bg); }
+        .callout.amber { border-color: var(--amber); background: var(--amber-bg); }
+        .callout .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: var(--indigo-dark); }
+        .callout.sky .label { color: var(--sky); } .callout.emerald .label { color: var(--emerald); }
+        .callout.rose .label { color: var(--rose); } .callout.amber .label { color: var(--amber); }
+        .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; break-inside: avoid; }
+        th { background: #f1f5f9; text-align: left; padding: 9px 10px; color: #334155; }
+        td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+        td strong { color: #0f172a; }
+        .formula { font-family: 'Cambria Math', Cambria, Georgia, serif; background: var(--emerald-bg); color: #065f46; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .tag.d { background: var(--sky-bg); color: var(--sky); } .tag.p { background: var(--amber-bg); color: var(--amber); } .tag.c { background: var(--rose-bg); color: var(--rose); }
+        .k { color: var(--indigo); font-weight: 700; }
+        dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; font-size: 13.5px; }
+        dt { font-weight: 700; color: #0f172a; } dd { margin: 0; color: var(--muted); }
+        .refs li { font-size: 13px; color: var(--muted); }
+        footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px; text-align: center; font-size: 12px; color: var(--faint); }
+        pre { background: #0f172a; color: #e2e8f0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 10px; white-space: pre; }
+        code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+        @media (max-width: 640px) {
+            .content, header.cover { padding: 24px 18px; }
+            .grid, .grid.three { grid-template-columns: 1fr; }
+            dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+            .cover .row { flex-direction: column; } .cover .actions { align-items: flex-start; }
+        }
+        @page { size: A4; margin: 14mm 12mm; }
+        @media print {
+            body { background: #fff; padding: 0; font-size: 12.5px; }
+            article { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            header.cover { padding: 28px 30px; }
+            .content { padding: 22px 6px 0; }
+            section { margin-bottom: 24px; }
+            h2 { break-after: avoid; } h3 { break-after: avoid; }
+            .page-break { break-before: page; }
+            pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10.5px; }
+        }
+    </style>
+</head>
+<body>
+<article>
+
+    <header class="cover">
+        <div class="row">
+            <div>
+                <div class="kicker">HPG 6103 • Week 7 • Enhanced Study Guide</div>
+                <h1>Advanced Confounding Control</h1>
+                <p>Matching, stratification, standardisation, propensity scores, IPTW and sensitivity analysis</p>
+            </div>
+            <div class="actions no-print">
+                <a href="index.html">← Back to Course</a>
+                <a class="btn" href="week7_study_guide.pdf" download>Download PDF</a>
+            </div>
+        </div>
+        <div class="meta">
+            <span>Dr. Moses Ndiritu</span>
+            <span>University of Nairobi</span>
+            <span>MSc Data Science (Public Health Option)</span>
+            <span>Semester 1</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section>
+            <div class="callout">
+                <span class="label">By the end of this week you should be able to</span>
+                <ol>
+                    <li>Define confounding using both the classical criteria and causal diagrams (DAGs), and tell confounders apart from mediators and colliders.</li>
+                    <li>Choose between design-phase methods (randomisation, restriction, matching) and analysis-phase methods (stratification, standardisation, regression, propensity scores, IPTW).</li>
+                    <li>Carry out a stratified analysis and compute Mantel-Haenszel summary estimates, distinguishing confounding from effect modification.</li>
+                    <li>Calculate directly standardised rates and standardised mortality ratios (SMRs).</li>
+                    <li>Estimate propensity scores, use them for matching and weighting, and check covariate balance.</li>
+                    <li>Explain the identifying assumptions (exchangeability, positivity, consistency) and the estimand each method targets (ATE vs. ATT, marginal vs. conditional).</li>
+                    <li>Assess robustness to unmeasured confounding with E-values and quantitative bias analysis.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 1 -->
+        <section>
+            <h2><span class="num">1.</span>What Is Confounding?</h2>
+            <p>Confounding is a <strong>mixing of effects</strong>: the association between exposure and outcome is distorted because a third factor influences both.</p>
+            <div class="grid">
+                <div class="card"><h4>Classical criteria</h4><p>A confounder is:</p><ol><li>associated with the exposure in the source population;</li><li>a cause of the outcome (or a proxy for one), independently of the exposure;</li><li><strong>not</strong> on the causal pathway from exposure to outcome (not a mediator).</li></ol></div>
+                <div class="card"><h4>Causal diagram (DAG) view</h4><p>Confounding exists when there is an open <strong>back-door path</strong> from exposure to outcome through a common cause:</p><p style="text-align:center;font-family:ui-monospace,monospace;font-size:13px;margin-top:6px">Age → Smoking → Lung cancer<br>Age ────────────→ Lung cancer</p><p>Adjusting for age blocks the back door.</p></div>
+            </div>
+            <div class="callout rose">
+                <span class="label">Do not adjust for everything</span>
+                <ul>
+                    <li><strong>Mediators</strong> (exposure → M → outcome): adjusting removes part of the effect you want to estimate. Example: adjusting for blood pressure when studying salt and stroke.</li>
+                    <li><strong>Colliders</strong> (exposure → C ← outcome, or common effects of their causes): adjusting <em>opens</em> a spurious path (collider-stratification bias). The "birthweight paradox", where maternal smoking appears protective among low-birthweight babies, is the classic example.</li>
+                    <li><strong>Instruments</strong> (affect exposure only): adjusting adds variance and can amplify bias.</li>
+                </ul>
+                <p>Choose covariates from <strong>subject-matter knowledge, written down as a DAG</strong>, not by stepwise selection or p-values. The "10% change-in-estimate" rule is a useful check, but it can't tell a confounder from a collider.</p>
+            </div>
+            <p><strong>Confounding by indication:</strong> in studies of treatments, people are treated <em>because</em> they are sicker (or healthier), so treatment looks harmful (or beneficial) for reasons that have nothing to do with the drug. This is a central problem in pharmaco-epidemiology and EHR analyses.</p>
+            <p><strong>Direction:</strong> positive confounding pushes the estimate away from the null, and negative confounding pushes it toward the null or even across it. Comparing crude and adjusted estimates shows the direction and size of the confounding.</p>
+        </section>
+
+        <!-- 2 -->
+        <section>
+            <h2><span class="num">2.</span>The Confounding-Control Toolkit</h2>
+            <table>
+                <thead><tr><th style="width:15%">Phase</th><th style="width:22%">Method</th><th>How it works</th><th style="width:26%">Handles unmeasured confounders?</th></tr></thead>
+                <tbody>
+                    <tr><td rowspan="3"><strong>Design</strong></td><td>Randomisation</td><td>Chance decides exposure, which balances all confounders on average</td><td><strong>Yes</strong>, the only method that does</td></tr>
+                    <tr><td>Restriction</td><td>Enrol only one level of the confounder (e.g. only non-smokers)</td><td>No; also limits generalisability</td></tr>
+                    <tr><td>Matching</td><td>Select comparison subjects similar on confounders</td><td>No (only matched factors)</td></tr>
+                    <tr><td rowspan="5"><strong>Analysis</strong></td><td>Stratification / Mantel-Haenszel</td><td>Estimate within strata, then pool</td><td>No</td></tr>
+                    <tr><td>Standardisation</td><td>Reweight rates to a common confounder distribution</td><td>No</td></tr>
+                    <tr><td>Multivariable regression</td><td>Model the outcome given exposure and confounders</td><td>No</td></tr>
+                    <tr><td>Propensity scores</td><td>Model the exposure given confounders; match, stratify or adjust on the score</td><td>No</td></tr>
+                    <tr><td>IPTW / marginal structural models</td><td>Weight by inverse probability of exposure to create a pseudo-population</td><td>No; also handles time-varying confounding</td></tr>
+                    <tr><td><strong>After analysis</strong></td><td>Sensitivity analysis</td><td>Quantify how strong unmeasured confounding would need to be</td><td>Assesses it rather than removing it</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3 -->
+        <section>
+            <h2><span class="num">3.</span>Matching (Design Phase)</h2>
+            <div class="grid">
+                <div class="card"><h4>Individual (pair) matching</h4><p>Each case is matched to one or more controls with the same or similar confounder values, e.g. a 50-year-old male case matched to a 50-year-old male control.</p></div>
+                <div class="card"><h4>Frequency (group) matching</h4><p>The confounder <em>distribution</em> is made similar between groups, e.g. 30% of both cases and controls aged 50–60.</p></div>
+            </div>
+            <table>
+                <thead><tr><th>Pros</th><th>Cons</th></tr></thead>
+                <tbody><tr>
+                    <td><ul><li>Simple and intuitive</li><li>Efficient for strong confounders, especially in case-control studies with few cases</li><li>Can control complex confounders (neighbourhood, sibling) that are hard to measure</li></ul></td>
+                    <td><ul><li>Can't estimate the effect of matched variables</li><li>Needs a <strong>matched analysis</strong>: conditional logistic regression, McNemar for pairs. Ignoring the matching biases case-control ORs toward the null.</li><li><strong>Overmatching</strong>: matching on a mediator or a correlate of exposure loses efficiency or introduces bias</li><li>Unmatched cases are discarded</li></ul></td>
+                </tr></tbody>
+            </table>
+            <p><strong>Key insight:</strong> in a case-control study, matching does <em>not</em> remove confounding by itself. It makes adjustment more efficient, and the matching factors must still be accounted for in the analysis.</p>
+        </section>
+
+        <!-- 4 -->
+        <section>
+            <h2><span class="num">4.</span>Stratification and the Mantel-Haenszel Method</h2>
+            <ol>
+                <li>Stratify the data by levels of the confounder.</li>
+                <li>Compute the stratum-specific measures (RR or OR).</li>
+                <li><strong>Assess homogeneity.</strong> If stratum estimates differ materially, there is <em>effect modification</em>: report the strata separately and don't pool.</li>
+                <li>If they are similar, combine them into a weighted summary (Mantel-Haenszel). If the summary differs from the crude estimate, the crude estimate was confounded.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Worked example: confounding by age</span>
+                <table style="background:#fff">
+                    <thead><tr><th>Stratum</th><th>Exposed: cases / n</th><th>Unexposed: cases / n</th><th>Risks</th><th>RR</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Under 50</strong></td><td>10 / 200</td><td>20 / 800</td><td>5% vs 2.5%</td><td><strong>2.0</strong></td></tr>
+                        <tr><td><strong>50 and over</strong></td><td>120 / 600</td><td>40 / 400</td><td>20% vs 10%</td><td><strong>2.0</strong></td></tr>
+                        <tr><td><strong>Crude (pooled)</strong></td><td>130 / 800</td><td>60 / 1,200</td><td>16.25% vs 5%</td><td><strong>3.25</strong></td></tr>
+                    </tbody>
+                </table>
+                <p>Older people are both more likely to be exposed (75% vs 20%) and at higher baseline risk, so the crude RR (3.25) exaggerates the effect. The stratum RRs are equal, so there is no effect modification.</p>
+                <p><span class="formula">RR<sub>MH</sub> = Σ(aᵢ n₀ᵢ / Nᵢ) ÷ Σ(cᵢ n₁ᵢ / Nᵢ)</span> = (10×800/1000 + 120×400/1000) ÷ (20×200/1000 + 40×600/1000) = (8 + 48) ÷ (4 + 24) = <strong>2.0</strong></p>
+                <p><span class="formula">OR<sub>MH</sub> = Σ(aᵢ dᵢ / Nᵢ) ÷ Σ(bᵢ cᵢ / Nᵢ)</span>. Homogeneity can be tested with Breslow-Day (ORs) or Woolf tests.</p>
+            </div>
+            <div class="grid">
+                <div class="card"><h4>Pros</h4><ul><li>Simple and transparent. You can see the data.</li><li>Reveals effect modification</li><li>MH estimators perform well even with sparse strata</li></ul></div>
+                <div class="card"><h4>Cons</h4><ul><li>Needs categorical confounders. Coarse categories leave <strong>residual confounding</strong>.</li><li>Many confounders mean many sparse strata (the "curse of dimensionality")</li><li>Can't handle continuous confounders well</li></ul></div>
+            </div>
+            <div class="callout sky">
+                <span class="label">Confounding vs. effect modification</span>
+                <p><strong>Confounding</strong> is a bias to be removed: crude ≠ adjusted, and strata are similar. <strong>Effect modification</strong> is a real finding to be reported: stratum-specific effects differ. Remember from Week 6 that modification is <em>scale-dependent</em>. Equal RRs can mean unequal RDs.</p>
+            </div>
+        </section>
+
+        <!-- 5 -->
+        <section>
+            <h2><span class="num">5.</span>Standardisation</h2>
+            <div class="grid">
+                <div class="card"><h4>Direct standardisation</h4><p>Apply the <em>study population's</em> stratum-specific rates to a <em>standard population</em>. Gives an <strong>adjusted rate</strong>. Needs stable stratum-specific rates.</p></div>
+                <div class="card"><h4>Indirect standardisation</h4><p>Apply <em>standard</em> rates to the <em>study population's</em> structure to get expected events. Gives a <strong>ratio</strong>: SMR or SIR = observed ÷ expected. Useful when study strata are small or rates are unstable.</p></div>
+            </div>
+            <table>
+                <thead><tr><th colspan="4">Direct: study rates × standard population</th><th colspan="4">Indirect: standard rates × study population</th></tr>
+                <tr><th>Age</th><th>Rate /1,000</th><th>Std pop.</th><th>Expected</th><th>Study pop.</th><th>Std rate</th><th>Observed</th><th>Expected</th></tr></thead>
+                <tbody>
+                    <tr><td>0–19</td><td>2</td><td>6,000</td><td>12</td><td>5,000</td><td>1.5</td><td>8</td><td>7.5</td></tr>
+                    <tr><td>20–39</td><td>5</td><td>6,000</td><td>30</td><td>7,000</td><td>4</td><td>25</td><td>28</td></tr>
+                    <tr><td>40–59</td><td>15</td><td>4,000</td><td>60</td><td>4,000</td><td>12</td><td>50</td><td>48</td></tr>
+                    <tr><td>60+</td><td>50</td><td>4,000</td><td>200</td><td>3,000</td><td>40</td><td>150</td><td>120</td></tr>
+                    <tr><td colspan="3"><strong>Adjusted rate</strong></td><td><strong>302 / 20,000 = 15.1 per 1,000</strong></td><td colspan="2"><strong>SMR</strong></td><td><strong>233</strong></td><td><strong>203.5 → SMR = 1.14</strong></td></tr>
+                </tbody>
+            </table>
+            <p>SMR = 1.14: the study population had <strong>14% more deaths than expected</strong> given its age structure. SMR = 1 means no excess.</p>
+            <ul>
+                <li><strong>Caution:</strong> SMRs for <em>different</em> study populations generally can't be compared with each other, because each is weighted by its own population's structure.</li>
+                <li><strong>Healthy worker effect:</strong> occupational cohorts often have SMR &lt; 1 compared with the general population, because employed people are healthier. That is a selection issue, not protection.</li>
+            </ul>
+        </section>
+
+        <!-- 6 -->
+        <section>
+            <h2><span class="num">6.</span>Propensity Scores</h2>
+            <div class="callout sky">
+                <span class="label">Definition (Rosenbaum &amp; Rubin, 1983)</span>
+                <p>The propensity score is the probability of receiving the exposure (treatment) given the observed confounders: <span class="formula">e(X) = P(T = 1 | X)</span>. It is a <strong>balancing score</strong>: among people with the same score, the distribution of the measured confounders is the same in exposed and unexposed groups. That reduces many confounders to a single number.</p>
+            </div>
+            <h3>Four ways to use it</h3>
+            <table>
+                <thead><tr><th style="width:22%">Use</th><th>How</th><th style="width:30%">Estimand</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Matching</strong></td><td>Pair exposed with unexposed people with similar scores (nearest neighbour, caliper e.g. 0.1–0.2 SD of the logit PS)</td><td>Usually the ATT: the effect in the treated</td></tr>
+                    <tr><td><strong>Stratification</strong></td><td>Divide into PS quintiles; estimate within each and pool</td><td>ATE (approximately)</td></tr>
+                    <tr><td><strong>Covariate adjustment</strong></td><td>Include the PS as a covariate in the outcome model</td><td>Conditional effect; relies on correct modelling</td></tr>
+                    <tr><td><strong>Weighting (IPTW)</strong></td><td>Weight by 1/PS (treated) and 1/(1 − PS) (untreated)</td><td>ATE: the effect in the whole population</td></tr>
+                </tbody>
+            </table>
+            <h3>Workflow</h3>
+            <ol>
+                <li><strong>Specify confounders</strong> with a DAG. Include true confounders and outcome risk factors. <em>Exclude</em> instruments, mediators and colliders.</li>
+                <li><strong>Estimate the PS</strong>, usually with logistic regression (or flexible machine-learning methods).</li>
+                <li><strong>Check overlap</strong> (common support). People with PS near 0 or 1 have no comparable counterparts. Trim them, or restrict the population.</li>
+                <li><strong>Check balance</strong> with <em>standardised mean differences</em> (SMD). |SMD| &lt; 0.1 is the usual target. <em>Don't</em> use p-values to judge balance.</li>
+                <li><strong>Estimate the effect</strong> in the matched or weighted sample, with appropriate standard errors.</li>
+            </ol>
+            <div class="grid">
+                <div class="card"><h4>Pros</h4><ul><li>Handles many confounders efficiently, which is useful when outcome events are few</li><li>Separates design from analysis: balance can be checked <em>before</em> looking at outcomes</li><li>Makes positivity (overlap) problems visible</li></ul></div>
+                <div class="card"><h4>Cons</h4><ul><li><strong>Only adjusts for measured confounders</strong>. It is not a substitute for randomisation.</li><li>Results depend on PS model choice; needs a reasonably large sample</li><li>Matching discards unmatched subjects</li></ul></div>
+            </div>
+        </section>
+
+        <!-- 7 -->
+        <section>
+            <h2><span class="num">7.</span>Inverse Probability of Treatment Weighting (IPTW)</h2>
+            <p>IPTW creates a <strong>pseudo-population</strong> in which exposure is independent of the measured confounders, as if exposure had been randomised with respect to them.</p>
+            <table>
+                <thead><tr><th>Weight</th><th>Treated</th><th>Untreated</th><th>Notes</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Unstabilised (ATE)</strong></td><td>1 / PS</td><td>1 / (1 − PS)</td><td>Pseudo-population is about twice the sample size</td></tr>
+                    <tr><td><strong>Stabilised (ATE)</strong></td><td>P(T=1) / PS</td><td>P(T=0) / (1 − PS)</td><td>Mean weight ≈ 1; less variance. Preferred.</td></tr>
+                    <tr><td><strong>ATT weights</strong></td><td>1</td><td>PS / (1 − PS)</td><td>Reweights untreated people to resemble the treated</td></tr>
+                </tbody>
+            </table>
+            <ul>
+                <li><strong>Extreme weights</strong> (PS near 0 or 1) mean a few people dominate and variance explodes. Inspect the weight distribution, and consider truncating at the 1st/99th percentiles. Extreme weights also signal positivity violations.</li>
+                <li><strong>Standard errors:</strong> use robust (sandwich) or bootstrap SEs. Naive model SEs are wrong for weighted data.</li>
+                <li><strong>Time-varying confounding:</strong> when a confounder is also affected by earlier exposure, standard regression fails. Example: CD4 count in HIV influences ART initiation and is itself improved by ART. IPTW in <strong>marginal structural models</strong> handles this (Hernán, Brumback &amp; Robins, 2000). The same method underlies much target-trial emulation (Week 5).</li>
+            </ul>
+
+            <h3>Identifying assumptions: what every method needs</h3>
+            <dl>
+                <dt>Exchangeability</dt><dd>No unmeasured confounding: given the measured covariates, exposed and unexposed people are comparable.</dd>
+                <dt>Positivity</dt><dd>Everyone has a non-zero probability of each exposure level (no one is certain to be treated or untreated).</dd>
+                <dt>Consistency</dt><dd>The exposure is well defined, so "the outcome under treatment" means one thing.</dd>
+                <dt>Correct specification</dt><dd>The PS (or outcome) model is adequate. Check it through balance diagnostics.</dd>
+            </dl>
+        </section>
+
+        <!-- 8 -->
+        <section>
+            <h2><span class="num">8.</span>One Dataset, Many Methods: Results from the R Practical</h2>
+            <p>Simulated data (n = 4,000): smoking depends on age, sex and SES; COPD depends on age, SES and smoking. The <strong>true conditional OR</strong> for smoking is 2.0. Results from the script in Section 10:</p>
+            <table>
+                <thead><tr><th>Method</th><th>OR for smoking</th><th>Comment</th></tr></thead>
+                <tbody>
+                    <tr><td>Crude logistic regression</td><td><strong>2.61</strong></td><td>Confounded by age and SES (positive confounding)</td></tr>
+                    <tr><td>Multivariable logistic (age, sex, SES)</td><td><strong>1.96</strong></td><td>Close to the true conditional OR of 2.0</td></tr>
+                    <tr><td>Mantel-Haenszel, 2 age strata only</td><td><strong>2.27</strong> (1.87–2.75)</td><td><em>Residual confounding</em>: coarse age categories and unadjusted SES</td></tr>
+                    <tr><td>PS matching (nearest neighbour, caliper 0.1)</td><td><strong>1.70</strong></td><td>Estimates the ATT, a <em>marginal</em> OR, in 2,530 matched people. Age SMD 0.33 → 0.00.</td></tr>
+                    <tr><td>IPTW, stabilised weights</td><td><strong>1.87</strong> (1.53–2.28)</td><td>Estimates the ATE, a marginal OR. Age SMD after weighting 0.01; maximum weight 3.0.</td></tr>
+                </tbody>
+            </table>
+            <div class="callout amber">
+                <span class="label">Why don't they all agree?</span>
+                <ul>
+                    <li><strong>Different estimands:</strong> regression gives a <em>conditional</em> OR (within covariate levels). Matching and IPTW give <em>marginal</em> (population-average) ORs, and for different populations (treated only vs. everyone).</li>
+                    <li><strong>Non-collapsibility of the OR</strong> (Week 6): a marginal OR is closer to 1 than the conditional OR even with <em>no</em> confounding. RDs and RRs don't have this problem, which is one reason causal analyses often report them.</li>
+                    <li><strong>Residual confounding</strong> from coarse stratification, and sampling variability (matching discards data).</li>
+                </ul>
+                <p>Always state the <strong>estimand</strong>: "the average effect of smoking on COPD risk had everyone vs. no one smoked" (ATE) is a different question from "the effect among smokers" (ATT).</p>
+            </div>
+        </section>
+
+        <!-- 9 -->
+        <section>
+            <h2><span class="num">9.</span>Sensitivity Analysis: What About Unmeasured Confounding?</h2>
+            <p>Every method except randomisation assumes <em>no unmeasured confounding</em>. Sensitivity analysis asks: <strong>"Would my conclusion change if that assumption were false?"</strong></p>
+            <table>
+                <thead><tr><th style="width:26%">Approach</th><th>Idea</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Quantitative bias analysis</strong></td><td>Specify plausible values for the bias parameters (prevalence of an unmeasured confounder in each group and its effect on the outcome) and recompute the estimate. This can be done for confounding, selection bias and misclassification, deterministically or probabilistically.</td></tr>
+                    <tr><td><strong>E-value</strong></td><td>The minimum strength of association, on the RR scale, that an unmeasured confounder would need with <em>both</em> exposure and outcome to fully explain away the observed effect.</td></tr>
+                    <tr><td><strong>Worst-case / bounding</strong></td><td>Explore extreme but possible scenarios.</td></tr>
+                    <tr><td><strong>Negative controls</strong></td><td>An exposure or outcome that <em>shouldn't</em> be associated. Finding an association signals bias, e.g. influenza vaccination "protecting" against injuries reveals healthy-user confounding.</td></tr>
+                    <tr><td><strong>Simulation</strong></td><td>Generate data under different assumptions and see how the results change.</td></tr>
+                </tbody>
+            </table>
+            <div class="callout emerald">
+                <span class="label">E-value: formula and worked example</span>
+                <p style="text-align:center;font-size:16px"><span class="formula">E-value = RR + √(RR × (RR − 1))</span></p>
+                <p style="font-size:13px">For RR &lt; 1, use 1/RR first. For an OR or HR with a common outcome (&gt; 15%), approximate RR ≈ √OR first. Also compute the E-value for the confidence limit closest to the null.</p>
+                <p>Observed RR = 2.5: E-value = 2.5 + √(2.5 × 1.5) = <strong>4.44</strong>. An unmeasured confounder would need an RR of at least 4.4 with both smoking and the outcome to reduce the observed RR to 1. Weaker confounding couldn't explain it away.</p>
+                <p><strong>Bias factor:</strong> a specific confounder with RR<sub>EU</sub> (exposure–confounder) and RR<sub>UD</sub> (confounder–outcome) can shift the RR by at most B = RR<sub>EU</sub>·RR<sub>UD</sub> / (RR<sub>EU</sub> + RR<sub>UD</sub> − 1). With RR<sub>EU</sub> = 3 and RR<sub>UD</sub> = 2: B = 6/4 = 1.5, so the adjusted RR is ≥ 2.5/1.5 = <strong>1.67</strong>. That is still above 1, so the conclusion stands.</p>
+            </div>
+            <p>E-values don't prove there is no confounding. They give the reader a <em>benchmark</em>: compare the E-value with the strength of known confounders in the field.</p>
+        </section>
+
+        <!-- 10 -->
+        <section>
+            <h2><span class="num">10.</span>R Practical (Tested)</h2>
+            <p>This script runs in base R with the <code>MatchIt</code> and <code>survey</code> packages. It produced the results in Section 8 (seed 6103).</p>
+            <div class="callout">
+                <span class="label">week7.R</span>
+<pre>set.seed(6103)
+n    &lt;- 4000
+age  &lt;- round(runif(n, 18, 80)); male &lt;- rbinom(n, 1, 0.5); ses &lt;- rbinom(n, 1, 0.4)
+smoke &lt;- rbinom(n, 1, plogis(-1.5 + 0.02 * (age - 45) + 0.8 * male + 0.7 * ses))
+copd  &lt;- rbinom(n, 1, plogis(-3 + 0.05 * (age - 45) + 0.6 * ses + log(2) * smoke))
+d &lt;- data.frame(age, male, ses, smoke, copd, old = as.integer(age &gt;= 50))
+
+# 1. Crude vs adjusted
+exp(coef(glm(copd ~ smoke, family = binomial, data = d))["smoke"])                 # 2.61
+exp(coef(glm(copd ~ smoke + age + male + ses, family = binomial, data = d))["smoke"]) # 1.96
+
+# 2. Stratification + Mantel-Haenszel
+tab &lt;- table(smoke = factor(d$smoke, 1:0), copd = factor(d$copd, 1:0), old = d$old)
+mantelhaen.test(tab)                                    # MH OR 2.27 (1.87, 2.75)
+
+# 3. Standardisation (lecture tables)
+rates &lt;- c(2, 5, 15, 50) / 1000; std_pop &lt;- c(6000, 6000, 4000, 4000)
+sum(rates * std_pop) / sum(std_pop) * 1000              # 15.1 per 1,000
+obs &lt;- c(8, 25, 50, 150); pop &lt;- c(5000, 7000, 4000, 3000)
+sum(obs) / sum(pop * c(1.5, 4, 12, 40) / 1000)          # SMR 1.14
+
+# 4. Propensity score matching
+library(MatchIt)
+m  &lt;- matchit(smoke ~ age + male + ses, data = d, method = "nearest", caliper = 0.1)
+summary(m)                                              # balance table (std. mean diff.)
+md &lt;- match.data(m)
+exp(coef(glm(copd ~ smoke, family = binomial, data = md, weights = weights))["smoke"]) # 1.70
+
+# 5. IPTW with stabilised weights and robust SEs
+d$ps &lt;- fitted(glm(smoke ~ age + male + ses, family = binomial, data = d))
+d$sw &lt;- ifelse(d$smoke == 1, mean(d$smoke) / d$ps, (1 - mean(d$smoke)) / (1 - d$ps))
+summary(d$sw)                                           # mean ~1, max ~3
+library(survey)
+fit &lt;- svyglm(copd ~ smoke, design = svydesign(ids = ~1, weights = ~sw, data = d),
+              family = quasibinomial)
+exp(cbind(coef(fit), confint(fit)))["smoke", ]          # 1.87 (1.53, 2.28)
+
+# 6. E-value and bias factor
+evalue &lt;- function(rr) { rr &lt;- ifelse(rr &lt; 1, 1/rr, rr); rr + sqrt(rr * (rr - 1)) }
+evalue(2.5)                                             # 4.44
+2.5 / (3 * 2 / (3 + 2 - 1))                             # 1.67</pre>
+                <p>Further packages: <code>WeightIt</code> and <code>cobalt</code> (weighting and balance plots), <code>EValue</code> (E-values for many effect measures), <code>episensr</code> (quantitative bias analysis).</p>
+            </div>
+        </section>
+
+        <!-- 11 -->
+        <section>
+            <h2><span class="num">11.</span>Choosing a Method</h2>
+            <table>
+                <thead><tr><th>Situation</th><th>Suggested approach</th></tr></thead>
+                <tbody>
+                    <tr><td>Intervention can ethically be assigned</td><td>Randomise. Nothing else handles unmeasured confounding.</td></tr>
+                    <tr><td>Case-control study with a few strong confounders</td><td>Match at design, then conditional logistic regression</td></tr>
+                    <tr><td>One or two categorical confounders, want transparency</td><td>Stratification + Mantel-Haenszel; inspect strata for modification</td></tr>
+                    <tr><td>Comparing rates across populations (counties, years)</td><td>Direct standardisation (adjusted rates) or SMR</td></tr>
+                    <tr><td>Many confounders, few outcome events</td><td>Propensity scores (matching or weighting)</td></tr>
+                    <tr><td>Want the population-average effect (ATE)</td><td>IPTW, or standardisation of regression predictions (g-computation)</td></tr>
+                    <tr><td>Time-varying exposure and confounders</td><td>IPTW marginal structural models (g-methods)</td></tr>
+                    <tr><td>Any observational analysis</td><td>Add sensitivity analysis (E-value, QBA, negative controls)</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 12 -->
+        <section>
+            <h2><span class="num">12.</span>Key Takeaways</h2>
+            <ol>
+                <li>Confounding is a bias from common causes. Identify confounders with a DAG, and don't adjust for mediators or colliders.</li>
+                <li>No single method is perfect. All non-randomised methods assume <strong>no unmeasured confounding</strong>, positivity and consistency.</li>
+                <li>Stratify first to see the data and detect effect modification. Pool with Mantel-Haenszel only if the strata are homogeneous.</li>
+                <li>Propensity scores and IPTW balance <em>measured</em> confounders. Always check overlap and balance (SMD &lt; 0.1) and inspect the weights.</li>
+                <li>Name your estimand (ATE vs. ATT; marginal vs. conditional). Different methods answer different questions.</li>
+                <li>Sensitivity analysis and transparent reporting strengthen causal claims. Combining methods can strengthen validity.</li>
+            </ol>
+        </section>
+
+        <!-- 13 -->
+        <section>
+            <h2><span class="num">13.</span>Key Terms</h2>
+            <dl>
+                <dt>Confounder</dt><dd>A common cause (or proxy) of exposure and outcome that opens a back-door path.</dd>
+                <dt>DAG</dt><dd>Directed acyclic graph: a diagram of assumed causal relations used to choose adjustment sets.</dd>
+                <dt>Collider</dt><dd>A variable caused by two others. Conditioning on it induces a spurious association.</dd>
+                <dt>Residual confounding</dt><dd>Confounding left after adjustment (coarse categories, mismeasured or omitted confounders).</dd>
+                <dt>Mantel-Haenszel estimator</dt><dd>Weighted summary of stratum-specific RRs or ORs.</dd>
+                <dt>SMR / SIR</dt><dd>Observed ÷ expected events, using standard rates (indirect standardisation).</dd>
+                <dt>Propensity score</dt><dd>P(exposure | measured confounders). A balancing score.</dd>
+                <dt>Standardised mean difference</dt><dd>Difference in covariate means ÷ pooled SD. Used to judge balance.</dd>
+                <dt>IPTW</dt><dd>Weighting by the inverse probability of the exposure actually received.</dd>
+                <dt>ATE / ATT</dt><dd>Average treatment effect in the whole population / in the treated.</dd>
+                <dt>Positivity</dt><dd>Non-zero probability of every exposure level for all covariate patterns.</dd>
+                <dt>Marginal structural model</dt><dd>Model for counterfactual outcomes fitted with IPTW. Handles time-varying confounding.</dd>
+                <dt>E-value</dt><dd>Minimum confounder strength (RR scale) needed to explain away an observed association.</dd>
+            </dl>
+        </section>
+
+        <!-- 14 -->
+        <section>
+            <h2><span class="num">14.</span>Self-Assessment &amp; Reflection</h2>
+            <ol>
+                <li>Draw a DAG for "alcohol and liver cancer" including smoking, hepatitis B infection and liver cirrhosis. Which variables would you adjust for, and which not? Why?</li>
+                <li>Stratum RRs for an exposure are 1.1 in women and 3.8 in men; the crude RR is 2.4. Would you report a Mantel-Haenszel RR? What would you report instead?</li>
+                <li>A mining company's workers have an SMR for all-cause mortality of 0.82 compared with the national population. Does mining protect health? Explain.</li>
+                <li>In a PS analysis of ART adherence clubs and viral suppression using KHIS/EMR data, some clinics enrol almost all patients into clubs. What assumption is threatened, and how would you detect and handle it?</li>
+                <li>An observational study reports HR = 1.6 (95% CI 1.2–2.1) for a common outcome. Compute approximate E-values for the estimate and for the lower CI limit (use RR ≈ √HR for common outcomes). Interpret them.</li>
+            </ol>
+            <div class="callout emerald">
+                <span class="label">Preparation for Week 8: Power, Sample Size &amp; Diagnostic Test Accuracy</span>
+                <p>Adjusted analyses need adequate sample sizes, and stratification spreads data thin. Next week covers how many participants a study needs and how to evaluate diagnostic tests. Review confidence intervals and random error (Week 6).</p>
+            </div>
+        </section>
+
+        <!-- 15 -->
+        <section>
+            <h2><span class="num">15.</span>Readings</h2>
+            <h3>Required</h3>
+            <ul class="refs">
+                <li>Aschengrau A, Seage GR. <em>Essentials of Epidemiology in Public Health</em>. 4th ed. Jones &amp; Bartlett; 2018. Chapter on confounding.</li>
+                <li>Austin PC. An introduction to propensity score methods for reducing the effects of confounding in observational studies. <em>Multivariate Behav Res</em>. 2011;46(3):399–424.</li>
+                <li>VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. <em>Ann Intern Med</em>. 2017;167(4):268–274.</li>
+            </ul>
+            <h3>Key papers</h3>
+            <ul class="refs">
+                <li>Mantel N, Haenszel W. Statistical aspects of the analysis of data from retrospective studies of disease. <em>J Natl Cancer Inst</em>. 1959;22(4):719–748.</li>
+                <li>Rosenbaum PR, Rubin DB. The central role of the propensity score in observational studies for causal effects. <em>Biometrika</em>. 1983;70(1):41–55.</li>
+                <li>Greenland S, Pearl J, Robins JM. Causal diagrams for epidemiologic research. <em>Epidemiology</em>. 1999;10(1):37–48.</li>
+                <li>Hernán MA, Brumback B, Robins JM. Marginal structural models to estimate the causal effect of zidovudine on the survival of HIV-positive men. <em>Epidemiology</em>. 2000;11(5):561–570.</li>
+                <li>Austin PC, Stuart EA. Moving towards best practice when using inverse probability of treatment weighting (IPTW) using the propensity score to estimate causal treatment effects in observational studies. <em>Stat Med</em>. 2015;34(28):3661–3679.</li>
+                <li>Ho DE, Imai K, King G, Stuart EA. MatchIt: nonparametric preprocessing for parametric causal inference. <em>J Stat Softw</em>. 2011;42(8):1–28.</li>
+            </ul>
+            <h3>Further reference</h3>
+            <ul class="refs">
+                <li>Hernán MA, Robins JM. <em>Causal Inference: What If</em>. Boca Raton: Chapman &amp; Hall/CRC; 2020 (free online).</li>
+                <li>Lash TL, Fox MP, Fink AK. <em>Applying Quantitative Bias Analysis to Epidemiologic Data</em>. Springer; 2009.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>For educational use in HPG 6103 • University of Nairobi</footer>
+</article>
+</body>
+</html>
